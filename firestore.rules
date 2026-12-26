@@ -1,0 +1,343 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Global Hardened Primitives
+    // ===============================================================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'alirizayoresel61@gmail.com' ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+      );
+    }
+
+    // ===============================================================
+    // Entity Validation Blueprints (Anti-Update-Gap)
+    // ===============================================================
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'role', 'b2bStatus', 'discountRate', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'phone', 'companyName', 'role', 'b2bStatus', 'discountRate', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 32)) &&
+        (!('companyName' in data) || (data.companyName is string && data.companyName.size() <= 140)) &&
+        data.role in ['customer', 'b2b', 'admin'] &&
+        data.b2bStatus in ['none', 'pending', 'approved', 'rejected'] &&
+        data.discountRate is number && data.discountRate >= 0 && data.discountRate <= 50 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogProduct(data) {
+      return data.keys().hasAll([
+          'id', 'category', 'title', 'subtitle', 'price', 'b2bPrice', 'unit', 'tech', 'image', 'icon', 'targetPage', 'stockStatus', 'active', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'category', 'title', 'subtitle', 'price', 'b2bPrice', 'unit', 'tech', 'image', 'icon', 'targetPage', 'calcId', 'badge', 'stockStatus', 'active', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 64 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.subtitle is string && data.subtitle.size() >= 2 && data.subtitle.size() <= 360 &&
+        data.price is number && data.price >= 0 && data.price <= 1000000 &&
+        data.b2bPrice is number && data.b2bPrice >= 0 && data.b2bPrice <= 1000000 &&
+        data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 32 &&
+        data.tech is string && data.tech.size() >= 1 && data.tech.size() <= 80 &&
+        data.image is string && data.image.size() >= 1 && data.image.size() <= 512 &&
+        data.icon in ['coffee', 'shirt', 'store', 'package', 'cpu', 'printer', 'school', 'mountain', 'award', 'gift'] &&
+        data.targetPage is string && data.targetPage.size() >= 1 && data.targetPage.size() <= 64 &&
+        (!('calcId' in data) || (data.calcId is string && data.calcId.size() <= 64)) &&
+        (!('badge' in data) || (data.badge is string && data.badge.size() <= 48)) &&
+        data.stockStatus in ['in_stock', 'low_stock', 'out_of_stock'] &&
+        data.active is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMachineAsset(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'description', 'category', 'spec1Label', 'spec1Value', 'spec2Label', 'spec2Value', 'ctaLabel', 'targetPage', 'icon', 'image', 'status', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'description', 'category', 'spec1Label', 'spec1Value', 'spec2Label', 'spec2Value', 'ctaLabel', 'targetPage', 'calcId', 'icon', 'image', 'status', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.description is string && data.description.size() >= 4 && data.description.size() <= 400 &&
+        data.category in ['uv', 'laser', 'textile'] &&
+        data.spec1Label is string && data.spec1Label.size() >= 1 && data.spec1Label.size() <= 48 &&
+        data.spec1Value is string && data.spec1Value.size() >= 1 && data.spec1Value.size() <= 64 &&
+        data.spec2Label is string && data.spec2Label.size() >= 1 && data.spec2Label.size() <= 48 &&
+        data.spec2Value is string && data.spec2Value.size() >= 1 && data.spec2Value.size() <= 64 &&
+        data.ctaLabel is string && data.ctaLabel.size() >= 1 && data.ctaLabel.size() <= 64 &&
+        data.targetPage is string && data.targetPage.size() >= 1 && data.targetPage.size() <= 64 &&
+        (!('calcId' in data) || (data.calcId is string && data.calcId.size() <= 64)) &&
+        data.icon in ['layers', 'printer', 'cog', 'sparkles', 'shirt', 'flame'] &&
+        data.image is string && data.image.size() >= 1 && data.image.size() <= 512 &&
+        data.status in ['active', 'maintenance', 'offline'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrderRecord(data) {
+      return data.keys().hasAll([
+          'code', 'ownerUid', 'customerName', 'channel', 'title', 'estimate', 'stage', 'total', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'ownerUid', 'customerName', 'channel', 'title', 'estimate', 'stage', 'total', 'status', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.code is string && data.code.size() >= 4 && data.code.size() <= 32 &&
+        isValidId(data.ownerUid) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        data.channel in ['customer', 'b2b'] &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 200 &&
+        data.estimate is string && data.estimate.size() >= 2 && data.estimate.size() <= 160 &&
+        data.stage is number && data.stage >= 1 && data.stage <= 7 &&
+        data.total is number && data.total >= 0 && data.total <= 10000000 &&
+        data.status in ['open', 'in_production', 'completed', 'cancelled'] &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidQuoteRequest(data) {
+      return data.keys().hasAll([
+          'code', 'ownerUid', 'firmName', 'phone', 'note', 'technology', 'summary', 'total', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'ownerUid', 'firmName', 'phone', 'note', 'technology', 'summary', 'total', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.code is string && data.code.size() >= 4 && data.code.size() <= 32 &&
+        isValidId(data.ownerUid) &&
+        data.firmName is string && data.firmName.size() >= 1 && data.firmName.size() <= 140 &&
+        data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 32 &&
+        data.note is string && data.note.size() <= 600 &&
+        data.technology is string && data.technology.size() >= 1 && data.technology.size() <= 120 &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 240 &&
+        data.total is number && data.total >= 0 && data.total <= 10000000 &&
+        data.status in ['new', 'reviewed', 'approved', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'announcement', 'showAnnouncement', 'address', 'phone', 'mobile', 'whatsapp', 'email', 'workingHours', 'b2bDefaultDiscount', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'announcement', 'showAnnouncement', 'address', 'phone', 'mobile', 'whatsapp', 'email', 'workingHours', 'b2bDefaultDiscount', 'updatedAt'
+        ]) &&
+        data.announcement is string && data.announcement.size() <= 220 &&
+        data.showAnnouncement is bool &&
+        data.address is string && data.address.size() >= 4 && data.address.size() <= 240 &&
+        data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 40 &&
+        data.mobile is string && data.mobile.size() >= 5 && data.mobile.size() <= 40 &&
+        data.whatsapp is string && data.whatsapp.size() >= 5 && data.whatsapp.size() <= 40 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 140 &&
+        data.workingHours is string && data.workingHours.size() >= 3 && data.workingHours.size() <= 100 &&
+        data.b2bDefaultDiscount is number && data.b2bDefaultDiscount >= 0 && data.b2bDefaultDiscount <= 50 &&
+        data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collections
+    // ===============================================================
+
+    // 1. User Profiles (PII protected: Owner or Admin only)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            incoming().role == 'customer' &&
+            incoming().b2bStatus in ['none', 'pending'] &&
+            incoming().discountRate == 0
+          )
+        );
+
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'companyName', 'b2bStatus', 'updatedAt']) &&
+            incoming().role == existing().role &&
+            incoming().discountRate == existing().discountRate &&
+            (incoming().b2bStatus == existing().b2bStatus || (existing().b2bStatus == 'none' && incoming().b2bStatus == 'pending'))
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 2. Catalog Products (Public read for storefront, Admin-only CRUD)
+    match /catalogProducts/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+
+      allow create: if isValidId(productId) &&
+        isValidCatalogProduct(incoming()) &&
+        incoming().id == productId &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isValidId(productId) &&
+        isValidCatalogProduct(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    // 3. Industrial Machines (Public read for storefront, Admin-only CRUD)
+    match /machines/{machineId} {
+      allow get: if isValidId(machineId);
+      allow list: if true;
+
+      allow create: if isValidId(machineId) &&
+        isValidMachineAsset(incoming()) &&
+        incoming().id == machineId &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isValidId(machineId) &&
+        isValidMachineAsset(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow delete: if isValidId(machineId) && isAdmin();
+    }
+
+    // 4. Orders (Owner reads/creates own, Admin manages all)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+
+      allow create: if isVerified() &&
+        isValidId(orderId) &&
+        isValidOrderRecord(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            incoming().ownerUid == request.auth.uid &&
+            incoming().stage == 1 &&
+            incoming().status == 'open'
+          )
+        );
+
+      allow update: if isVerified() &&
+        isValidId(orderId) &&
+        isValidOrderRecord(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().code == existing().code &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid &&
+            existing().status != 'completed' &&
+            existing().status != 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // 5. Quotes & B2B Requests (Owner reads/creates own, Admin manages all)
+    match /quotes/{quoteId} {
+      allow get: if isValidId(quoteId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+
+      allow create: if isVerified() &&
+        isValidId(quoteId) &&
+        isValidQuoteRequest(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            incoming().ownerUid == request.auth.uid &&
+            incoming().status == 'new'
+          )
+        );
+
+      allow update: if isVerified() &&
+        isValidId(quoteId) &&
+        isValidQuoteRequest(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().code == existing().code &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow delete: if isValidId(quoteId) && isAdmin();
+    }
+
+    // 6. Global Site Settings (Public read, Admin-only write)
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+
+      allow create, update: if isValidId(settingId) &&
+        isValidSiteSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow delete: if false;
+    }
+  }
+}

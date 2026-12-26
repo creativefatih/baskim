@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated portal user profile with role-based access (customer, b2b, admin) and B2B dealer tier.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "role": { "type": "string", "enum": ["customer", "b2b", "admin"] },
+        "b2bStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
+        "discountRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "b2bStatus", "discountRate", "createdAt", "updatedAt"]
+    },
+    "CatalogProduct": {
+      "title": "CatalogProduct",
+      "description": "Manageable digital printing product displayed on the storefront and controlled via Admin Console.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "subtitle": { "type": "string", "minLength": 2, "maxLength": 360 },
+        "price": { "type": "number" },
+        "b2bPrice": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "tech": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "icon": { "type": "string", "enum": ["coffee", "shirt", "store", "package", "cpu", "printer", "school", "mountain", "award", "gift"] },
+        "targetPage": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "calcId": { "type": "string", "maxLength": 64 },
+        "badge": { "type": "string", "maxLength": 48 },
+        "stockStatus": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock"] },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "title", "subtitle", "price", "b2bPrice", "unit", "tech", "image", "icon", "targetPage", "stockStatus", "active", "updatedAt"]
+    },
+    "MachineAsset": {
+      "title": "MachineAsset",
+      "description": "Industrial production machine managed from the Admin Console and synced to the Machine Park page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "category": { "type": "string", "enum": ["uv", "laser", "textile"] },
+        "spec1Label": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "spec1Value": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "spec2Label": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "spec2Value": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "ctaLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "targetPage": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "calcId": { "type": "string", "maxLength": 64 },
+        "icon": { "type": "string", "enum": ["layers", "printer", "cog", "sparkles", "shirt", "flame"] },
+        "image": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "status": { "type": "string", "enum": ["active", "maintenance", "offline"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "category", "spec1Label", "spec1Value", "spec2Label", "spec2Value", "ctaLabel", "targetPage", "icon", "image", "status", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Customer or B2B order tracked across 7 production stages.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "channel": { "type": "string", "enum": ["customer", "b2b"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "estimate": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "stage": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "in_production", "completed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUid", "customerName", "channel", "title", "estimate", "stage", "total", "status", "createdAt", "updatedAt"]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Price quote or B2B dealer inquiry submitted by customer or dealer.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firmName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "note": { "type": "string", "maxLength": 600 },
+        "technology": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "reviewed", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUid", "firmName", "phone", "note", "technology", "summary", "total", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site announcement, contact details, and B2B default discount controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "announcement": { "type": "string", "maxLength": 220 },
+        "showAnnouncement": { "type": "boolean" },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "mobile": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "workingHours": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "b2bDefaultDiscount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcement", "showAnnouncement", "address", "phone", "mobile", "whatsapp", "email", "workingHours", "b2bDefaultDiscount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles storing role, B2B approval status, and dealer discount rate. PII restricted to owner and admin."
+    },
+    "/catalogProducts/{productId}": {
+      "schema": { "$ref": "#/entities/CatalogProduct" },
+      "description": "Publicly readable catalog products managed (CRUD) exclusively by admins."
+    },
+    "/machines/{machineId}": {
+      "schema": { "$ref": "#/entities/MachineAsset" },
+      "description": "Publicly readable industrial production machines managed (CRUD) exclusively by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Customer and B2B orders; owners read/create their own, admins manage all stages and statuses."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Quote and dealer applications; owners read/create their own, admins review and approve."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site configuration document (id: main) readable by all, writable only by admins."
+    }
+  }
+}

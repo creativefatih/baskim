@@ -1,0 +1,6 @@
+{
+  "name": "Yöresel Dijital Baskı 360°",
+  "description": "Trabzon merkezli endüstriyel dijital baskı, UV flatbed, CNC lazer kesim, 3D Kendin Tasarla Stüdyosu ve anlık B2B fiyat hesaplama platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

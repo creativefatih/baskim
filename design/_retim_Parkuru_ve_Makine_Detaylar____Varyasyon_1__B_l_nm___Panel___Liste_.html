@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="tr" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Üretim Parkuru ve Makine Detayları — Yöresel Dijital Baskı 360°</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c58fd5792d9f9c05===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'industrial-orange': '#F97316',
+        'industrial-orange-hover': '#EA580C',
+        'primary': '#F97316',
+        'on-primary': '#0A0A0B',
+        'primary-container': '#341100',
+        'on-primary-container': '#FFDBCA',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#0A0A0B',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'light-surface': '#F4F4F5',
+        'light-on-surface': '#09090B',
+        'light-surface-container-low': '#FAFAFA',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E4E4E7',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#D4D4D8',
+        'dark-surface': '#0A0A0B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-container-low': '#101013',
+        'dark-surface-container': '#141417',
+        'dark-surface-container-high': '#1C1C21',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '16px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '220ms',
+        'surface-enter': '450ms',
+        'drawer-slide': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease;
+    }
+    [hidden] { display: none !important; }
+    .b2b-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(249, 115, 22, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(249, 115, 22, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .group:hover .icon-pop { transform: scale(1.15) rotate(-6deg); }
+    .group:hover .icon-spin-soft { transform: rotate(45deg) scale(1.1); }
+    .nav-dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px) scale(0.98);
+      transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 220ms;
+    }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel,
+    .nav-dropdown.is-open .nav-dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    .nav-dropdown:hover .nav-chevron,
+    .nav-dropdown.is-open .nav-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+<div class="min-h-screen flex flex-col">
+
+  <!-- ÜST NAVİGASYON (PAYLAŞILAN SHELL) -->
+  <header id="main-header" class="sticky top-0 z-40 w-full bg-light-surface-container/90 dark:bg-dark-surface-container/85 backdrop-blur-xl border-b border-light-outline-variant dark:border-dark-outline-variant shadow-sm transition-colors duration-state-change">
+    <div class="h-0.5 w-full bg-gradient-to-r from-transparent via-primary/70 to-transparent"></div>
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group rounded-xl">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-primary text-on-primary flex items-center justify-center font-headline font-extrabold text-title-md tracking-tight shadow-md shadow-primary/25 group-hover:bg-industrial-orange-hover group-hover:scale-105 transition-all">YDB</div>
+        <div class="flex flex-col shrink-0">
+          <span class="font-headline text-label-sm sm:text-title-md font-extrabold tracking-tight text-light-on-surface dark:text-dark-on-surface leading-tight whitespace-nowrap">YÖRESEL DİJİTAL BASKI</span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-label-sm text-primary tracking-wider mt-0.5 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            360° DİJİTAL SHOWROOM
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Ana Menü" class="hidden xl:flex items-center gap-1 whitespace-nowrap">
+        <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html" class="px-3 py-2 rounded-xl text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-primary transition-colors whitespace-nowrap">Ana Sayfa</a>
+
+        <div class="nav-dropdown relative">
+          <button type="button" class="nav-dropdown-btn inline-flex items-center gap-1 px-3 py-2 rounded-xl text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-primary transition-colors whitespace-nowrap">
+            <span>Ürünler</span>
+            <span class="material-symbols-outlined nav-chevron text-[18px]">expand_more</span>
+          </button>
+          <div class="nav-dropdown-panel absolute left-0 top-full pt-2 w-72 z-50">
+            <div class="rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-2 flex flex-col gap-1">
+              <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#kategoriler" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] icon-pop">redeem</span></span>
+                <div class="flex flex-col"><span class="text-label-lg">Kişiye Özel Hediyelik</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Termos, kupa, ahşap set</span></div>
+              </a>
+              <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#kategoriler" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] icon-pop">checkroom</span></span>
+                <div class="flex flex-col"><span class="text-label-lg">Tekstil &amp; Giyim</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DTF &amp; emprime baskı</span></div>
+              </a>
+              <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#kategoriler" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] icon-pop">storefront</span></span>
+                <div class="flex flex-col"><span class="text-label-lg">Tabela &amp; Reklam</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Işıklı kutu harf, totem</span></div>
+              </a>
+              <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#kategoriler" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] icon-pop">verified</span></span>
+                <div class="flex flex-col"><span class="text-label-lg text-primary">Trabzon Özel Koleksiyon</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Yöresel &amp; turistik seri</span></div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown relative">
+          <button type="button" class="nav-dropdown-btn inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-primary/15 border border-primary/30 text-label-lg text-primary transition-colors whitespace-nowrap">
+            <span>Üretim Parkuru</span>
+            <span class="material-symbols-outlined nav-chevron text-[18px]">expand_more</span>
+          </button>
+          <div class="nav-dropdown-panel absolute left-0 top-full pt-2 w-72 z-50">
+            <div class="rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-2 flex flex-col gap-1">
+              <a href="UretimParkuruDetaylari.html" class="group flex items-center gap-3 p-2.5 rounded-xl bg-primary/10 transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] icon-spin-soft">precision_manufacturing</span></span>
+                <div class="flex flex-col"><span class="text-label-lg text-primary">8 Aktif Makine Hattı</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">UV Flatbed, Lazer, DTF</span></div>
+              </a>
+              <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] icon-pop">calculate</span></span>
+                <div class="flex flex-col"><span class="text-label-lg">Akıllı Fiyat Hesaplayıcı</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Anlık m² ve adet teklifi</span></div>
+              </a>
+              <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#takip" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] icon-pop">local_shipping</span></span>
+                <div class="flex flex-col"><span class="text-label-lg">Canlı Sipariş Takip</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">7 aşamalı üretim sorgulama</span></div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="../gelismis-studyo/KendinTasarlaGelismisStudyo.html" class="group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary/10 border border-primary/25 text-label-lg text-primary hover:bg-primary hover:text-on-primary transition-all whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px] icon-pop">auto_fix_high</span>
+          <span>Kendin Tasarla</span>
+        </a>
+
+        <div class="nav-dropdown relative">
+          <button type="button" class="nav-dropdown-btn inline-flex items-center gap-1 px-3 py-2 rounded-xl text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-primary transition-colors whitespace-nowrap">
+            <span>Kurumsal</span>
+            <span class="material-symbols-outlined nav-chevron text-[18px]">expand_more</span>
+          </button>
+          <div class="nav-dropdown-panel absolute left-0 top-full pt-2 w-64 z-50">
+            <div class="rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-2 flex flex-col gap-1">
+              <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#kurumsal" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="material-symbols-outlined text-primary text-[18px] icon-pop">corporate_fare</span>
+                <span class="text-label-lg">B2B Bayilik Sistemi</span>
+              </a>
+              <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#projeler" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="material-symbols-outlined text-primary text-[18px] icon-pop">photo_library</span>
+                <span class="text-label-lg">Tamamlanan Projeler</span>
+              </a>
+              <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#iletisim" class="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span class="material-symbols-outlined text-primary text-[18px] icon-pop">location_on</span>
+                <span class="text-label-lg">Trabzon Merkez İletişim</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="open-cart-btn" type="button" aria-label="Sepeti Aç" class="group inline-flex relative items-center justify-center w-10 h-10 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px] icon-pop">shopping_bag</span>
+          <span id="cart-count-badge" role="status" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary tabular-nums text-label-sm">2</span>
+        </button>
+        <button id="theme-toggle-btn" type="button" aria-label="Tema Değiştir" class="group inline-flex items-center justify-center w-10 h-10 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-primary transition-colors">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px] icon-spin-soft">light_mode</span>
+        </button>
+        <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="group hidden sm:inline-flex items-center justify-center gap-2 px-5 h-10 rounded-xl bg-primary text-on-primary font-body text-label-lg hover:bg-industrial-orange-hover active:scale-95 transition-all shadow-md shadow-primary/20">
+          <span class="material-symbols-outlined text-[18px] icon-pop">bolt</span>
+          <span>Teklif Al</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HERO: TESİS & KAPASİTE ÖZETİ (BÖLÜNMÜŞ PANEL) -->
+    <section class="relative overflow-hidden bg-dark-surface border-b border-dark-outline-variant">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmrq74CEIR2l0fBO7TocQvSRoxA0IcckFVw9iLIyRgiNHlCC0fAQDNQ7lVXw9hd-W7PE_b48eBKnM7kf8eRSLiKwSZUdSqcubUlcxE20w8e742KCJNEoAV9QJ-MXihwHumy4PGnpDZ6kQQfBgLJKF7flmXWsHCVgIEhTjixwangu2CpjuRpsNWUkv-ilH0AxCgH7pgh2fJ_xA6yoYbfY1xmznFVWMAOWqHPw6iu3v6fthqiJihE1LTcNqToa8RKjE" alt="Yöresel Dijital Baskı endüstriyel makine parkuru" class="absolute inset-0 w-full h-full object-cover opacity-55" data-stitch-original-src="a5421418334917dd===../../images/hero_uv_flatbed_center.jpg">
+      <div class="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/85 to-dark-surface/40"></div>
+      <div class="relative z-10 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-success/15 border border-success/35 font-mono text-label-sm text-success">
+            <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>
+            8 ENDÜSTRİYEL HAT AKTİF
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+            Üretim Parkuru ve Makine Detayları
+          </h1>
+          <p class="text-body-md text-dark-on-surface-variant text-pretty max-w-2xl">
+            Trabzon merkez tesisimizde fason aracı olmadan doğrudan kendi bünyemizde çalıştırdığımız yüksek hızlı UV, CNC lazer, DTF ve sonlandırma makinelerinin teknik kapasiteleri.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="rounded-xl bg-dark-surface-container/85 backdrop-blur-md border border-dark-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-primary">MAX TABLA ALANI</span>
+            <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">250 × 130 cm</span>
+            <span class="text-body-sm text-dark-on-surface-variant">Flatbed UV Baskı</span>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container/85 backdrop-blur-md border border-dark-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-primary">OPTİK HASSASİYET</span>
+            <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">0.05 mm</span>
+            <span class="text-body-sm text-dark-on-surface-variant">CNC &amp; Fiber Lazer</span>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container/85 backdrop-blur-md border border-dark-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-primary">BASKI ÇÖZÜNÜRLÜĞÜ</span>
+            <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">2400 DPI</span>
+            <span class="text-body-sm text-dark-on-surface-variant">Beyaz + Lak Katmanlı</span>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container/85 backdrop-blur-md border border-dark-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-primary">GÜNLÜK KAPASİTE</span>
+            <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">1.450 m²</span>
+            <span class="text-body-sm text-dark-on-surface-variant">Kesintisiz Seri Üretim</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAKİNE FİLTRESİ, 2 SÜTUNLU LİSTE VE SABİT UYUMLULUK TABLOSU -->
+    <section class="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+      <div class="xl:col-span-7 flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Aktif Makine Envanteri</h2>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-mcat="all" class="mcat-btn px-4 py-2 rounded-xl bg-primary text-on-primary text-label-lg">Tümü (8)</button>
+          <button type="button" data-mcat="uv" class="mcat-btn px-4 py-2 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-label-lg hover:border-primary">UV Baskı</button>
+          <button type="button" data-mcat="laser" class="mcat-btn px-4 py-2 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-label-lg hover:border-primary">Lazer &amp; CNC</button>
+          <button type="button" data-mcat="textile" class="mcat-btn px-4 py-2 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-label-lg hover:border-primary">Tekstil &amp; DTF</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <!-- Makine 1 -->
+        <article data-mcat="uv" class="machine-card h-full rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary p-6 flex flex-col justify-between gap-5 transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">layers</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/15 text-success font-mono text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>Aktif Hat
+              </span>
+            </div>
+            <div>
+              <h3 class="font-headline text-title-lg">Sert Zemin Flatbed UV</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">250×130 cm vakumlu tabla üzerinde 10 cm kalınlığa kadar sert malzemelere beyaz + lak katmanlı baskı.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-body-sm">
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Hız</span><span class="font-mono tabular-nums font-medium">42 m²/saat</span></div>
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Kafa</span><span class="font-mono font-medium">Ricoh Gen6</span></div>
+            </div>
+          </div>
+          <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary text-label-lg text-primary">
+            <span>Bu Makineden Teklif Al</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Makine 2 -->
+        <article data-mcat="uv" class="machine-card h-full rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary p-6 flex flex-col justify-between gap-5 transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">print</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/15 text-success font-mono text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>Aktif Hat
+              </span>
+            </div>
+            <div>
+              <h3 class="font-headline text-title-lg">Rulo LED-UV Baskı Hattı</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Anında LED UV kürleme ile dış mekanda solmaya karşı 5 yıl dayanıklı yüksek renk gamlı esnek rulo baskı.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-body-sm">
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Genişlik</span><span class="font-mono tabular-nums font-medium">320 cm</span></div>
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Çözünürlük</span><span class="font-mono tabular-nums font-medium">1800 DPI</span></div>
+            </div>
+          </div>
+          <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary text-label-lg text-primary">
+            <span>Bu Makineden Teklif Al</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Makine 3 -->
+        <article data-mcat="laser" class="machine-card h-full rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary p-6 flex flex-col justify-between gap-5 transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">precision_manufacturing</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/15 text-success font-mono text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>Aktif Hat
+              </span>
+            </div>
+            <div>
+              <h3 class="font-headline text-title-lg">CNC Optik Lazer Kesim</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">0.05 mm optik kamera hizalaması ile pürüzsüz pleksi parlatma, MDF harf ve özel form kesim hattı.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-body-sm">
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Tabla</span><span class="font-mono tabular-nums font-medium">160 × 100 cm</span></div>
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Güç</span><span class="font-mono tabular-nums font-medium">150W CO2</span></div>
+            </div>
+          </div>
+          <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary text-label-lg text-primary">
+            <span>Bu Makineden Teklif Al</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Makine 4 -->
+        <article data-mcat="laser" class="machine-card h-full rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary p-6 flex flex-col justify-between gap-5 transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">flare</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/15 text-success font-mono text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>Aktif Hat
+              </span>
+            </div>
+            <div>
+              <h3 class="font-headline text-title-lg">Fiber Lazer Markalama</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Paslanmaz çelik termos, alüminyum kalem, plaket ve endüstriyel metal etiketlere silinmez mikro kazıma.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-body-sm">
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Kapasite</span><span class="font-mono tabular-nums font-medium">350 adet/sa</span></div>
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Kaynak</span><span class="font-mono font-medium">50W Raycus</span></div>
+            </div>
+          </div>
+          <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary text-label-lg text-primary">
+            <span>Bu Makineden Teklif Al</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Makine 5 -->
+        <article data-mcat="textile" class="machine-card h-full rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary p-6 flex flex-col justify-between gap-5 transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">checkroom</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/15 text-success font-mono text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>Aktif Hat
+              </span>
+            </div>
+            <div>
+              <h3 class="font-headline text-title-lg">4 Kafalı DTF Tekstil Hattı</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Pamuk, penye, kolej montu ve iş elbiselerinde yüksek yıkama dayanımlı esnek dijital transfer.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-body-sm">
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">En</span><span class="font-mono tabular-nums font-medium">60 cm Rulo</span></div>
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Yıkama</span><span class="font-mono tabular-nums font-medium">60°C Dayanım</span></div>
+            </div>
+          </div>
+          <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary text-label-lg text-primary">
+            <span>Bu Makineden Teklif Al</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Makine 6 -->
+        <article data-mcat="textile" class="machine-card h-full rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary p-6 flex flex-col justify-between gap-5 transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]">local_fire_department</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/15 text-success font-mono text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>Aktif Hat
+              </span>
+            </div>
+            <div>
+              <h3 class="font-headline text-title-lg">Süblimasyon &amp; Kalıp Pres</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Seramik kupa, puzzle, anahtarlık ve polyester tekstil ürünlerine yüksek ısı transferli kalıcı baskı.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-body-sm">
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Kapasite</span><span class="font-mono tabular-nums font-medium">500 kupa/gün</span></div>
+              <div><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant block">Sıcaklık</span><span class="font-mono tabular-nums font-medium">200°C Dijital</span></div>
+            </div>
+          </div>
+          <a href="../gelismis-studyo/KendinTasarlaGelismisStudyo.html" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary text-label-lg text-primary">
+            <span>Stüdyoda Tasarla</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </article>
+      </div>
+      </div>
+
+      <!-- MALZEME UYUMLULUK MATRİSİ TABLOSU (SAĞ SABİT PANEL) -->
+      <div class="xl:col-span-5 xl:sticky xl:top-24 rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+        <div class="p-6 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+          <h3 class="font-headline text-title-lg">Malzeme &amp; Yüzey Uyumluluk Tablosu</h3>
+          <span class="font-mono text-label-sm text-primary">TEKNİK STANDART</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant text-label-sm font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <th class="py-3.5 px-5">Yüzey / Malzeme</th>
+                <th class="py-3.5 px-5">Önerilen Hat</th>
+                <th class="py-3.5 px-5">Max Kalınlık</th>
+                <th class="py-3.5 px-5">Dış Mekan Ömrü</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant/60 dark:divide-dark-outline-variant/60 text-body-sm">
+              <tr><td class="py-3.5 px-5 font-medium">Pleksi &amp; Akrilik</td><td class="py-3.5 px-5">Flatbed UV + CNC Lazer</td><td class="py-3.5 px-5 font-mono tabular-nums">20 mm</td><td class="py-3.5 px-5 font-mono text-success">5+ Yıl</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium">Alüminyum Kompozit</td><td class="py-3.5 px-5">Flatbed UV + Router</td><td class="py-3.5 px-5 font-mono tabular-nums">4 mm</td><td class="py-3.5 px-5 font-mono text-success">7+ Yıl</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium">Paslanmaz Çelik / Termos</td><td class="py-3.5 px-5">Fiber Lazer + Döner Aparat</td><td class="py-3.5 px-5 font-mono tabular-nums">Silindirik</td><td class="py-3.5 px-5 font-mono text-success">Ömür Boyu</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium">Pamuklu Tekstil &amp; Hoodie</td><td class="py-3.5 px-5">4 Kafalı DTF Transfer</td><td class="py-3.5 px-5 font-mono tabular-nums">Kumaş</td><td class="py-3.5 px-5 font-mono text-success">60+ Yıkama</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline font-extrabold">YDB</div>
+        <span class="font-headline text-title-md">Yöresel Dijital Baskı 360°</span>
+      </div>
+      <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sanayi Mah. Baskı Cad. No: 61, Ortahisar / Trabzon • +90 (462) 321 00 61</p>
+    </div>
+  </footer>
+</div>
+
+<!-- SEPET ÇEKMECESİ -->
+<div id="cart-drawer" hidden class="fixed inset-0 z-50 bg-dark-surface/70 backdrop-blur-sm flex justify-end">
+  <div class="w-full max-w-md bg-light-surface-container dark:bg-dark-surface-container border-l border-light-outline-variant dark:border-dark-outline-variant h-full p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <h3 class="font-headline text-title-lg">Üretim Sepeti</h3>
+        <button id="close-cart-btn" type="button" aria-label="Sepeti Kapat" class="w-9 h-9 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="cart-items-list" class="mt-4 flex flex-col gap-3"></div>
+    </div>
+    <div class="pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Toplam Tutar</span>
+        <span id="cart-total-display" class="font-headline text-headline-md text-primary tabular-nums">2.157 ₺</span>
+      </div>
+      <button type="button" class="w-full py-3.5 rounded-xl bg-primary text-on-primary font-body text-label-lg hover:bg-industrial-orange-hover">Siparişi Tamamla</button>
+    </div>
+  </div>
+</div>
+
+<!-- MOBİL MENÜ ÇEKMECESİ -->
+<div id="mobile-drawer" hidden class="fixed inset-0 z-50 bg-dark-surface/80 backdrop-blur-sm flex justify-end">
+  <div class="w-80 max-w-[85vw] bg-light-surface-container dark:bg-dark-surface-container border-l border-light-outline-variant dark:border-dark-outline-variant h-full p-6 flex flex-col justify-between overflow-y-auto">
+    <div class="flex flex-col gap-5">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline font-extrabold text-sm">YDB</div>
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Menü</span>
+        </div>
+        <button id="close-mobile-btn" type="button" aria-label="Menüyü Kapat" class="w-9 h-9 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-2">
+        <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html" class="mobile-nav-link px-3 py-2.5 rounded-xl text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Ana Sayfa</a>
+        <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#kategoriler" class="mobile-nav-link px-3 py-2.5 rounded-xl text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Ürünler</a>
+        <a href="UretimParkuruDetaylari.html" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-primary/15 border border-primary/30 text-title-md text-primary">Üretim Parkuru</a>
+        <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="mobile-nav-link px-3 py-2.5 rounded-xl text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Akıllı Fiyat Hesaplayıcı</a>
+        <a href="../gelismis-studyo/KendinTasarlaGelismisStudyo.html" class="mobile-nav-link flex items-center gap-2 px-3 py-2.5 rounded-xl text-title-md text-primary hover:bg-primary/10">
+          <span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+          <span>Kendin Tasarla</span>
+        </a>
+        <a href="../digital-showroom-v1-a/YoreselDijitalBaski360_V1A.html#kurumsal" class="mobile-nav-link px-3 py-2.5 rounded-xl text-title-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Kurumsal &amp; B2B</a>
+      </nav>
+    </div>
+    <a href="../fiyat-hesaplama/AkilliFiyatHesaplama.html" class="mobile-nav-link mt-6 w-full py-3 rounded-xl bg-primary text-on-primary text-center font-body text-label-lg flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-[18px]">bolt</span>
+      <span>Hemen Teklif Al</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  const themeIcon = document.getElementById('theme-icon');
+  function applyTheme(isDark) {
+    document.documentElement.classList.toggle('dark', isDark);
+    themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    try { localStorage.setItem('ydb-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+  }
+  try { if (localStorage.getItem('ydb-theme') === 'light') applyTheme(false); } catch (e) {}
+  themeBtn.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+
+  const navDropdowns = document.querySelectorAll('.nav-dropdown');
+  document.querySelectorAll('.nav-dropdown-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const parent = btn.closest('.nav-dropdown');
+      const wasOpen = parent.classList.contains('is-open');
+      navDropdowns.forEach((d) => d.classList.remove('is-open'));
+      if (!wasOpen) parent.classList.add('is-open');
+    });
+  });
+  document.addEventListener('click', () => navDropdowns.forEach((d) => d.classList.remove('is-open')));
+
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => mobileDrawer.hidden = false);
+  document.getElementById('close-mobile-btn')?.addEventListener('click', () => mobileDrawer.hidden = true);
+  document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => mobileDrawer.hidden = true));
+
+  document.querySelectorAll('.mcat-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.mcat;
+      document.querySelectorAll('.mcat-btn').forEach((b) => {
+        b.className = 'mcat-btn px-4 py-2 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-label-lg hover:border-primary';
+      });
+      btn.className = 'mcat-btn px-4 py-2 rounded-xl bg-primary text-on-primary text-label-lg';
+      document.querySelectorAll('.machine-card').forEach((card) => {
+        card.hidden = cat !== 'all' && card.dataset.mcat !== cat;
+      });
+    });
+  });
+
+  // Shared Cart State (localStorage)
+  const CART_KEY = 'ydb-cart-v1';
+  const DEFAULT_CART = [
+    { id: 'def-1', title: 'Sert Zemin UV Pleksi (100x70 cm)', subtitle: '2 Adet • Laminasyonlu', price: 707 },
+    { id: 'def-2', title: 'Trabzon Özel Lazer Kupa', subtitle: '10 Adet • Süblimasyon', price: 1450 }
+  ];
+  const cartDrawer = document.getElementById('cart-drawer');
+  const cartList = document.getElementById('cart-items-list');
+  const cartCountBadge = document.getElementById('cart-count-badge');
+  const cartTotalDisplay = document.getElementById('cart-total-display');
+
+  function loadCart() {
+    try {
+      const raw = localStorage.getItem(CART_KEY);
+      if (!raw) return DEFAULT_CART.slice();
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : DEFAULT_CART.slice();
+    } catch (e) {
+      return DEFAULT_CART.slice();
+    }
+  }
+  function saveCart(items) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (e) {}
+  }
+  function removeCartItem(id) {
+    const items = loadCart().filter((it) => it.id !== id);
+    saveCart(items);
+    renderCart();
+  }
+  function renderCart() {
+    const items = loadCart();
+    cartCountBadge.textContent = String(items.length);
+    const total = items.reduce((sum, it) => sum + (Number(it.price) || 0), 0);
+    cartTotalDisplay.textContent = `${total.toLocaleString('tr-TR')} ₺`;
+    if (items.length === 0) {
+      cartList.innerHTML = '<p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-6 text-center">Üretim sepetiniz şu anda boş.</p>';
+      return;
+    }
+    cartList.innerHTML = items.map((it) => `
+      <div class="p-3.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex justify-between items-center gap-3">
+        <div class="min-w-0">
+          <p class="text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">${it.title}</p>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${it.subtitle}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="font-mono text-label-lg text-primary tabular-nums">${Number(it.price).toLocaleString('tr-TR')} ₺</span>
+          <button type="button" data-remove-id="${it.id}" aria-label="Ürünü Kaldır" class="w-7 h-7 rounded-lg hover:bg-error/15 text-light-on-surface-variant hover:text-error flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[16px]">delete</span>
+          </button>
+        </div>
+      </div>
+    `).join('');
+    cartList.querySelectorAll('[data-remove-id]').forEach((btn) => {
+      btn.addEventListener('click', () => removeCartItem(btn.dataset.removeId));
+    });
+  }
+
+  renderCart();
+  window.addEventListener('storage', (e) => { if (e.key === CART_KEY) renderCart(); });
+  document.getElementById('open-cart-btn').addEventListener('click', () => { renderCart(); cartDrawer.hidden = false; });
+  document.getElementById('close-cart-btn').addEventListener('click', () => cartDrawer.hidden = true);
+  cartDrawer.addEventListener('click', (e) => { if (e.target === cartDrawer) cartDrawer.hidden = true; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      cartDrawer.hidden = true;
+      mobileDrawer.hidden = true;
+      navDropdowns.forEach((d) => d.classList.remove('is-open'));
+    }
+  });
+</script>
+
+
+</body></html>
