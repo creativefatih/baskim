@@ -87,7 +87,7 @@ const STUDIO_PRODUCTS: StudioProduct[] = [
 
 const SURFACE_COLORS = [
   { hex: '#1C1C21', label: 'Obsidyen', isLight: false, swatchClass: 'bg-dark-surface-container-high' },
-  { hex: '#F97316', label: 'Turuncu', isLight: false, swatchClass: 'bg-primary' },
+  { hex: '#0098E5', label: 'CMYK Cyan', isLight: false, swatchClass: 'bg-primary' },
   { hex: '#27272A', label: 'Titanyum', isLight: false, swatchClass: 'bg-dark-outline-variant' },
   {
     hex: '#F4F4F5',
@@ -191,19 +191,47 @@ export const StudioPage: React.FC = () => {
   return (
     <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-12 flex flex-col gap-6">
       {/* ÜST BAŞLIK ŞERİDİ */}
-      <div className="rounded-2xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
-              Kendin Tasarla — Gelişmiş 3D Stüdyo
-            </h1>
-            <span className="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-mono text-label-sm">
-              PRO WORKSPACE
-            </span>
+      <div className="relative overflow-hidden rounded-2xl bg-[#00122A] border border-slate-800 p-6 md:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <SafeImage
+          src={IMAGES.heroCreativeCustom360}
+          alt="3D Stüdyo"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-35"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(95deg, rgba(0,18,42,0.95) 0%, rgba(0,24,54,0.82) 60%, rgba(0,18,42,0.55) 100%)',
+          }}
+        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
+        <div className="relative z-10">
+          <div className="flex items-center gap-2.5 text-xs font-semibold text-sky-300 mb-1">
+            <span className="h-[2px] w-6 bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
+            <span>3D Tasarım Workspace</span>
           </div>
-          <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+          <h1 className="font-headline text-headline-md text-white">
+            Kendin Tasarla — Gelişmiş 3D Stüdyo
+          </h1>
+          <p className="text-body-sm text-slate-200 mt-1">
             Kupa, Tişört, Plaket, Anahtarlık, Puzzle ve Termos modellerini 3D sahnede katmanlı olarak özelleştirin.
           </p>
+        </div>
+        <div className="relative z-10 flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => navigate('store')}
+            className="btn-fluid px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/18 border border-white/25 text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
+          >
+            <span className="relative z-10">Online Mağaza</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('calculator')}
+            className="btn-fluid px-4 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold cursor-pointer whitespace-nowrap"
+          >
+            <span className="relative z-10">Toplu Fiyat</span>
+          </button>
         </div>
       </div>
 
@@ -211,32 +239,32 @@ export const StudioPage: React.FC = () => {
       <div className="flex flex-col gap-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* SOL 9 SÜTUN: İNTERAKTİF 3D SAHNE */}
-          <div className="lg:col-span-9 relative min-h-[460px] rounded-2xl bg-dark-surface border border-dark-outline-variant overflow-hidden flex items-center justify-center p-6 select-none">
+          <div className="lg:col-span-9 relative min-h-[460px] rounded-2xl bg-gradient-to-br from-slate-50 via-white to-sky-50/40 dark:bg-dark-surface border border-slate-200 dark:border-dark-outline-variant shadow-[0_12px_36px_rgba(15,23,42,0.06)] dark:shadow-none overflow-hidden flex items-center justify-center p-6 select-none">
             <SafeImage
               src={IMAGES.heroRealUvPress}
               alt="Endüstriyel baskı hattı stüdyo arka planı"
-              className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover opacity-[0.06] dark:opacity-20 pointer-events-none"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-dark-surface/85 pointer-events-none" />
-            <div className="absolute inset-0 b2b-grid-bg-sm opacity-65 pointer-events-none" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.14)_0%,transparent_60%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-white/85 via-white/40 to-white/70 dark:from-dark-surface dark:via-dark-surface/75 dark:to-dark-surface/85 pointer-events-none" />
+            <div className="absolute inset-0 b2b-grid-bg-sm opacity-75 dark:opacity-65 pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,152,229,0.12)_0%,transparent_60%)] pointer-events-none" />
 
             {/* Üst HUD */}
             <div className="absolute top-4 inset-x-4 z-10 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface">
+                <span className="px-3 py-1 rounded-full bg-white/92 dark:bg-dark-surface-container/90 border border-slate-200 dark:border-dark-outline-variant font-mono text-label-sm text-brand-navy dark:text-dark-on-surface shadow-sm">
                   {activeProduct.label}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-dark-surface-container/90 border border-primary/40 font-mono text-label-sm text-primary">
+                <span className="px-3 py-1 rounded-full bg-sky-50/95 dark:bg-dark-surface-container/90 border border-sky-200 dark:border-primary/40 font-mono text-label-sm text-primary shadow-sm">
                   {tech}
                 </span>
               </div>
-              <div className="flex items-center gap-1 bg-dark-surface-container/90 border border-dark-outline-variant rounded-xl p-1">
+              <div className="flex items-center gap-1 bg-white/92 dark:bg-dark-surface-container/90 border border-slate-200 dark:border-dark-outline-variant rounded-xl p-1 shadow-sm">
                 <button
                   type="button"
                   aria-label="Sola Döndür"
                   onClick={() => setAngleY((prev) => prev - 15)}
-                  className="w-8 h-8 rounded-lg hover:bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-dark-surface-container-high text-brand-navy dark:text-dark-on-surface flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -244,14 +272,14 @@ export const StudioPage: React.FC = () => {
                   type="button"
                   aria-label="Sağa Döndür"
                   onClick={() => setAngleY((prev) => prev + 15)}
-                  className="w-8 h-8 rounded-lg hover:bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-dark-surface-container-high text-brand-navy dark:text-dark-on-surface flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <RotateCw className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setZoom((prev) => (prev === 1 ? 1.15 : 1))}
-                  className="px-2.5 h-8 rounded-lg hover:bg-dark-surface-container-high font-mono text-label-sm text-dark-on-surface cursor-pointer transition-colors tabular-nums"
+                  className="px-2.5 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-dark-surface-container-high font-mono text-label-sm text-brand-navy dark:text-dark-on-surface cursor-pointer transition-colors tabular-nums"
                 >
                   {zoom === 1 ? '100%' : '115%'}
                 </button>
@@ -262,7 +290,7 @@ export const StudioPage: React.FC = () => {
                   className={`w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
                     showSafe
                       ? 'bg-primary/15 text-primary'
-                      : 'hover:bg-dark-surface-container-high text-dark-on-surface-variant'
+                      : 'hover:bg-slate-100 dark:hover:bg-dark-surface-container-high text-slate-500 dark:text-dark-on-surface-variant'
                   }`}
                 >
                   <Grid3x3 className="w-4 h-4" />
@@ -271,7 +299,7 @@ export const StudioPage: React.FC = () => {
                   type="button"
                   aria-label="Sıfırla"
                   onClick={handleReset}
-                  className="w-8 h-8 rounded-lg hover:bg-dark-surface-container-high text-primary flex items-center justify-center cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-dark-surface-container-high text-primary flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <RefreshCw className="w-4 h-4" />
                 </button>
@@ -280,7 +308,7 @@ export const StudioPage: React.FC = () => {
 
             {/* 3D Ürün Gövdesi */}
             <div
-              className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-2xl border border-dark-outline-variant flex items-center justify-center shadow-2xl transition-all duration-300"
+              className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-2xl border border-slate-200 dark:border-dark-outline-variant flex items-center justify-center shadow-[0_24px_60px_rgba(15,23,42,0.18)] dark:shadow-2xl transition-all duration-300"
               style={{
                 backgroundColor: activeColor.hex,
                 transform: `perspective(950px) rotateY(${angleY}deg) scale(${zoom})`,
@@ -292,7 +320,7 @@ export const StudioPage: React.FC = () => {
                 style={{
                   color: activeColor.isLight
                     ? 'rgba(24, 24, 27, 0.22)'
-                    : 'rgba(255, 255, 255, 0.12)',
+                    : 'rgba(255, 255, 255, 0.14)',
                 }}
               />
               <div
@@ -303,11 +331,11 @@ export const StudioPage: React.FC = () => {
                 style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
                 className={`absolute cursor-grab active:cursor-grabbing px-5 py-3 rounded-xl border ${
                   showSafe ? 'border-dashed border-primary/85' : 'border-transparent'
-                } bg-dark-surface/75 backdrop-blur-sm flex flex-col items-center gap-0.5 shadow-xl text-center touch-none`}
+                } bg-slate-900/75 dark:bg-dark-surface/75 backdrop-blur-sm flex flex-col items-center gap-0.5 shadow-xl text-center touch-none`}
               >
                 <ActiveEmblemIcon className="w-6 h-6 text-primary mb-0.5" />
                 <span
-                  className={`${activeFont} ${activeSize} text-dark-on-surface tracking-tight`}
+                  className={`${activeFont} ${activeSize} text-white tracking-tight`}
                 >
                   {mainText || 'TASARIM'}
                 </span>
@@ -319,10 +347,10 @@ export const StudioPage: React.FC = () => {
 
             {/* Alt HUD */}
             <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-2">
-              <span className="font-mono text-label-sm text-dark-on-surface-variant">
+              <span className="font-mono text-label-sm text-slate-600 dark:text-dark-on-surface-variant bg-white/80 dark:bg-transparent px-2.5 py-1 rounded-lg">
                 Sürükle &amp; Konumlandır • 300 DPI Baskı Alanı
               </span>
-              <span className="px-3 py-1 rounded-lg bg-dark-surface-container/90 border border-dark-outline-variant font-mono text-label-sm text-primary tabular-nums shrink-0">
+              <span className="px-3 py-1 rounded-lg bg-white/92 dark:bg-dark-surface-container/90 border border-slate-200 dark:border-dark-outline-variant font-mono text-label-sm text-primary tabular-nums shrink-0 shadow-sm">
                 {activeProduct.price} ₺ / adet
               </span>
             </div>

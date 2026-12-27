@@ -1,10 +1,13 @@
 import React from 'react';
-import { ChevronDown, ShieldCheck, Wand2, X, Zap } from 'lucide-react';
+import { ChevronDown, ShieldCheck, Store, X, Zap } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const MobileDrawer: React.FC = () => {
-  const { mobileMenuOpen, setMobileMenuOpen, navigate, page, machines, isAdmin, isApprovedB2B, firebaseUser } = useApp();
+  const { mobileMenuOpen, setMobileMenuOpen, navigate, page, machines, isAdmin, isApprovedB2B, firebaseUser, siteSettings } = useApp();
   const activeMachineCount = machines.filter((m) => (m.status || 'active') === 'active').length;
+  const logoSrc =
+    siteSettings.headerLogoUrl?.trim() ||
+    '/assets/aistudio/Yatay_Trabzon_Bask__Merkezi_Logosu_71285a00.png';
 
   if (!mobileMenuOpen) return null;
 
@@ -18,14 +21,18 @@ export const MobileDrawer: React.FC = () => {
       <div className="w-80 max-w-[85vw] bg-light-surface-container dark:bg-dark-surface-container border-l border-light-outline-variant dark:border-dark-outline-variant h-full p-6 flex flex-col justify-between overflow-y-auto">
         <div className="flex flex-col gap-5">
           <div className="flex items-center justify-between pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline font-extrabold text-sm">
-                YDB
-              </div>
-              <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-                Menü
-              </span>
-            </div>
+            <button
+              type="button"
+              onClick={() => navigate('home', 'hero')}
+              aria-label="Trabzon Baskı Merkezi"
+              className="inline-flex items-center rounded-lg dark:bg-white/95 dark:px-2 dark:py-1 cursor-pointer"
+            >
+              <img
+                src={logoSrc}
+                alt={siteSettings.brandName || 'Trabzon Baskı Merkezi'}
+                className="h-12 w-auto max-w-[205px] object-contain"
+              />
+            </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
@@ -121,18 +128,18 @@ export const MobileDrawer: React.FC = () => {
               </div>
             </details>
 
-            {/* 5. Kendin Tasarla */}
+            {/* 5. Mağaza */}
             <button
               type="button"
-              onClick={() => navigate('studio')}
+              onClick={() => navigate('store')}
               className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-title-md transition-colors cursor-pointer ${
-                page === 'studio'
+                page === 'store'
                   ? 'bg-primary text-on-primary'
                   : 'bg-primary/15 border border-primary/30 text-primary'
               }`}
             >
-              <Wand2 className="w-5 h-5" />
-              <span>Kendin Tasarla</span>
+              <Store className="w-5 h-5" />
+              <span>Mağaza</span>
             </button>
 
             {/* 6. İletişim */}

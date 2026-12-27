@@ -42,6 +42,16 @@ service cloud.firestore {
       );
     }
 
+    function isStaff() {
+      return isAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'staff' &&
+        (!('staffActive' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data) ||
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.staffActive == true)
+      );
+    }
+
     // ===============================================================
     // Entity Validation Blueprints (Anti-Update-Gap)
     // ===============================================================
@@ -50,16 +60,19 @@ service cloud.firestore {
           'uid', 'displayName', 'email', 'role', 'b2bStatus', 'discountRate', 'createdAt', 'updatedAt'
         ]) &&
         data.keys().hasOnly([
-          'uid', 'displayName', 'email', 'phone', 'companyName', 'role', 'b2bStatus', 'discountRate', 'createdAt', 'updatedAt'
+          'uid', 'displayName', 'email', 'phone', 'companyName', 'role', 'b2bStatus', 'discountRate',
+          'staffTitle', 'staffActive', 'createdAt', 'updatedAt'
         ]) &&
         isValidId(data.uid) &&
         data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
         data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
         (!('phone' in data) || (data.phone is string && data.phone.size() <= 32)) &&
         (!('companyName' in data) || (data.companyName is string && data.companyName.size() <= 140)) &&
-        data.role in ['customer', 'b2b', 'admin'] &&
+        data.role in ['customer', 'b2b', 'staff', 'admin'] &&
         data.b2bStatus in ['none', 'pending', 'approved', 'rejected'] &&
         data.discountRate is number && data.discountRate >= 0 && data.discountRate <= 50 &&
+        (!('staffTitle' in data) || (data.staffTitle is string && data.staffTitle.size() <= 80)) &&
+        (!('staffActive' in data) || data.staffActive is bool) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -69,14 +82,21 @@ service cloud.firestore {
           'id', 'category', 'title', 'subtitle', 'price', 'b2bPrice', 'unit', 'tech', 'image', 'icon', 'targetPage', 'stockStatus', 'active', 'updatedAt'
         ]) &&
         data.keys().hasOnly([
-          'id', 'category', 'title', 'subtitle', 'price', 'b2bPrice', 'unit', 'tech', 'image', 'icon', 'targetPage', 'calcId', 'badge', 'stockStatus', 'active', 'updatedAt'
+          'id', 'category', 'title', 'subtitle', 'description', 'sku', 'price', 'compareAtPrice',
+          'b2bPrice', 'stockQty', 'unit', 'tech', 'image', 'icon', 'targetPage', 'calcId', 'badge',
+          'featured', 'bestSeller', 'tags', 'variants', 'rating', 'reviewCount', 'sortOrder',
+          'stockStatus', 'active', 'updatedAt'
         ]) &&
         isValidId(data.id) &&
         data.category is string && data.category.size() >= 1 && data.category.size() <= 64 &&
         data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
         data.subtitle is string && data.subtitle.size() >= 2 && data.subtitle.size() <= 360 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 1800)) &&
+        (!('sku' in data) || (data.sku is string && data.sku.size() <= 64)) &&
         data.price is number && data.price >= 0 && data.price <= 1000000 &&
+        (!('compareAtPrice' in data) || (data.compareAtPrice is number && data.compareAtPrice >= 0 && data.compareAtPrice <= 2000000)) &&
         data.b2bPrice is number && data.b2bPrice >= 0 && data.b2bPrice <= 1000000 &&
+        (!('stockQty' in data) || (data.stockQty is number && data.stockQty >= 0 && data.stockQty <= 1000000)) &&
         data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 32 &&
         data.tech is string && data.tech.size() >= 1 && data.tech.size() <= 80 &&
         data.image is string && data.image.size() >= 1 && data.image.size() <= 512 &&
@@ -84,9 +104,81 @@ service cloud.firestore {
         data.targetPage is string && data.targetPage.size() >= 1 && data.targetPage.size() <= 64 &&
         (!('calcId' in data) || (data.calcId is string && data.calcId.size() <= 64)) &&
         (!('badge' in data) || (data.badge is string && data.badge.size() <= 48)) &&
+        (!('featured' in data) || data.featured is bool) &&
+        (!('bestSeller' in data) || data.bestSeller is bool) &&
+        (!('tags' in data) || (data.tags is list && data.tags.size() <= 16)) &&
+        (!('variants' in data) || (data.variants is list && data.variants.size() <= 20)) &&
+        (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5)) &&
+        (!('reviewCount' in data) || (data.reviewCount is number && data.reviewCount >= 0 && data.reviewCount <= 100000)) &&
+        (!('sortOrder' in data) || (data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 9999)) &&
         data.stockStatus in ['in_stock', 'low_stock', 'out_of_stock'] &&
         data.active is bool &&
         data.updatedAt is timestamp;
+    }
+
+    function isValidStoreCategory(data) {
+      return data.keys().hasAll(['id', 'name', 'slug', 'sortOrder', 'active', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'name', 'slug', 'description', 'accentColor', 'sortOrder', 'active', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 64 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 240)) &&
+        (!('accentColor' in data) || (data.accentColor is string && data.accentColor.size() <= 20)) &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 9999 &&
+        data.active is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStoreCoupon(data) {
+      return data.keys().hasAll([
+          'id', 'code', 'title', 'discountType', 'value', 'minOrderTotal', 'usageLimit', 'usedCount', 'active', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'code', 'title', 'discountType', 'value', 'minOrderTotal', 'usageLimit', 'usedCount', 'expiresAt', 'active', 'updatedAt'
+        ]) &&
+        data.id is string && data.id.matches('^[A-Z0-9_\\-]{3,32}$') &&
+        data.code is string && data.code.size() >= 3 && data.code.size() <= 32 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 100 &&
+        data.discountType in ['percent', 'fixed'] &&
+        data.value is number && data.value >= 1 && data.value <= 100000 &&
+        data.minOrderTotal is number && data.minOrderTotal >= 0 && data.minOrderTotal <= 1000000 &&
+        data.usageLimit is number && data.usageLimit >= 0 && data.usageLimit <= 1000000 &&
+        data.usedCount is number && data.usedCount >= 0 && data.usedCount <= 1000000 &&
+        (!('expiresAt' in data) || (data.expiresAt is string && data.expiresAt.size() <= 20)) &&
+        data.active is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStoreReview(data) {
+      return data.keys().hasAll(['productId', 'ownerUid', 'authorName', 'rating', 'comment', 'approved', 'createdAt']) &&
+        data.keys().hasOnly(['productId', 'ownerUid', 'authorName', 'rating', 'comment', 'approved', 'createdAt']) &&
+        isValidId(data.productId) &&
+        isValidId(data.ownerUid) &&
+        data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80 &&
+        data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+        data.comment is string && data.comment.size() >= 4 && data.comment.size() <= 800 &&
+        data.approved is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidMachineJobSummary(job) {
+      return job == null || (
+        job is map &&
+        job.keys().hasAll(['orderCode', 'title', 'maskedClient', 'productType', 'quantity', 'priority']) &&
+        job.keys().hasOnly([
+          'orderCode', 'title', 'maskedClient', 'productType', 'quantity', 'priority',
+          'dueDate', 'assignedStaffName', 'startedAt'
+        ]) &&
+        job.orderCode is string && job.orderCode.size() >= 1 && job.orderCode.size() <= 32 &&
+        job.title is string && job.title.size() >= 1 && job.title.size() <= 120 &&
+        job.maskedClient is string && job.maskedClient.size() >= 1 && job.maskedClient.size() <= 64 &&
+        job.productType is string && job.productType.size() >= 1 && job.productType.size() <= 48 &&
+        job.quantity is number && job.quantity >= 1 && job.quantity <= 1000000 &&
+        job.priority in ['normal', 'high', 'urgent'] &&
+        (!('dueDate' in job) || (job.dueDate is string && job.dueDate.size() <= 20)) &&
+        (!('assignedStaffName' in job) || (job.assignedStaffName is string && job.assignedStaffName.size() <= 60)) &&
+        (!('startedAt' in job) || (job.startedAt is string && job.startedAt.size() <= 20))
+      );
     }
 
     function isValidMachineAsset(data) {
@@ -94,7 +186,8 @@ service cloud.firestore {
           'id', 'title', 'description', 'category', 'spec1Label', 'spec1Value', 'spec2Label', 'spec2Value', 'ctaLabel', 'targetPage', 'icon', 'image', 'status', 'updatedAt'
         ]) &&
         data.keys().hasOnly([
-          'id', 'title', 'description', 'category', 'spec1Label', 'spec1Value', 'spec2Label', 'spec2Value', 'ctaLabel', 'targetPage', 'calcId', 'icon', 'image', 'status', 'updatedAt'
+          'id', 'title', 'description', 'category', 'spec1Label', 'spec1Value', 'spec2Label', 'spec2Value', 'ctaLabel', 'targetPage', 'calcId', 'icon', 'image', 'status',
+          'operationalStatus', 'activeJob', 'nextJob', 'queuedCount', 'updatedAt'
         ]) &&
         isValidId(data.id) &&
         data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
@@ -110,6 +203,10 @@ service cloud.firestore {
         data.icon in ['layers', 'printer', 'cog', 'sparkles', 'shirt', 'flame'] &&
         data.image is string && data.image.size() >= 1 && data.image.size() <= 512 &&
         data.status in ['active', 'maintenance', 'offline'] &&
+        (!('operationalStatus' in data) || data.operationalStatus in ['idle', 'running', 'maintenance', 'offline']) &&
+        (!('activeJob' in data) || isValidMachineJobSummary(data.activeJob)) &&
+        (!('nextJob' in data) || isValidMachineJobSummary(data.nextJob)) &&
+        (!('queuedCount' in data) || (data.queuedCount is number && data.queuedCount >= 0 && data.queuedCount <= 500)) &&
         data.updatedAt is timestamp;
     }
 
@@ -118,18 +215,52 @@ service cloud.firestore {
           'code', 'ownerUid', 'customerName', 'channel', 'title', 'estimate', 'stage', 'total', 'status', 'createdAt', 'updatedAt'
         ]) &&
         data.keys().hasOnly([
-          'code', 'ownerUid', 'customerName', 'channel', 'title', 'estimate', 'stage', 'total', 'status', 'notes', 'createdAt', 'updatedAt'
+          'code', 'ownerUid', 'customerName', 'customerLabelMasked', 'channel', 'title', 'estimate', 'stage', 'total',
+          'subtotal', 'discountAmount', 'couponCode', 'shippingFee', 'taxAmount',
+          'shippingMethod', 'paymentMethod', 'customerPhone', 'customerEmail',
+          'shippingAddress', 'shippingCity', 'invoiceType', 'taxOffice', 'taxNumber',
+          'trackingNumber', 'itemsSummary', 'status', 'notes',
+          'productType', 'quantity', 'priority', 'dueDate', 'attachmentsMeta',
+          'assignedStaffUid', 'assignedStaffName', 'assignedMachineId', 'assignedMachineName',
+          'queueOrder', 'createdAt', 'updatedAt'
         ]) &&
         data.code is string && data.code.size() >= 4 && data.code.size() <= 32 &&
         isValidId(data.ownerUid) &&
         data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        (!('customerLabelMasked' in data) || (data.customerLabelMasked is string && data.customerLabelMasked.size() <= 80)) &&
         data.channel in ['customer', 'b2b'] &&
         data.title is string && data.title.size() >= 2 && data.title.size() <= 200 &&
         data.estimate is string && data.estimate.size() >= 2 && data.estimate.size() <= 160 &&
         data.stage is number && data.stage >= 1 && data.stage <= 7 &&
         data.total is number && data.total >= 0 && data.total <= 10000000 &&
+        (!('subtotal' in data) || (data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 10000000)) &&
+        (!('discountAmount' in data) || (data.discountAmount is number && data.discountAmount >= 0 && data.discountAmount <= 10000000)) &&
+        (!('couponCode' in data) || (data.couponCode is string && data.couponCode.size() <= 32)) &&
+        (!('shippingFee' in data) || (data.shippingFee is number && data.shippingFee >= 0 && data.shippingFee <= 100000)) &&
+        (!('taxAmount' in data) || (data.taxAmount is number && data.taxAmount >= 0 && data.taxAmount <= 10000000)) &&
+        (!('shippingMethod' in data) || data.shippingMethod in ['pickup', 'standard', 'express']) &&
+        (!('paymentMethod' in data) || data.paymentMethod in ['card', 'transfer', 'cod']) &&
+        (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 32)) &&
+        (!('customerEmail' in data) || (data.customerEmail is string && data.customerEmail.size() <= 140)) &&
+        (!('shippingAddress' in data) || (data.shippingAddress is string && data.shippingAddress.size() <= 360)) &&
+        (!('shippingCity' in data) || (data.shippingCity is string && data.shippingCity.size() <= 64)) &&
+        (!('invoiceType' in data) || data.invoiceType in ['individual', 'corporate']) &&
+        (!('taxOffice' in data) || (data.taxOffice is string && data.taxOffice.size() <= 100)) &&
+        (!('taxNumber' in data) || (data.taxNumber is string && data.taxNumber.size() <= 32)) &&
+        (!('trackingNumber' in data) || (data.trackingNumber is string && data.trackingNumber.size() <= 64)) &&
+        (!('itemsSummary' in data) || (data.itemsSummary is string && data.itemsSummary.size() <= 1200)) &&
         data.status in ['open', 'in_production', 'completed', 'cancelled'] &&
         (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        (!('productType' in data) || (data.productType is string && data.productType.size() <= 48)) &&
+        (!('quantity' in data) || (data.quantity is number && data.quantity >= 1 && data.quantity <= 1000000)) &&
+        (!('priority' in data) || data.priority in ['normal', 'high', 'urgent']) &&
+        (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 20)) &&
+        (!('attachmentsMeta' in data) || (data.attachmentsMeta is list && data.attachmentsMeta.size() <= 10 && (data.attachmentsMeta.size() == 0 || data.attachmentsMeta[0] is map))) &&
+        (!('assignedStaffUid' in data) || (data.assignedStaffUid is string && data.assignedStaffUid.size() <= 128)) &&
+        (!('assignedStaffName' in data) || (data.assignedStaffName is string && data.assignedStaffName.size() <= 120)) &&
+        (!('assignedMachineId' in data) || (data.assignedMachineId is string && data.assignedMachineId.size() <= 128)) &&
+        (!('assignedMachineName' in data) || (data.assignedMachineName is string && data.assignedMachineName.size() <= 140)) &&
+        (!('queueOrder' in data) || (data.queueOrder is number && data.queueOrder >= 0 && data.queueOrder <= 100000)) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -159,8 +290,21 @@ service cloud.firestore {
           'announcement', 'showAnnouncement', 'address', 'phone', 'mobile', 'whatsapp', 'email', 'workingHours', 'b2bDefaultDiscount', 'updatedAt'
         ]) &&
         data.keys().hasOnly([
-          'announcement', 'showAnnouncement', 'address', 'phone', 'mobile', 'whatsapp', 'email', 'workingHours', 'b2bDefaultDiscount', 'updatedAt'
+          'brandName', 'tagline', 'headerLogoUrl', 'footerLogoUrl', 'logoHeightPx',
+          'footerBio', 'copyrightText', 'metaDescription',
+          'announcement', 'showAnnouncement', 'address', 'phone', 'mobile', 'whatsapp', 'email', 'workingHours', 'b2bDefaultDiscount',
+          'storeOpen', 'storeBannerTitle', 'storeBannerSubtitle',
+          'freeShippingThreshold', 'standardShippingFee', 'expressShippingFee', 'codFee', 'taxRate',
+          'bankAccountName', 'bankIban', 'socialLinks', 'heroSlides', 'updatedAt'
         ]) &&
+        (!('brandName' in data) || (data.brandName is string && data.brandName.size() <= 100)) &&
+        (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 180)) &&
+        (!('headerLogoUrl' in data) || (data.headerLogoUrl is string && data.headerLogoUrl.size() <= 512)) &&
+        (!('footerLogoUrl' in data) || (data.footerLogoUrl is string && data.footerLogoUrl.size() <= 512)) &&
+        (!('logoHeightPx' in data) || (data.logoHeightPx is number && data.logoHeightPx >= 40 && data.logoHeightPx <= 110)) &&
+        (!('footerBio' in data) || (data.footerBio is string && data.footerBio.size() <= 500)) &&
+        (!('copyrightText' in data) || (data.copyrightText is string && data.copyrightText.size() <= 200)) &&
+        (!('metaDescription' in data) || (data.metaDescription is string && data.metaDescription.size() <= 320)) &&
         data.announcement is string && data.announcement.size() <= 220 &&
         data.showAnnouncement is bool &&
         data.address is string && data.address.size() >= 4 && data.address.size() <= 240 &&
@@ -170,6 +314,18 @@ service cloud.firestore {
         data.email is string && data.email.size() >= 5 && data.email.size() <= 140 &&
         data.workingHours is string && data.workingHours.size() >= 3 && data.workingHours.size() <= 100 &&
         data.b2bDefaultDiscount is number && data.b2bDefaultDiscount >= 0 && data.b2bDefaultDiscount <= 50 &&
+        (!('storeOpen' in data) || data.storeOpen is bool) &&
+        (!('storeBannerTitle' in data) || (data.storeBannerTitle is string && data.storeBannerTitle.size() <= 140)) &&
+        (!('storeBannerSubtitle' in data) || (data.storeBannerSubtitle is string && data.storeBannerSubtitle.size() <= 320)) &&
+        (!('freeShippingThreshold' in data) || (data.freeShippingThreshold is number && data.freeShippingThreshold >= 0 && data.freeShippingThreshold <= 1000000)) &&
+        (!('standardShippingFee' in data) || (data.standardShippingFee is number && data.standardShippingFee >= 0 && data.standardShippingFee <= 10000)) &&
+        (!('expressShippingFee' in data) || (data.expressShippingFee is number && data.expressShippingFee >= 0 && data.expressShippingFee <= 10000)) &&
+        (!('codFee' in data) || (data.codFee is number && data.codFee >= 0 && data.codFee <= 10000)) &&
+        (!('taxRate' in data) || (data.taxRate is number && data.taxRate >= 0 && data.taxRate <= 40)) &&
+        (!('bankAccountName' in data) || (data.bankAccountName is string && data.bankAccountName.size() <= 140)) &&
+        (!('bankIban' in data) || (data.bankIban is string && data.bankIban.size() <= 64)) &&
+        (!('socialLinks' in data) || (data.socialLinks is map && data.socialLinks.size() <= 10)) &&
+        (!('heroSlides' in data) || (data.heroSlides is list && data.heroSlides.size() <= 8)) &&
         data.updatedAt is timestamp;
     }
 
@@ -177,10 +333,10 @@ service cloud.firestore {
     // Collections
     // ===============================================================
 
-    // 1. User Profiles (PII protected: Owner or Admin only)
+    // 1. User Profiles (PII protected: Owner, Staff for assignment/picker, or Admin)
     match /users/{userId} {
-      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
-      allow list: if isAdmin();
+      allow get: if isValidId(userId) && (isOwner(userId) || isStaff());
+      allow list: if isStaff();
 
       allow create: if isVerified() &&
         isValidId(userId) &&
@@ -189,13 +345,13 @@ service cloud.firestore {
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time &&
         (
-          isAdmin() ||
           (
             isOwner(userId) &&
             incoming().role == 'customer' &&
             incoming().b2bStatus in ['none', 'pending'] &&
             incoming().discountRate == 0
-          )
+          ) ||
+          isAdmin()
         );
 
       allow update: if isVerified() &&
@@ -205,14 +361,17 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
         (
-          isAdmin() ||
           (
             isOwner(userId) &&
             incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'companyName', 'b2bStatus', 'updatedAt']) &&
             incoming().role == existing().role &&
             incoming().discountRate == existing().discountRate &&
-            (incoming().b2bStatus == existing().b2bStatus || (existing().b2bStatus == 'none' && incoming().b2bStatus == 'pending'))
-          )
+            (
+              incoming().b2bStatus == existing().b2bStatus ||
+              (existing().b2bStatus in ['none', 'rejected'] && incoming().b2bStatus == 'pending')
+            )
+          ) ||
+          isAdmin()
         );
 
       allow delete: if isValidId(userId) && isAdmin();
@@ -238,6 +397,70 @@ service cloud.firestore {
       allow delete: if isValidId(productId) && isAdmin();
     }
 
+    // 2b. Store Categories (Public read for storefront, Admin-only CRUD)
+    match /storeCategories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if true;
+
+      allow create: if isValidId(categoryId) &&
+        isValidStoreCategory(incoming()) &&
+        incoming().id == categoryId &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isValidId(categoryId) &&
+        isValidStoreCategory(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow delete: if isValidId(categoryId) && isAdmin();
+    }
+
+    // 2c. Store Coupons (Exact-ID get lookup to validate code; list & CRUD admin-only)
+    match /coupons/{couponId} {
+      allow get: if couponId.matches('^[A-Z0-9_\\-]{3,32}$');
+      allow list: if isAdmin();
+
+      allow create: if couponId.matches('^[A-Z0-9_\\-]{3,32}$') &&
+        isValidStoreCoupon(incoming()) &&
+        incoming().id == couponId &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if couponId.matches('^[A-Z0-9_\\-]{3,32}$') &&
+        isValidStoreCoupon(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow delete: if couponId.matches('^[A-Z0-9_\\-]{3,32}$') && isAdmin();
+    }
+
+    // 2d. Product Reviews (Approved public read, verified user submit pending, admin moderate)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().approved == true || isAdmin());
+      allow list: if existing().approved == true || isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(reviewId) &&
+        isValidStoreReview(incoming()) &&
+        incoming().createdAt == request.time &&
+        (
+          isAdmin() ||
+          (incoming().ownerUid == request.auth.uid && incoming().approved == false)
+        );
+
+      allow update: if isValidId(reviewId) &&
+        isValidStoreReview(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().productId == existing().productId &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin();
+
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
     // 3. Industrial Machines (Public read for storefront, Admin-only CRUD)
     match /machines/{machineId} {
       allow get: if isValidId(machineId);
@@ -253,15 +476,23 @@ service cloud.firestore {
         isValidMachineAsset(incoming()) &&
         incoming().id == existing().id &&
         incoming().updatedAt == request.time &&
-        isAdmin();
+        (
+          isAdmin() ||
+          (
+            isStaff() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'operationalStatus', 'activeJob', 'nextJob', 'queuedCount', 'updatedAt'
+            ])
+          )
+        );
 
       allow delete: if isValidId(machineId) && isAdmin();
     }
 
-    // 4. Orders (Owner reads/creates own, Admin manages all)
+    // 4. Orders (Owner reads/creates own, Staff & Admin manage workflow/queues)
     match /orders/{orderId} {
-      allow get: if isValidId(orderId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
-      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isStaff());
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isStaff());
 
       allow create: if isVerified() &&
         isValidId(orderId) &&
@@ -269,7 +500,7 @@ service cloud.firestore {
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time &&
         (
-          isAdmin() ||
+          isStaff() ||
           (
             incoming().ownerUid == request.auth.uid &&
             incoming().stage == 1 &&
@@ -286,6 +517,16 @@ service cloud.firestore {
         incoming().updatedAt == request.time &&
         (
           isAdmin() ||
+          (
+            isStaff() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'stage', 'status', 'estimate', 'notes', 'trackingNumber', 'priority', 'dueDate',
+              'productType', 'quantity', 'attachmentsMeta',
+              'assignedStaffUid', 'assignedStaffName',
+              'assignedMachineId', 'assignedMachineName',
+              'queueOrder', 'customerLabelMasked', 'updatedAt'
+            ])
+          ) ||
           (
             existing().ownerUid == request.auth.uid &&
             existing().status != 'completed' &&

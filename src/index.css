@@ -2,36 +2,46 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-industrial-orange: #F97316;
-  --color-industrial-orange-hover: #EA580C;
-  --color-primary: #F97316;
-  --color-on-primary: #0A0A0B;
-  --color-primary-container: #341100;
-  --color-on-primary-container: #FFDBCA;
-  --color-success: #10B981;
-  --color-on-success: #052E16;
-  --color-warning: #F59E0B;
-  --color-on-warning: #0A0A0B;
-  --color-error: #EF4444;
-  --color-on-error: #1C1C1C;
+  /* Trabzon Baskı Merkezi — Brand Logo CMYK & Navy Palette */
+  --color-brand-navy: #001C3E;
+  --color-brand-navy-mid: #002D62;
+  --color-cmyk-cyan: #0098E5;
+  --color-cmyk-cyan-hover: #007BC0;
+  --color-cmyk-magenta: #F4006B;
+  --color-cmyk-yellow: #FCD400;
+  --color-cmyk-key: #1C1C1E;
 
-  --color-light-surface: #F4F4F5;
-  --color-light-on-surface: #09090B;
-  --color-light-surface-container-low: #FAFAFA;
+  /* Map primary / accent tokens directly to logo colors */
+  --color-industrial-orange: #0098E5;
+  --color-industrial-orange-hover: #007BC0;
+  --color-primary: #0098E5;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E6F6FE;
+  --color-on-primary-container: #001C3E;
+  --color-success: #059669;
+  --color-on-success: #FFFFFF;
+  --color-warning: #D97706;
+  --color-on-warning: #FFFFFF;
+  --color-error: #DC2626;
+  --color-on-error: #FFFFFF;
+
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #001C3E;
+  --color-light-surface-container-low: #F5F9FE;
   --color-light-surface-container: #FFFFFF;
-  --color-light-surface-container-high: #E4E4E7;
-  --color-light-on-surface-variant: #52525B;
-  --color-light-outline: #71717A;
-  --color-light-outline-variant: #D4D4D8;
+  --color-light-surface-container-high: #EAF2FA;
+  --color-light-on-surface-variant: #3D526D;
+  --color-light-outline: #647D9C;
+  --color-light-outline-variant: #DCE6F2;
 
-  --color-dark-surface: #0A0A0B;
+  --color-dark-surface: #070D17;
   --color-dark-on-surface: #FFFFFF;
-  --color-dark-surface-container-low: #101013;
-  --color-dark-surface-container: #141417;
-  --color-dark-surface-container-high: #1C1C21;
-  --color-dark-on-surface-variant: #A1A1AA;
-  --color-dark-outline: #71717A;
-  --color-dark-outline-variant: #27272A;
+  --color-dark-surface-container-low: #0B1524;
+  --color-dark-surface-container: #0F1B2E;
+  --color-dark-surface-container-high: #17263F;
+  --color-dark-on-surface-variant: #A7B8CE;
+  --color-dark-outline: #5B718E;
+  --color-dark-outline-variant: #223552;
 
   --font-display: "Plus Jakarta Sans", sans-serif;
   --font-headline: "Plus Jakarta Sans", sans-serif;
@@ -105,17 +115,29 @@
   --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Signature CMYK Print-Registration Accent Bar */
+.cmyk-accent-bar {
+  background: linear-gradient(
+    90deg,
+    #001C3E 0%,
+    #0098E5 25%,
+    #F4006B 52%,
+    #FCD400 78%,
+    #1C1C1E 100%
+  );
+}
+
 .b2b-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(249, 115, 22, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(249, 115, 22, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 152, 229, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 28, 62, 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 .b2b-grid-bg-sm {
   background-image:
-    linear-gradient(to right, rgba(249, 115, 22, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(249, 115, 22, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 152, 229, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 0, 107, 0.045) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -129,15 +151,94 @@
 
 .hero-slide {
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+  transform: scale(1.06);
+  clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
+  transition:
+    opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 950ms cubic-bezier(0.77, 0, 0.175, 1),
     transform 6500ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
+  will-change: transform, opacity, clip-path;
+  z-index: 0;
+}
+
+.hero-slide.is-prev {
+  opacity: 0.88;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  transform: scale(1.02);
+  z-index: 1;
 }
 
 .hero-slide.is-active {
-  opacity: 0.75;
+  opacity: 0.92;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
   transform: scale(1);
+  filter: saturate(1.12) contrast(1.05);
+  z-index: 2;
+}
+
+.dark .hero-slide.is-active {
+  opacity: 0.88;
+  filter: saturate(1.1) contrast(1.05);
+}
+
+@keyframes hero-text-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-text-enter {
+  animation: hero-text-rise 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-text-enter-delay-1 {
+  animation: hero-text-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+.hero-text-enter-delay-2 {
+  animation: hero-text-rise 720ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+@keyframes hero-progress-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: hero-progress-sweep 5.5s linear forwards;
+}
+
+.hero-progress-bar[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Creative hero slide selector deck cards */
+.hero-deck-card {
+  transition:
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+  will-change: transform;
+}
+
+.hero-deck-card:hover {
+  transform: translate3d(-6px, -2px, 0);
+}
+
+.hero-deck-card.is-active {
+  transform: translate3d(-10px, 0, 0) scale(1.02);
 }
 
 @keyframes icon-float {
@@ -177,9 +278,133 @@
   animation-duration: 3s;
 }
 
+/* Fluid sheen button interaction (GPU transform only) */
+.btn-fluid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-fluid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 76%
+  );
+  transform: translate3d(-125%, 0, 0);
+  transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-fluid:hover::before {
+  transform: translate3d(125%, 0, 0);
+}
+
+.btn-fluid:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.btn-fluid:active {
+  transform: translate3d(0, 0, 0) scale(0.97);
+}
+
+/* Fluid E-Commerce Store Product Cards */
+.store-card {
+  position: relative;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease;
+  will-change: transform;
+}
+
+.store-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0098E5 0%, #F4006B 52%, #FCD400 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.store-card:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow:
+    0 22px 44px -16px rgba(0, 28, 62, 0.18),
+    0 10px 24px -12px rgba(0, 152, 229, 0.2);
+}
+
+.store-card:hover::after {
+  transform: scaleX(1);
+}
+
+.dark .store-card:hover {
+  box-shadow:
+    0 24px 50px -16px rgba(0, 0, 0, 0.58),
+    0 10px 26px -12px rgba(0, 152, 229, 0.28);
+}
+
+.store-card-media {
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.store-card:hover .store-card-media {
+  transform: scale(1.075);
+}
+
+.store-card-quickbar {
+  transform: translate3d(0, 100%, 0);
+  opacity: 0;
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 240ms ease;
+}
+
+.store-card:hover .store-card-quickbar,
+.store-card:focus-within .store-card-quickbar {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+@keyframes add-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.btn-added-pop {
+  animation: add-pop 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cards with crisp navy-tinted elevation & CMYK hover aura */
 .showcase-card {
   transform: translateY(0) scale(1);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 8px 26px rgba(0, 28, 62, 0.07), 0 1px 3px rgba(0, 28, 62, 0.04);
   transition:
     transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -188,13 +413,60 @@
 }
 
 .showcase-card:hover {
-  transform: translateY(-10px) scale(1.045);
-  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.52);
+  transform: translateY(-8px) scale(1.028);
+  box-shadow:
+    0 20px 44px rgba(0, 152, 229, 0.14),
+    0 8px 24px rgba(244, 0, 107, 0.06),
+    0 6px 18px rgba(0, 28, 62, 0.08);
   z-index: 10;
+}
+
+.dark .showcase-card {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.dark .showcase-card:hover {
+  box-shadow:
+    0 24px 50px rgba(0, 152, 229, 0.18),
+    0 12px 30px rgba(244, 0, 107, 0.1),
+    0 18px 40px rgba(0, 0, 0, 0.52);
+}
+
+/* Subtle CMYK Ambient Halo Behind Featured Cards */
+.cmyk-card-aura {
+  position: relative;
+}
+
+.cmyk-card-aura::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0, 152, 229, 0.25), rgba(244, 0, 107, 0.14), rgba(252, 212, 0, 0.16));
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmyk-card-aura:hover::before {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-slide,
+  .hero-text-enter,
+  .hero-text-enter-delay-1,
+  .hero-text-enter-delay-2,
+  .hero-progress-bar,
+  .hero-deck-card,
+  .btn-fluid,
+  .btn-fluid::before,
+  .store-card,
+  .store-card::after,
+  .store-card-media,
+  .store-card-quickbar,
+  .btn-added-pop,
   .tilt-card,
   .showcase-card,
   .card-icon-motion,
@@ -202,6 +474,7 @@
     transition: none;
     transform: none;
     animation: none;
+    clip-path: none;
   }
 }
 
@@ -213,5 +486,3 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
-

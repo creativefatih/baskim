@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Calculator, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calculator, Printer, ShoppingCart } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PROJECT_PAGES_LIST, ProjectCaseConfig } from '../data/projectPages';
 import { SafeImage } from '../components/SafeImage';
@@ -41,12 +41,33 @@ export const ProjectDetailPage: React.FC<{ config: ProjectCaseConfig }> = ({ con
         </div>
       </div>
 
-      {/* Hero split */}
-      <section className="border-b border-light-outline-variant dark:border-dark-outline-variant">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-center gap-5">
-            <div className="flex flex-wrap items-center gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              <span className="text-primary font-medium">{config.categoryLabel}</span>
+      {/* Hero Banner */}
+      <section className="relative overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-[#00122A]">
+        <SafeImage
+          src={config.heroImage}
+          alt={config.title}
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-50 scale-[1.01]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(100deg, rgba(0,18,42,0.94) 0%, rgba(0,24,54,0.82) 56%, rgba(0,18,42,0.5) 100%)',
+          }}
+        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
+        <div className="pointer-events-none absolute inset-4 hidden sm:block">
+          <span className="hero-reg-corner is-tl" />
+          <span className="hero-reg-corner is-tr" />
+          <span className="hero-reg-corner is-bl" />
+          <span className="hero-reg-corner is-br" />
+        </div>
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 flex flex-col justify-center gap-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-200">
+              <span className="h-[2px] w-7 bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
+              <span className="text-sky-300 font-semibold">{config.categoryLabel}</span>
               <span aria-hidden="true">·</span>
               <span>{config.location}</span>
               <span aria-hidden="true">·</span>
@@ -54,50 +75,45 @@ export const ProjectDetailPage: React.FC<{ config: ProjectCaseConfig }> = ({ con
               <span aria-hidden="true">·</span>
               <span>{config.duration}</span>
             </div>
-            <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-white text-balance [text-shadow:0_2px_18px_rgba(0,0,0,0.4)]">
               {config.title}
             </h1>
-            <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl leading-relaxed">
+            <p className="text-body-lg text-slate-200 max-w-2xl leading-relaxed">
               {config.summary}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => navigate('calculator', undefined, config.calcId)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-label-lg hover:bg-industrial-orange-hover transition-colors cursor-pointer whitespace-nowrap"
+                className="btn-fluid inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-label-lg hover:bg-industrial-orange-hover shadow-lg shadow-primary/30 cursor-pointer whitespace-nowrap"
               >
-                <Calculator className="w-4 h-4" />
-                <span>Benzer Proje Hesapla</span>
+                <Calculator className="w-4 h-4 relative z-10" />
+                <span className="relative z-10">Benzer Proje Hesapla</span>
               </button>
               <button
                 type="button"
                 onClick={() => navigate(config.relatedServicePage)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-label-lg hover:border-primary transition-colors cursor-pointer whitespace-nowrap"
+                className="btn-fluid inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/18 border border-white/25 text-white backdrop-blur-sm text-label-lg cursor-pointer whitespace-nowrap"
               >
-                <span>{config.relatedServiceLabel}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="relative z-10">{config.relatedServiceLabel}</span>
+                <ArrowRight className="w-4 h-4 relative z-10" />
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="btn-fluid inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/20 text-slate-100 text-label-sm font-semibold cursor-pointer whitespace-nowrap print:hidden"
+              >
+                <Printer className="w-4 h-4 relative z-10" />
+                <span className="relative z-10">Özeti Yazdır</span>
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative min-h-[280px] rounded-2xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
-            <SafeImage
-              src={config.heroImage}
-              alt={config.title}
-              className="w-full h-full lg:h-full object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Full-width outcome metrics */}
-        <div className="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
-          <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {config.metrics.map((m) => (
-              <div key={m.label} className="flex flex-col gap-1">
-                <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  {m.label}
-                </span>
-                <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+          <div className="lg:col-span-4 rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-5 grid grid-cols-2 gap-4">
+            {config.metrics.slice(0, 4).map((m) => (
+              <div key={m.label} className="flex flex-col gap-0.5">
+                <span className="text-[11px] font-medium text-sky-200/90">{m.label}</span>
+                <span className="font-headline text-xl font-extrabold text-white tabular-nums">
                   {m.value}
                 </span>
               </div>

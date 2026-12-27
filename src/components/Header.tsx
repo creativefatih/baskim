@@ -15,10 +15,10 @@ import {
   Shirt,
   ShoppingBag,
   Sparkles,
+  Store,
   Sun,
   Truck,
   User as UserIcon,
-  Wand2,
   X,
   Zap,
   FileText,
@@ -31,16 +31,17 @@ const PRODUCTION_SUBMENU: {
   label: string;
   desc: string;
   icon: React.FC<{ className?: string }>;
+  chipClass: string;
 }[] = [
-  { pageId: 'service-uv-baski', label: 'UV Baskı', desc: 'Flatbed & rulo LED-UV', icon: Layers },
-  { pageId: 'service-dtf-baski', label: 'DTF Baskı', desc: 'Esnek tekstil transfer', icon: Sparkles },
-  { pageId: 'service-afis-poster', label: 'Afiş & Poster', desc: '320 cm geniş format', icon: ImageIcon },
-  { pageId: 'service-sublimasyon-baski', label: 'Süblimasyon Baskı', desc: 'Kupa & hediyelik pres', icon: Coffee },
-  { pageId: 'service-tekstil-baski', label: 'Tekstil Baskı', desc: 'Kurumsal & özel giyim', icon: Shirt },
-  { pageId: 'service-lazer-kesim', label: 'Lazer Kesim', desc: '0.05 mm optik CO2', icon: Scissors },
-  { pageId: 'service-lazer-markalama', label: 'Lazer Markalama', desc: '50W fiber metal kazıma', icon: QrCode },
-  { pageId: 'calculator', label: 'Fiyat Hesaplama', desc: 'Anlık m² & adet teklifi', icon: Calculator },
-  { pageId: 'tracking', label: 'Sipariş Takip', desc: '7 aşamalı canlı sorgu', icon: Truck },
+  { pageId: 'service-uv-baski', label: 'UV Baskı', desc: 'Flatbed & rulo LED-UV', icon: Layers, chipClass: 'bg-sky-50 dark:bg-sky-500/15 text-[#0098E5]' },
+  { pageId: 'service-dtf-baski', label: 'DTF Baskı', desc: 'Esnek tekstil transfer', icon: Sparkles, chipClass: 'bg-pink-50 dark:bg-pink-500/15 text-[#F4006B]' },
+  { pageId: 'service-afis-poster', label: 'Afiş & Poster', desc: '320 cm geniş format', icon: ImageIcon, chipClass: 'bg-amber-50 dark:bg-amber-500/15 text-[#B48A00] dark:text-[#FCD400]' },
+  { pageId: 'service-sublimasyon-baski', label: 'Süblimasyon Baskı', desc: 'Kupa & hediyelik pres', icon: Coffee, chipClass: 'bg-slate-100 dark:bg-slate-500/20 text-[#001C3E] dark:text-sky-200' },
+  { pageId: 'service-tekstil-baski', label: 'Tekstil Baskı', desc: 'Kurumsal & özel giyim', icon: Shirt, chipClass: 'bg-pink-50 dark:bg-pink-500/15 text-[#F4006B]' },
+  { pageId: 'service-lazer-kesim', label: 'Lazer Kesim', desc: '0.05 mm optik CO2', icon: Scissors, chipClass: 'bg-sky-50 dark:bg-sky-500/15 text-[#0098E5]' },
+  { pageId: 'service-lazer-markalama', label: 'Lazer Markalama', desc: '50W fiber metal kazıma', icon: QrCode, chipClass: 'bg-slate-100 dark:bg-slate-500/20 text-[#001C3E] dark:text-sky-200' },
+  { pageId: 'calculator', label: 'Fiyat Hesaplama', desc: 'Anlık m² & adet teklifi', icon: Calculator, chipClass: 'bg-amber-50 dark:bg-amber-500/15 text-[#B48A00] dark:text-[#FCD400]' },
+  { pageId: 'tracking', label: 'Sipariş Takip', desc: '7 aşamalı canlı sorgu', icon: Truck, chipClass: 'bg-sky-50 dark:bg-sky-500/15 text-[#0098E5]' },
 ];
 
 export const Header: React.FC = () => {
@@ -60,7 +61,13 @@ export const Header: React.FC = () => {
     isAdmin,
     isApprovedB2B,
     machines,
+    siteSettings,
   } = useApp();
+
+  const logoSrc =
+    siteSettings.headerLogoUrl?.trim() ||
+    '/assets/aistudio/Yatay_Trabzon_Bask__Merkezi_Logosu_71285a00.png';
+  const targetLogoHeight = Math.min(92, Math.max(44, Number(siteSettings.logoHeightPx) || 68));
 
   const activeMachineCount = machines.filter((m) => (m.status || 'active') === 'active').length;
 
@@ -105,26 +112,23 @@ export const Header: React.FC = () => {
       id="main-header"
       className="sticky top-0 z-40 w-full bg-light-surface-container/90 dark:bg-dark-surface-container/85 backdrop-blur-xl border-b border-light-outline-variant dark:border-dark-outline-variant shadow-sm transition-colors duration-150"
     >
-      <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Left: Brand Logo */}
+      <div className="h-1 w-full cmyk-accent-bar" />
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 min-h-[82px] md:min-h-[96px] py-2 flex items-center justify-between gap-2 sm:gap-4">
+        {/* Left: Large Horizontal Brand Logo */}
         <button
           type="button"
           onClick={() => handleNav('home', 'hero')}
-          className="flex items-center gap-2.5 sm:gap-3 shrink-0 group rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+          aria-label={`${siteSettings.brandName || 'Trabzon Baskı Merkezi'} — Anasayfa`}
+          className="flex items-center shrink-0 group rounded-xl py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
         >
-          <div className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-primary text-on-primary flex items-center justify-center font-headline font-extrabold text-title-md tracking-tight shadow-md shadow-primary/25 group-hover:bg-industrial-orange-hover group-hover:scale-105 transition-all duration-150">
-            YDB
-          </div>
-          <div className="flex flex-col shrink-0">
-            <span className="font-headline text-label-sm sm:text-title-md font-extrabold tracking-tight text-light-on-surface dark:text-dark-on-surface leading-tight whitespace-nowrap">
-              YÖRESEL DİJİTAL BASKI
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-label-sm text-primary tracking-wider mt-0.5 whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              360° DİJİTAL SHOWROOM
-            </span>
-          </div>
+          <span className="inline-flex items-center rounded-xl transition-all duration-150 dark:bg-white/95 dark:px-3 dark:py-1.5 dark:shadow-sm">
+            <img
+              src={logoSrc}
+              alt={siteSettings.brandName || 'Trabzon Baskı Merkezi'}
+              style={{ height: `clamp(48px, 4.6vw, ${targetLogoHeight}px)` }}
+              className="w-auto max-w-[230px] sm:max-w-[280px] md:max-w-[320px] xl:max-w-[340px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            />
+          </span>
         </button>
 
         {/* Center: Desktop Navigation */}
@@ -233,7 +237,7 @@ export const Header: React.FC = () => {
                               : 'border border-transparent hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high'
                           }`}
                         >
-                          <span className="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                          <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${sub.chipClass}`}>
                             <Icon className="w-4 h-4 card-icon-motion" />
                           </span>
                           <div className="flex flex-col min-w-0">
@@ -259,18 +263,18 @@ export const Header: React.FC = () => {
             )}
           </div>
 
-          {/* 5. Kendin Tasarla */}
+          {/* 5. Mağaza */}
           <button
             type="button"
-            onClick={() => handleNav('studio')}
+            onClick={() => handleNav('store')}
             className={`group inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-label-lg transition-all duration-150 whitespace-nowrap cursor-pointer ${
-              page === 'studio'
+              page === 'store'
                 ? 'bg-primary text-on-primary shadow-md shadow-primary/20'
                 : 'bg-primary/10 border border-primary/25 text-primary hover:bg-primary hover:text-on-primary'
             }`}
           >
-            <Wand2 className="w-4 h-4" />
-            <span>Kendin Tasarla</span>
+            <Store className="w-4 h-4" />
+            <span>Mağaza</span>
           </button>
 
           {/* 6. İletişim */}
@@ -321,7 +325,7 @@ export const Header: React.FC = () => {
                 className={`w-4 h-4 ${favorites.length > 0 ? 'fill-primary text-primary' : ''}`}
               />
               {favorites.length > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-dark-surface-container-high border border-primary/50 text-primary tabular-nums text-[11px] font-bold">
+                <span className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-sky-50 dark:bg-dark-surface-container-high border border-primary/50 text-primary tabular-nums text-[11px] font-bold">
                   {favorites.length}
                 </span>
               )}

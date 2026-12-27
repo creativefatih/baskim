@@ -78,73 +78,79 @@ export const CategoryDetailPage: React.FC<{ config: CategoryPageConfig }> = ({ c
         </div>
       </div>
 
-      {/* Hero split */}
-      <section className="relative border-b border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-center gap-5">
-            <p className="text-body-sm text-primary font-medium tracking-wide">{config.kicker}</p>
-            <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+      {/* Hero Banner */}
+      <section className="relative border-b border-light-outline-variant dark:border-dark-outline-variant overflow-hidden bg-[#00122A]">
+        <SafeImage
+          src={config.heroImage}
+          alt={config.title}
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-55 scale-[1.01]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(100deg, rgba(0,18,42,0.94) 0%, rgba(0,24,54,0.82) 56%, rgba(0,18,42,0.48) 100%)',
+          }}
+        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
+        <div className="pointer-events-none absolute inset-4 hidden sm:block">
+          <span className="hero-reg-corner is-tl" />
+          <span className="hero-reg-corner is-tr" />
+          <span className="hero-reg-corner is-bl" />
+          <span className="hero-reg-corner is-br" />
+        </div>
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 flex flex-col justify-center gap-4">
+            <div className="flex items-center gap-2.5 text-xs font-semibold text-sky-300">
+              <span className="h-[2px] w-7 bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
+              <span>{config.kicker}</span>
+            </div>
+            <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-white text-balance [text-shadow:0_2px_18px_rgba(0,0,0,0.4)]">
               {config.title}
             </h1>
-            <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl leading-relaxed">
+            <p className="text-body-lg text-slate-200 max-w-2xl leading-relaxed">
               {config.subtitle}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => navigate(config.primaryCtaPage, undefined, config.calcId)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-label-lg hover:bg-industrial-orange-hover transition-colors cursor-pointer whitespace-nowrap"
+                className="btn-fluid inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-label-lg hover:bg-industrial-orange-hover shadow-lg shadow-primary/30 cursor-pointer whitespace-nowrap"
               >
                 {config.primaryCtaPage === 'studio' ? (
-                  <Wand2 className="w-4 h-4" />
+                  <Wand2 className="w-4 h-4 relative z-10" />
                 ) : (
-                  <Calculator className="w-4 h-4" />
+                  <Calculator className="w-4 h-4 relative z-10" />
                 )}
-                <span>{config.primaryCtaLabel}</span>
+                <span className="relative z-10">{config.primaryCtaLabel}</span>
               </button>
               <button
                 type="button"
                 onClick={() => navigate(config.relatedServicePage)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-label-lg hover:border-primary hover:text-primary transition-colors cursor-pointer whitespace-nowrap"
+                className="btn-fluid inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/18 border border-white/25 text-white backdrop-blur-sm text-label-lg cursor-pointer whitespace-nowrap"
               >
-                <span>{config.relatedServiceLabel}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="relative z-10">{config.relatedServiceLabel}</span>
+                <ArrowRight className="w-4 h-4 relative z-10" />
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative min-h-[280px] rounded-2xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
-            <SafeImage
-              src={config.heroImage}
-              alt={config.title}
-              className="w-full h-full lg:h-full object-cover"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 text-dark-on-surface flex items-center justify-between gap-2 text-body-sm">
-              <span className="font-medium">{config.shortLabel}</span>
-              <span className="font-mono text-zinc-200 tabular-nums">
-                {config.products.length} ürün modeli
-              </span>
+          <div className="lg:col-span-4 rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-5 flex flex-col gap-3">
+            <div className="flex items-center justify-between text-xs text-sky-200 border-b border-white/15 pb-2.5">
+              <span className="font-semibold">{config.shortLabel}</span>
+              <span className="font-mono tabular-nums">{config.products.length} ürün modeli</span>
             </div>
-          </div>
-        </div>
-
-        {/* Full-width 4-column metric strip */}
-        <div className="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
-          <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {config.metrics.map((m) => (
-              <div key={m.label} className="flex flex-col gap-1">
-                <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  {m.label}
-                </span>
-                <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                  {m.value}
-                </span>
-                <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  {m.note}
-                </span>
-              </div>
-            ))}
+            <div className="grid grid-cols-2 gap-3">
+              {config.metrics.slice(0, 4).map((m) => (
+                <div key={m.label} className="flex flex-col gap-0.5">
+                  <span className="text-[11px] text-slate-300">{m.label}</span>
+                  <span className="font-headline text-lg font-extrabold text-white tabular-nums">
+                    {m.value}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -224,7 +230,7 @@ export const CategoryDetailPage: React.FC<{ config: CategoryPageConfig }> = ({ c
               return (
                 <article
                   key={product.id}
-                  className="rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col justify-between gap-5"
+                  className="store-card rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col justify-between gap-5"
                 >
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -269,10 +275,14 @@ export const CategoryDetailPage: React.FC<{ config: CategoryPageConfig }> = ({ c
                       <button
                         type="button"
                         onClick={() => handleAdd(product)}
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary text-label-sm font-medium hover:bg-industrial-orange-hover transition-colors cursor-pointer whitespace-nowrap"
+                        className={`btn-fluid flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-label-sm font-medium cursor-pointer whitespace-nowrap ${
+                          isAdded
+                            ? 'btn-added-pop bg-emerald-600 text-white'
+                            : 'bg-primary text-on-primary hover:bg-industrial-orange-hover'
+                        }`}
                       >
-                        {isAdded ? <Check className="w-4 h-4" /> : <ShoppingCart className="w-4 h-4" />}
-                        <span className="tabular-nums">
+                        {isAdded ? <Check className="w-4 h-4 relative z-10" /> : <ShoppingCart className="w-4 h-4 relative z-10" />}
+                        <span className="tabular-nums relative z-10">
                           {isAdded ? 'Eklendi' : `Sepete Ekle · ${total.toLocaleString('tr-TR')} ₺`}
                         </span>
                       </button>

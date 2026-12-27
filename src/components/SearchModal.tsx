@@ -15,7 +15,7 @@ interface SearchEntry {
 }
 
 export const SearchModal: React.FC = () => {
-  const { searchOpen, setSearchOpen, navigate, machines } = useApp();
+  const { searchOpen, setSearchOpen, navigate, machines, catalogProducts } = useApp();
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -35,8 +35,16 @@ export const SearchModal: React.FC = () => {
       { id: 'q-machines', title: `Üretim Parkuru (${machines.length} Hat)`, group: 'Sayfa', page: 'machines' },
       { id: 'q-calc', title: 'Fiyat Hesaplama', group: 'Üretim Parkuru', page: 'calculator' },
       { id: 'q-track', title: 'Sipariş Takip', group: 'Üretim Parkuru', page: 'tracking' },
-      { id: 'q-studio', title: 'Kendin Tasarla 3D Stüdyo', group: 'Stüdyo', page: 'studio' },
+      { id: 'q-store', title: 'Mağaza — Online Sipariş', group: 'E-Ticaret', page: 'store' },
       { id: 'q-contact', title: 'İletişim & Trabzon Merkez', group: 'Sayfa', page: 'contact' },
+      ...catalogProducts
+        .filter((p) => p.active !== false)
+        .map((p) => ({
+          id: `prod-${p.id}`,
+          title: p.title,
+          group: 'Mağaza Ürünü',
+          page: 'store' as PageId,
+        })),
       ...SERVICE_PAGES_LIST.map((s) => ({
         id: `srv-${s.slug}`,
         title: s.title,
@@ -69,7 +77,7 @@ export const SearchModal: React.FC = () => {
         page: p.targetPage,
       })),
     ],
-    [machines]
+    [machines, catalogProducts]
   );
 
   const filtered = useMemo(() => {
@@ -123,15 +131,15 @@ export const SearchModal: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => navigate(item.page, item.anchor)}
-                className="showcase-card group relative overflow-hidden p-3 rounded-xl bg-dark-surface-container border border-dark-outline-variant hover:border-primary flex items-center justify-between text-left cursor-pointer"
+                className="showcase-card group relative overflow-hidden p-3 rounded-xl bg-slate-50 dark:bg-dark-surface-container border border-slate-200 dark:border-dark-outline-variant hover:border-primary flex items-center justify-between text-left cursor-pointer"
               >
                 <SafeImage
                   src={IMAGES.parkurBackdrop}
                   alt=""
-                  className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-35 group-hover:scale-110 transition-all duration-500"
+                  className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-[0.04] dark:opacity-15 group-hover:opacity-[0.09] dark:group-hover:opacity-35 group-hover:scale-110 transition-all duration-500"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-black/75 group-hover:bg-black/60 transition-colors" />
-                <span className="relative z-10 flex items-center gap-2 text-body-md text-dark-on-surface">
+                <div className="pointer-events-none absolute inset-0 bg-white/85 group-hover:bg-sky-50/75 dark:bg-black/75 dark:group-hover:bg-black/60 transition-colors" />
+                <span className="relative z-10 flex items-center gap-2 text-body-md text-brand-navy dark:text-dark-on-surface">
                   <Search className="w-3.5 h-3.5 text-primary card-icon-motion" />
                   <span>{item.title}</span>
                 </span>

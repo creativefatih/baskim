@@ -73,18 +73,18 @@ function getStockBadge(status: CatalogProductRecord['stockStatus']) {
   if (status === 'out_of_stock') {
     return {
       label: 'Tükendi',
-      className: 'bg-error/20 border border-error/45 text-error',
+      className: 'bg-white/95 dark:bg-error/20 border border-red-200 dark:border-error/45 text-red-600 dark:text-error shadow-sm',
     };
   }
   if (status === 'low_stock') {
     return {
       label: 'Kritik Stok',
-      className: 'bg-warning/20 border border-warning/45 text-warning',
+      className: 'bg-white/95 dark:bg-warning/20 border border-amber-200 dark:border-warning/45 text-amber-700 dark:text-warning shadow-sm',
     };
   }
   return {
     label: 'Stokta Hazır',
-    className: 'bg-success/15 border border-success/40 text-success',
+    className: 'bg-white/95 dark:bg-success/15 border border-emerald-200 dark:border-success/40 text-emerald-700 dark:text-success shadow-sm',
   };
 }
 
@@ -184,54 +184,58 @@ export const ProductsPage: React.FC = () => {
   return (
     <main className="flex-1">
       {/* HERO */}
-      <section className="relative overflow-hidden bg-dark-surface border-b border-dark-outline-variant py-14 md:py-20">
+      <section className="relative overflow-hidden bg-[#00122A] border-b border-light-outline-variant dark:border-dark-outline-variant py-14 md:py-20">
         <SafeImage
           src={IMAGES.categoriesBackdrop}
-          alt="Yöresel Dijital Baskı ürün kataloğu"
+          alt="Trabzon Baskı Merkezi ürün kataloğu"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-55"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/85 to-dark-surface/55" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#00122A]/95 via-[#001C3E]/82 to-[#00122A]/45" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#00122A]/85 via-transparent to-[#00122A]/25" />
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl flex flex-col gap-3">
-            <span className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/35 font-mono text-label-sm text-primary">
-              <Layers className="w-4 h-4 card-icon-motion" />
-              {activeProducts.length} AKTİF ÜRÜN • {isApprovedB2B ? 'B2B BAYİ FİYATLARI AKTİF' : 'KADEMELİ TOPLU İNDİRİM'}
-            </span>
-            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+            <div className="flex flex-wrap items-center gap-3 text-xs md:text-[13px] font-semibold text-white/90">
+              <span className="font-mono font-bold text-[#38BDF8] tabular-nums">
+                {activeProducts.length} Aktif Ürün
+              </span>
+              <span aria-hidden="true" className="w-6 h-0.5 bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
+              <span>{isApprovedB2B ? 'B2B Bayi Fiyatları Aktif' : 'Kademeli Toplu İndirim'}</span>
+            </div>
+            <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-white text-balance">
               Ürün ve Üretim Kataloğumuz
             </h1>
-            <p className="text-body-md text-zinc-200/90 text-pretty">
+            <p className="text-body-md text-slate-200 text-pretty">
               Kişiye özel hediyeliklerden endüstriyel cephe tabelalarına kadar tüm ürünleri detaylı
               inceleyin, adet ve üretim tekniğini seçerek doğrudan sepete ekleyin.
             </p>
           </div>
 
           <div className="w-full lg:w-96 relative">
-            <Search className="w-4 h-4 text-primary absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-sky-600 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Ürün veya baskı tekniği ara... (örn: kupa, DTF)"
-              className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-dark-surface-container/90 border border-dark-outline-variant text-body-md text-dark-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+              className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/95 text-brand-navy placeholder:text-slate-500 text-body-md shadow-lg focus:outline-none focus:ring-2 focus:ring-[#0098E5]"
             />
           </div>
         </div>
       </section>
 
       {/* PRODUCT CARDS CATALOG (No category filter strip — cards only) */}
-      <section className="relative overflow-hidden py-12 md:py-16">
+      <section className="relative overflow-hidden py-12 md:py-16 bg-slate-50/70 dark:bg-transparent">
         <SafeImage
           src={IMAGES.parkurBackdrop}
           alt=""
-          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-20 dark:opacity-30"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-[0.05] dark:opacity-30"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-light-surface/85 via-light-surface/75 to-light-surface/90 dark:from-dark-surface/85 dark:via-dark-surface/70 dark:to-dark-surface/90" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/90 via-slate-50/85 to-white/95 dark:from-dark-surface/85 dark:via-dark-surface/70 dark:to-dark-surface/90" />
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 flex flex-col gap-8">
           {filtered.length === 0 ? (
-            <div className="rounded-2xl bg-dark-surface-container border border-dark-outline-variant p-12 text-center text-zinc-200">
+            <div className="rounded-2xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-12 text-center text-light-on-surface-variant dark:text-zinc-200">
               Aradığınız kritere uygun ürün bulunamadı.
             </div>
           ) : (
@@ -254,77 +258,80 @@ export const ProductsPage: React.FC = () => {
                 return (
                   <article
                     key={prod.id}
-                    className="showcase-card group relative overflow-hidden rounded-2xl bg-dark-surface-container border border-dark-outline-variant hover:border-primary flex flex-col justify-between min-h-[410px]"
+                    className="store-card group relative overflow-hidden rounded-2xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary/70 flex flex-col justify-between min-h-[410px]"
                   >
-                    <SafeImage
-                      src={prod.image || IMAGES.catGifts}
-                      alt={prod.title}
-                      className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-110 transition-all duration-500"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/38 group-hover:via-black/68 transition-colors duration-300" />
+                    {/* Crisp vibrant product image top band */}
+                    <div className="relative h-44 overflow-hidden bg-slate-100 dark:bg-dark-surface">
+                      <SafeImage
+                        src={prod.image || IMAGES.catGifts}
+                        alt={prod.title}
+                        className="store-card-media w-full h-full object-cover saturate-110"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-slate-950/10" />
 
-                    {/* Top badges */}
-                    <div className="relative z-10 p-4 flex items-start justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {prod.badge ? (
-                          <span className="px-2.5 py-1 rounded-full bg-primary text-on-primary text-label-sm font-bold shadow-md">
-                            {prod.badge}
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-1 rounded-full bg-dark-surface/80 border border-primary/35 text-primary font-mono text-[11px]">
-                            {prod.tech}
-                          </span>
-                        )}
-                        {prod.stockStatus !== 'in_stock' && (
-                          <span
-                            className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold ${stockBadge.className}`}
+                      {/* Top badges */}
+                      <div className="absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {prod.badge ? (
+                            <span className="px-2.5 py-1 rounded-full bg-primary text-on-primary text-label-sm font-bold shadow-md">
+                              {prod.badge}
+                            </span>
+                          ) : (
+                            <span className="px-2.5 py-1 rounded-full bg-white/92 dark:bg-dark-surface/80 backdrop-blur-md border border-primary/30 text-primary font-mono text-[11px] font-semibold">
+                              {prod.tech}
+                            </span>
+                          )}
+                          {prod.stockStatus !== 'in_stock' && (
+                            <span
+                              className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold ${stockBadge.className}`}
+                            >
+                              {stockBadge.label}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            aria-label={isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}
+                            onClick={() => toggleFavorite(prod.id)}
+                            className={`w-8 h-8 rounded-lg backdrop-blur-md border flex items-center justify-center transition-colors cursor-pointer ${
+                              isFav
+                                ? 'bg-primary border-primary text-on-primary'
+                                : 'bg-white/90 dark:bg-dark-surface/80 border-white/60 dark:border-dark-outline-variant text-brand-navy dark:text-dark-on-surface hover:border-primary hover:text-primary'
+                            }`}
                           >
-                            {stockBadge.label}
+                            <Heart className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
+                          </button>
+                          <span className="w-8 h-8 rounded-lg bg-white/92 dark:bg-dark-surface/85 backdrop-blur-md border border-primary/30 text-primary flex items-center justify-center shadow-sm">
+                            <ProdIcon
+                              icon={prod.icon}
+                              className={`w-4 h-4 ${isGear ? 'card-icon-gear' : 'card-icon-motion'}`}
+                            />
                           </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          aria-label={isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}
-                          onClick={() => toggleFavorite(prod.id)}
-                          className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
-                            isFav
-                              ? 'bg-primary border-primary text-on-primary'
-                              : 'bg-dark-surface/80 border-dark-outline-variant text-dark-on-surface hover:border-primary'
-                          }`}
-                        >
-                          <Heart className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
-                        </button>
-                        <span className="w-9 h-9 rounded-lg bg-dark-surface/85 border border-primary/40 text-primary flex items-center justify-center">
-                          <ProdIcon
-                            icon={prod.icon}
-                            className={`w-4 h-4 ${isGear ? 'card-icon-gear' : 'card-icon-motion'}`}
-                          />
-                        </span>
+                        </div>
                       </div>
                     </div>
 
                     {/* Content & Advanced Add-To-Cart Controls */}
-                    <div className="relative z-10 p-5 flex flex-col gap-3.5 mt-auto">
+                    <div className="relative z-10 p-5 flex flex-col gap-3.5 flex-1">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] text-primary">{prod.tech}</span>
-                          <span className="text-[11px] text-zinc-400">
+                          <span className="font-mono text-[11px] text-primary font-semibold">{prod.tech}</span>
+                          <span className="text-[11px] text-light-on-surface-variant dark:text-zinc-400">
                             {getCategoryLabel(prod.category)}
                           </span>
                         </div>
-                        <h3 className="font-headline text-title-md text-dark-on-surface mt-0.5">
+                        <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">
                           {prod.title}
                         </h3>
-                        <p className="text-body-sm text-zinc-200/85 mt-1 line-clamp-2">
+                        <p className="text-body-sm text-light-on-surface-variant dark:text-zinc-200/85 mt-1 line-clamp-2">
                           {prod.subtitle}
                         </p>
                       </div>
 
                       {/* Pricing row */}
-                      <div className="flex items-end justify-between pt-2.5 border-t border-white/15">
+                      <div className="flex items-end justify-between pt-2.5 mt-auto border-t border-light-outline-variant dark:border-white/15">
                         <div className="flex flex-col">
                           <div className="flex items-baseline gap-2">
                             <span className="font-headline text-title-lg text-primary tabular-nums">
@@ -332,20 +339,20 @@ export const ProductsPage: React.FC = () => {
                             </span>
                             {(isApprovedB2B && prod.b2bPrice < prod.price) ||
                             calc.tierDiscountPercent > 0 ? (
-                              <span className="text-label-sm text-zinc-400 line-through tabular-nums">
+                              <span className="text-label-sm text-slate-400 line-through tabular-nums">
                                 {prod.price.toLocaleString('tr-TR')} ₺
                               </span>
                             ) : null}
                           </div>
                           <div className="flex items-center gap-1.5 mt-0.5">
-                            <span className="text-[11px] text-zinc-300">/ {prod.unit}</span>
+                            <span className="text-[11px] text-light-on-surface-variant dark:text-zinc-300">/ {prod.unit}</span>
                             {isApprovedB2B && (
-                              <span className="px-1.5 py-0.5 rounded bg-primary/20 text-primary font-mono text-[10px] font-bold">
+                              <span className="px-1.5 py-0.5 rounded bg-primary/15 text-primary font-mono text-[10px] font-bold">
                                 B2B
                               </span>
                             )}
                             {calc.tierDiscountPercent > 0 && (
-                              <span className="px-1.5 py-0.5 rounded bg-success/20 text-success font-mono text-[10px] font-bold">
+                              <span className="px-1.5 py-0.5 rounded bg-success/15 text-success font-mono text-[10px] font-bold">
                                 -%{calc.tierDiscountPercent}
                               </span>
                             )}
@@ -353,13 +360,13 @@ export const ProductsPage: React.FC = () => {
                         </div>
 
                         {/* Inline Quick Quantity Stepper */}
-                        <div className="inline-flex items-center gap-1 rounded-xl bg-dark-surface/90 border border-dark-outline-variant p-1">
+                        <div className="inline-flex items-center gap-1 rounded-xl bg-light-surface-container-low dark:bg-dark-surface/90 border border-light-outline-variant dark:border-dark-outline-variant p-1">
                           <button
                             type="button"
                             disabled={isOutOfStock || qty <= 1}
                             aria-label={`${prod.title} adedini azalt`}
                             onClick={() => setCardQty(prod.id, qty - 1)}
-                            className="w-7 h-7 rounded-lg hover:bg-dark-surface-container-high text-dark-on-surface disabled:opacity-35 flex items-center justify-center cursor-pointer"
+                            className="w-7 h-7 rounded-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface disabled:opacity-35 flex items-center justify-center cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
@@ -371,14 +378,14 @@ export const ProductsPage: React.FC = () => {
                             aria-label={`${prod.title} sipariş adedi`}
                             value={qty}
                             onChange={(e) => setCardQty(prod.id, Number(e.target.value))}
-                            className="w-10 text-center bg-transparent font-mono text-label-sm font-bold text-dark-on-surface tabular-nums focus:outline-none"
+                            className="w-10 text-center bg-transparent font-mono text-label-sm font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums focus:outline-none"
                           />
                           <button
                             type="button"
                             disabled={isOutOfStock}
                             aria-label={`${prod.title} adedini artır`}
                             onClick={() => setCardQty(prod.id, qty + 1)}
-                            className="w-7 h-7 rounded-lg hover:bg-dark-surface-container-high text-dark-on-surface disabled:opacity-35 flex items-center justify-center cursor-pointer"
+                            className="w-7 h-7 rounded-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface disabled:opacity-35 flex items-center justify-center cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
@@ -395,8 +402,8 @@ export const ProductsPage: React.FC = () => {
                             onClick={() => setCardQty(prod.id, preset)}
                             className={`flex-1 py-1 rounded-lg font-mono text-[11px] tabular-nums transition-colors cursor-pointer disabled:opacity-40 ${
                               qty === preset
-                                ? 'bg-primary/25 border border-primary/60 text-primary font-bold'
-                                : 'bg-dark-surface/80 border border-dark-outline-variant text-zinc-300 hover:border-primary/50'
+                                ? 'bg-primary/15 border border-primary/50 text-primary font-bold'
+                                : 'bg-light-surface-container-low dark:bg-dark-surface/80 border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-zinc-300 hover:border-primary/50'
                             }`}
                           >
                             {preset} {prod.unit}
@@ -411,7 +418,7 @@ export const ProductsPage: React.FC = () => {
                           onClick={() => handleCardAddToCart(prod)}
                           className={`w-full py-2.5 px-3 rounded-xl text-label-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                             justAdded
-                              ? 'bg-success text-black'
+                              ? 'bg-success text-white'
                               : 'bg-primary text-on-primary hover:bg-industrial-orange-hover active:scale-[0.99] shadow-md shadow-primary/20'
                           }`}
                         >
@@ -434,7 +441,7 @@ export const ProductsPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openDetailModal(prod)}
-                          className="w-full py-2 px-3 rounded-xl bg-dark-surface/85 border border-primary/40 text-dark-on-surface hover:border-primary hover:text-primary text-label-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                          className="w-full py-2 px-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface/85 border border-primary/35 text-primary dark:text-dark-on-surface hover:bg-primary/5 hover:border-primary text-label-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <span>Detaylı İncele &amp; Kademeli Fiyatlar</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -452,31 +459,31 @@ export const ProductsPage: React.FC = () => {
       {/* EXPANDED & RICH PRODUCT INSPECTION MODAL */}
       {detailProduct && modalCalc && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           onClick={(e) => {
             if (e.target === e.currentTarget) setDetailProduct(null);
           }}
         >
-          <div className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-dark-surface-container border border-dark-outline-variant shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+          <div className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl grid grid-cols-1 lg:grid-cols-12">
             {/* Close Button */}
             <button
               type="button"
               aria-label="İnceleme Penceresini Kapat"
               onClick={() => setDetailProduct(null)}
-              className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-xl bg-dark-surface/90 border border-dark-outline-variant flex items-center justify-center text-dark-on-surface hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-xl bg-white/95 dark:bg-dark-surface/90 border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:border-primary hover:text-primary transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             {/* LEFT 5 COLUMNS: VISUAL + TECHNICAL SPECS + PRODUCTION GUARANTEES */}
-            <div className="lg:col-span-5 bg-dark-surface flex flex-col border-b lg:border-b-0 lg:border-r border-dark-outline-variant">
+            <div className="lg:col-span-5 bg-light-surface-container-low dark:bg-dark-surface flex flex-col border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant">
               <div className="relative min-h-[220px] sm:min-h-[240px] overflow-hidden">
                 <SafeImage
                   src={detailProduct.image || IMAGES.catGifts}
                   alt={detailProduct.title}
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover saturate-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/25 to-black/35" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-slate-950/20" />
 
                 <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                   {detailProduct.badge && (
@@ -492,10 +499,10 @@ export const ProductsPage: React.FC = () => {
                 </div>
 
                 <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-lg bg-dark-surface/85 backdrop-blur-md border border-primary/40 font-mono text-label-sm text-primary">
+                  <span className="px-3 py-1 rounded-lg bg-white/92 dark:bg-dark-surface/85 backdrop-blur-md border border-primary/35 font-mono text-label-sm text-primary font-semibold">
                     {detailProduct.tech}
                   </span>
-                  <span className="px-3 py-1 rounded-lg bg-dark-surface/85 backdrop-blur-md border border-dark-outline-variant text-label-sm text-zinc-200">
+                  <span className="px-3 py-1 rounded-lg bg-white/92 dark:bg-dark-surface/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant text-label-sm text-light-on-surface dark:text-zinc-200">
                     {getCategoryLabel(detailProduct.category)}
                   </span>
                 </div>
@@ -504,30 +511,30 @@ export const ProductsPage: React.FC = () => {
               {/* Technical Spec Sheet */}
               <div className="p-5 flex flex-col gap-3.5 flex-1">
                 <div>
-                  <span className="font-mono text-[11px] text-primary tracking-wider">
+                  <span className="font-mono text-[11px] text-primary font-semibold tracking-wider">
                     TEKNİK ÜRETİM ÖZELLİKLERİ
                   </span>
                   <div className="mt-3 grid grid-cols-2 gap-2.5 text-body-sm">
-                    <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-3">
-                      <span className="text-[11px] text-zinc-400 block">Baskı Tekniği</span>
-                      <span className="font-medium text-dark-on-surface mt-0.5 block">
+                    <div className="rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3">
+                      <span className="text-[11px] text-light-on-surface-variant dark:text-zinc-400 block">Baskı Tekniği</span>
+                      <span className="font-medium text-light-on-surface dark:text-dark-on-surface mt-0.5 block">
                         {detailProduct.tech}
                       </span>
                     </div>
-                    <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-3">
-                      <span className="text-[11px] text-zinc-400 block">Çözünürlük &amp; Profil</span>
-                      <span className="font-mono text-dark-on-surface mt-0.5 block">
+                    <div className="rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3">
+                      <span className="text-[11px] text-light-on-surface-variant dark:text-zinc-400 block">Çözünürlük &amp; Profil</span>
+                      <span className="font-mono text-light-on-surface dark:text-dark-on-surface mt-0.5 block">
                         300 DPI • CMYK
                       </span>
                     </div>
-                    <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-3">
-                      <span className="text-[11px] text-zinc-400 block">Ölçü / Satış Birimi</span>
-                      <span className="font-medium text-dark-on-surface mt-0.5 block capitalize">
+                    <div className="rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3">
+                      <span className="text-[11px] text-light-on-surface-variant dark:text-zinc-400 block">Ölçü / Satış Birimi</span>
+                      <span className="font-medium text-light-on-surface dark:text-dark-on-surface mt-0.5 block capitalize">
                         {detailProduct.unit} bazlı üretim
                       </span>
                     </div>
-                    <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-3">
-                      <span className="text-[11px] text-zinc-400 block">Teslimat Süresi</span>
+                    <div className="rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3">
+                      <span className="text-[11px] text-light-on-surface-variant dark:text-zinc-400 block">Teslimat Süresi</span>
                       <span className="font-medium text-success mt-0.5 block">
                         1–3 İş Günü (Trabzon)
                       </span>
@@ -536,16 +543,16 @@ export const ProductsPage: React.FC = () => {
                 </div>
 
                 {/* Production Assurances */}
-                <div className="rounded-xl bg-dark-surface-container/80 border border-dark-outline-variant p-4 flex flex-col gap-2.5">
-                  <div className="flex items-start gap-2.5 text-body-sm text-zinc-200">
+                <div className="rounded-xl bg-white dark:bg-dark-surface-container/80 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-2.5">
+                  <div className="flex items-start gap-2.5 text-body-sm text-light-on-surface dark:text-zinc-200">
                     <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     <span>Üretim öncesi ücretsiz grafik, renk ve kesim payı kontrolü</span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-body-sm text-zinc-200">
+                  <div className="flex items-start gap-2.5 text-body-sm text-light-on-surface dark:text-zinc-200">
                     <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     <span>Saat 14:00’e kadar onaylanan siparişlerde aynı gün ekspres çıkış imkanı</span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-body-sm text-zinc-200">
+                  <div className="flex items-start gap-2.5 text-body-sm text-light-on-surface dark:text-zinc-200">
                     <Truck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     <span>Ortahisar atölyeden elden teslim veya 81 ile sigortalı kargo</span>
                   </div>
@@ -556,14 +563,14 @@ export const ProductsPage: React.FC = () => {
             {/* RIGHT 7 COLUMNS: DETAILS, TIERED PRICING, CONFIGURATOR & ORDER ACTIONS */}
             <div className="lg:col-span-7 p-5 sm:p-6 flex flex-col gap-3.5">
               <div className="pr-10">
-                <span className="inline-flex items-center gap-1.5 font-mono text-label-sm text-primary">
+                <span className="inline-flex items-center gap-1.5 font-mono text-label-sm text-primary font-semibold">
                   <Sparkles className="w-3.5 h-3.5" />
                   ÜRÜN İNCELEME &amp; HIZLI SİPARİŞ KONFİGÜRATÖRÜ
                 </span>
-                <h2 className="font-headline text-headline-md text-dark-on-surface mt-0.5">
+                <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mt-0.5">
                   {detailProduct.title}
                 </h2>
-                <p className="text-body-sm text-zinc-200/90 mt-1.5 leading-relaxed">
+                <p className="text-body-sm text-light-on-surface-variant dark:text-zinc-200/90 mt-1.5 leading-relaxed">
                   {detailProduct.subtitle}. Trabzon merkez tesisimizdeki kendi endüstriyel makine
                   parkurumuzda, fason aracı olmadan doğrudan üretilir ve kalite kontrol onayıyla
                   paketlenir.
@@ -571,12 +578,12 @@ export const ProductsPage: React.FC = () => {
               </div>
 
               {/* Volume Tier Pricing Table */}
-              <div className="rounded-xl bg-dark-surface border border-dark-outline-variant p-4 flex flex-col gap-3">
+              <div className="rounded-xl bg-light-surface-container-low dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="font-mono text-[11px] text-primary">
+                  <span className="font-mono text-[11px] text-primary font-semibold">
                     {isApprovedB2B ? 'B2B BAYİ İSKONTOLU FİYAT TABLOSU' : 'KADEMELİ TOPLU ALIM FİYATLARI'}
                   </span>
-                  <span className="text-[11px] text-zinc-400">
+                  <span className="text-[11px] text-light-on-surface-variant dark:text-zinc-400">
                     Adet arttıkça birim maliyet otomatik düşer
                   </span>
                 </div>
@@ -607,11 +614,11 @@ export const ProductsPage: React.FC = () => {
                         onClick={() => setModalQty(tier.sampleQty)}
                         className={`rounded-xl p-2.5 border text-left transition-colors cursor-pointer ${
                           isCurrentTier
-                            ? 'bg-primary/15 border-primary text-dark-on-surface'
-                            : 'bg-dark-surface-container border-dark-outline-variant hover:border-primary/50 text-zinc-300'
+                            ? 'bg-primary/10 border-primary text-light-on-surface dark:text-dark-on-surface'
+                            : 'bg-white dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant hover:border-primary/50 text-light-on-surface-variant dark:text-zinc-300'
                         }`}
                       >
-                        <span className="font-mono text-[11px] text-zinc-400 block">
+                        <span className="font-mono text-[11px] text-light-on-surface-variant dark:text-zinc-400 block">
                           {tier.label} {detailProduct.unit}
                         </span>
                         <span className="font-headline text-title-md text-primary tabular-nums block mt-0.5">
@@ -626,8 +633,8 @@ export const ProductsPage: React.FC = () => {
 
               {/* Quantity & Production Option Configurator */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
-                <div className="sm:col-span-5 rounded-xl bg-dark-surface border border-dark-outline-variant p-4 flex flex-col gap-3">
-                  <span className="text-label-sm text-zinc-200">
+                <div className="sm:col-span-5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-3">
+                  <span className="text-label-sm text-light-on-surface dark:text-zinc-200">
                     Sipariş Miktarı ({detailProduct.unit})
                   </span>
                   <div className="flex items-center justify-between gap-2">
@@ -635,7 +642,7 @@ export const ProductsPage: React.FC = () => {
                       type="button"
                       aria-label="Miktarı azalt"
                       onClick={() => setModalQty((q) => Math.max(1, q - 1))}
-                      className="w-10 h-10 rounded-xl bg-dark-surface-container border border-dark-outline-variant hover:border-primary text-dark-on-surface flex items-center justify-center cursor-pointer"
+                      className="w-10 h-10 rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary text-light-on-surface dark:text-dark-on-surface flex items-center justify-center cursor-pointer"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -647,13 +654,13 @@ export const ProductsPage: React.FC = () => {
                       onChange={(e) =>
                         setModalQty(Math.max(1, Math.min(5000, Number(e.target.value) || 1)))
                       }
-                      className="flex-1 min-w-0 h-10 text-center rounded-xl bg-dark-surface-container border border-dark-outline-variant font-mono text-title-md text-dark-on-surface tabular-nums focus:outline-none focus:border-primary"
+                      className="flex-1 min-w-0 h-10 text-center rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:outline-none focus:border-primary"
                     />
                     <button
                       type="button"
                       aria-label="Miktarı artır"
                       onClick={() => setModalQty((q) => Math.min(5000, q + 1))}
-                      className="w-10 h-10 rounded-xl bg-dark-surface-container border border-dark-outline-variant hover:border-primary text-dark-on-surface flex items-center justify-center cursor-pointer"
+                      className="w-10 h-10 rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary text-light-on-surface dark:text-dark-on-surface flex items-center justify-center cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -667,7 +674,7 @@ export const ProductsPage: React.FC = () => {
                         className={`py-1 rounded-lg font-mono text-[11px] tabular-nums cursor-pointer transition-colors ${
                           modalQty === preset
                             ? 'bg-primary text-on-primary font-bold'
-                            : 'bg-dark-surface-container text-zinc-300 hover:text-primary'
+                            : 'bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-transparent text-light-on-surface-variant dark:text-zinc-300 hover:text-primary'
                         }`}
                       >
                         {preset}
@@ -676,8 +683,8 @@ export const ProductsPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="sm:col-span-7 rounded-xl bg-dark-surface border border-dark-outline-variant p-4 flex flex-col gap-2">
-                  <span className="text-label-sm text-zinc-200">Üretim &amp; Teslimat Seçeneği</span>
+                <div className="sm:col-span-7 rounded-xl bg-light-surface-container-low dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-2">
+                  <span className="text-label-sm text-light-on-surface dark:text-zinc-200">Üretim &amp; Teslimat Seçeneği</span>
                   <div className="flex flex-col gap-1.5">
                     {PRODUCT_FINISH_OPTIONS.map((opt) => {
                       const active = modalFinish === opt.id;
@@ -688,18 +695,18 @@ export const ProductsPage: React.FC = () => {
                           onClick={() => setModalFinish(opt.id)}
                           className={`w-full text-left px-3 py-2 rounded-xl border transition-colors cursor-pointer flex items-start gap-2.5 ${
                             active
-                              ? 'bg-primary/15 border-primary text-dark-on-surface'
-                              : 'bg-dark-surface-container border-dark-outline-variant text-zinc-300 hover:border-primary/50'
+                              ? 'bg-primary/10 border-primary text-light-on-surface dark:text-dark-on-surface'
+                              : 'bg-white dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-zinc-300 hover:border-primary/50'
                           }`}
                         >
                           <CheckCircle2
                             className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              active ? 'text-primary' : 'text-zinc-500'
+                              active ? 'text-primary' : 'text-slate-400 dark:text-zinc-500'
                             }`}
                           />
                           <div className="min-w-0">
                             <span className="text-label-sm font-semibold block">{opt.label}</span>
-                            <span className="text-[11px] text-zinc-400 block">
+                            <span className="text-[11px] text-light-on-surface-variant dark:text-zinc-400 block">
                               {opt.description}
                             </span>
                           </div>
@@ -712,7 +719,7 @@ export const ProductsPage: React.FC = () => {
 
               {/* Custom Production Note */}
               <label className="flex flex-col gap-1.5">
-                <span className="text-label-sm text-zinc-200">
+                <span className="text-label-sm text-light-on-surface dark:text-zinc-200">
                   Özel Baskı / Ölçü / Renk Notu (İsteğe bağlı)
                 </span>
                 <input
@@ -721,15 +728,15 @@ export const ProductsPage: React.FC = () => {
                   value={modalNote}
                   onChange={(e) => setModalNote(e.target.value)}
                   placeholder="Örn: Ön göğüs logo + sırt yazı, mat selefon, 25 Mayıs teslim..."
-                  className="w-full rounded-xl bg-dark-surface border border-dark-outline-variant px-4 py-2.5 text-body-sm text-dark-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="w-full rounded-xl bg-light-surface-container-low dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2.5 text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
               </label>
 
               {/* Live Price Breakdown & Action Buttons */}
-              <div className="rounded-2xl bg-dark-surface border border-primary/35 p-3.5 flex flex-col gap-3 mt-auto">
+              <div className="rounded-2xl bg-gradient-to-br from-sky-50/80 via-white to-slate-50 dark:bg-dark-surface border border-primary/30 dark:border-primary/35 p-3.5 flex flex-col gap-3 mt-auto">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex flex-col">
-                    <span className="text-label-sm text-zinc-300">
+                    <span className="text-label-sm text-light-on-surface-variant dark:text-zinc-300">
                       Hesaplanan Toplam ({modalCalc.qty} {detailProduct.unit} ×{' '}
                       {modalCalc.effectiveUnitPrice.toLocaleString('tr-TR')} ₺)
                     </span>
@@ -737,11 +744,11 @@ export const ProductsPage: React.FC = () => {
                       <span className="font-headline text-headline-md text-primary tabular-nums">
                         {modalCalc.subtotal.toLocaleString('tr-TR')} ₺
                       </span>
-                      <span className="text-body-sm text-zinc-400">KDV Hariç</span>
+                      <span className="text-body-sm text-light-on-surface-variant dark:text-zinc-400">KDV Hariç</span>
                     </div>
                   </div>
                   {modalCalc.savings > 0 && (
-                    <span className="px-3 py-1.5 rounded-xl bg-success/15 border border-success/40 font-mono text-label-sm text-success tabular-nums">
+                    <span className="px-3 py-1.5 rounded-xl bg-success/10 border border-success/35 font-mono text-label-sm text-success tabular-nums">
                       Kazancınız: {modalCalc.savings.toLocaleString('tr-TR')} ₺
                     </span>
                   )}
@@ -781,7 +788,7 @@ export const ProductsPage: React.FC = () => {
                       setDetailProduct(null);
                       navigate(target, undefined, calcId);
                     }}
-                    className="w-full py-2.5 rounded-xl bg-dark-surface-container border border-primary/40 text-dark-on-surface hover:border-primary text-label-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-white dark:bg-dark-surface-container border border-primary/35 text-light-on-surface dark:text-dark-on-surface hover:border-primary hover:text-primary text-label-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Wand2 className="w-4 h-4 text-primary" />
                     <span>
@@ -797,7 +804,7 @@ export const ProductsPage: React.FC = () => {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 rounded-xl bg-success/15 border border-success/40 text-success hover:bg-success hover:text-black text-label-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                    className="w-full py-2.5 rounded-xl bg-success/10 border border-success/35 text-success hover:bg-success hover:text-white text-label-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>WhatsApp ile Sor</span>

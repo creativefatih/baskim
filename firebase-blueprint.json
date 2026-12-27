@@ -10,9 +10,11 @@
         "email": { "type": "string", "format": "email", "maxLength": 180 },
         "phone": { "type": "string", "maxLength": 32 },
         "companyName": { "type": "string", "maxLength": 140 },
-        "role": { "type": "string", "enum": ["customer", "b2b", "admin"] },
+        "role": { "type": "string", "enum": ["customer", "b2b", "staff", "admin"] },
         "b2bStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
         "discountRate": { "type": "number" },
+        "staffTitle": { "type": "string", "maxLength": 80 },
+        "staffActive": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -20,15 +22,19 @@
     },
     "CatalogProduct": {
       "title": "CatalogProduct",
-      "description": "Manageable digital printing product displayed on the storefront and controlled via Admin Console.",
+      "description": "Manageable digital printing & e-commerce product displayed in the Mağaza storefront and controlled via Admin Console.",
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "category": { "type": "string", "minLength": 1, "maxLength": 64 },
         "title": { "type": "string", "minLength": 2, "maxLength": 140 },
         "subtitle": { "type": "string", "minLength": 2, "maxLength": 360 },
+        "description": { "type": "string", "maxLength": 1800 },
+        "sku": { "type": "string", "maxLength": 64 },
         "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
         "b2bPrice": { "type": "number" },
+        "stockQty": { "type": "number" },
         "unit": { "type": "string", "minLength": 1, "maxLength": 32 },
         "tech": { "type": "string", "minLength": 1, "maxLength": 80 },
         "image": { "type": "string", "minLength": 1, "maxLength": 512 },
@@ -36,11 +42,69 @@
         "targetPage": { "type": "string", "minLength": 1, "maxLength": 64 },
         "calcId": { "type": "string", "maxLength": 64 },
         "badge": { "type": "string", "maxLength": 48 },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "tags": { "type": "array", "maxItems": 16 },
+        "variants": { "type": "array", "maxItems": 20 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "sortOrder": { "type": "number" },
         "stockStatus": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock"] },
         "active": { "type": "boolean" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "category", "title", "subtitle", "price", "b2bPrice", "unit", "tech", "image", "icon", "targetPage", "stockStatus", "active", "updatedAt"]
+    },
+    "StoreCategory": {
+      "title": "StoreCategory",
+      "description": "Storefront category managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 240 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "sortOrder", "active", "updatedAt"]
+    },
+    "StoreCoupon": {
+      "title": "StoreCoupon",
+      "description": "Discount coupon code validated via exact-ID lookup; listed and managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrderTotal": { "type": "number" },
+        "usageLimit": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "expiresAt": { "type": "string", "maxLength": 20 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "title", "discountType", "value", "minOrderTotal", "usageLimit", "usedCount", "active", "updatedAt"]
+    },
+    "StoreReview": {
+      "title": "StoreReview",
+      "description": "Product review submitted by verified users (pending approval) and moderated by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "ownerUid", "authorName", "rating", "comment", "approved", "createdAt"]
     },
     "MachineAsset": {
       "title": "MachineAsset",
@@ -61,13 +125,17 @@
         "icon": { "type": "string", "enum": ["layers", "printer", "cog", "sparkles", "shirt", "flame"] },
         "image": { "type": "string", "minLength": 1, "maxLength": 512 },
         "status": { "type": "string", "enum": ["active", "maintenance", "offline"] },
+        "operationalStatus": { "type": "string", "enum": ["idle", "running", "maintenance", "offline"] },
+        "activeJob": { "type": "object", "description": "PII-free live summary of the job currently printing on this machine." },
+        "nextJob": { "type": "object", "description": "PII-free live summary of the next queued job on this machine." },
+        "queuedCount": { "type": "number" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "title", "description", "category", "spec1Label", "spec1Value", "spec2Label", "spec2Value", "ctaLabel", "targetPage", "icon", "image", "status", "updatedAt"]
     },
     "OrderRecord": {
       "title": "OrderRecord",
-      "description": "Customer or B2B order tracked across 7 production stages.",
+      "description": "Customer or B2B e-commerce order tracked across 7 production stages.",
       "type": "object",
       "properties": {
         "code": { "type": "string", "minLength": 4, "maxLength": 32 },
@@ -78,8 +146,35 @@
         "estimate": { "type": "string", "minLength": 2, "maxLength": 160 },
         "stage": { "type": "number" },
         "total": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "shippingFee": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "shippingMethod": { "type": "string", "enum": ["pickup", "standard", "express"] },
+        "paymentMethod": { "type": "string", "enum": ["card", "transfer", "cod"] },
+        "customerPhone": { "type": "string", "maxLength": 32 },
+        "customerEmail": { "type": "string", "maxLength": 140 },
+        "shippingAddress": { "type": "string", "maxLength": 360 },
+        "shippingCity": { "type": "string", "maxLength": 64 },
+        "invoiceType": { "type": "string", "enum": ["individual", "corporate"] },
+        "taxOffice": { "type": "string", "maxLength": 100 },
+        "taxNumber": { "type": "string", "maxLength": 32 },
+        "trackingNumber": { "type": "string", "maxLength": 64 },
+        "itemsSummary": { "type": "string", "maxLength": 1200 },
         "status": { "type": "string", "enum": ["open", "in_production", "completed", "cancelled"] },
         "notes": { "type": "string", "maxLength": 500 },
+        "productType": { "type": "string", "maxLength": 48 },
+        "quantity": { "type": "number" },
+        "priority": { "type": "string", "enum": ["normal", "high", "urgent"] },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "attachmentsMeta": { "type": "array", "maxItems": 10 },
+        "assignedStaffUid": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "assignedMachineId": { "type": "string", "maxLength": 128 },
+        "assignedMachineName": { "type": "string", "maxLength": 140 },
+        "queueOrder": { "type": "number" },
+        "customerLabelMasked": { "type": "string", "maxLength": 80 },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -106,9 +201,17 @@
     },
     "SiteSettings": {
       "title": "SiteSettings",
-      "description": "Global site announcement, contact details, and B2B default discount controlled by Admin.",
+      "description": "Global branding, logo sizing, slider, shipping, tax, social media, and contact settings controlled by Admin.",
       "type": "object",
       "properties": {
+        "brandName": { "type": "string", "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "headerLogoUrl": { "type": "string", "maxLength": 512 },
+        "footerLogoUrl": { "type": "string", "maxLength": 512 },
+        "logoHeightPx": { "type": "number" },
+        "footerBio": { "type": "string", "maxLength": 500 },
+        "copyrightText": { "type": "string", "maxLength": 200 },
+        "metaDescription": { "type": "string", "maxLength": 320 },
         "announcement": { "type": "string", "maxLength": 220 },
         "showAnnouncement": { "type": "boolean" },
         "address": { "type": "string", "minLength": 4, "maxLength": 240 },
@@ -118,6 +221,18 @@
         "email": { "type": "string", "minLength": 5, "maxLength": 140 },
         "workingHours": { "type": "string", "minLength": 3, "maxLength": 100 },
         "b2bDefaultDiscount": { "type": "number" },
+        "storeOpen": { "type": "boolean" },
+        "storeBannerTitle": { "type": "string", "maxLength": 140 },
+        "storeBannerSubtitle": { "type": "string", "maxLength": 320 },
+        "freeShippingThreshold": { "type": "number" },
+        "standardShippingFee": { "type": "number" },
+        "expressShippingFee": { "type": "number" },
+        "codFee": { "type": "number" },
+        "taxRate": { "type": "number" },
+        "bankAccountName": { "type": "string", "maxLength": 140 },
+        "bankIban": { "type": "string", "maxLength": 64 },
+        "socialLinks": { "type": "object" },
+        "heroSlides": { "type": "array", "maxItems": 8 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["announcement", "showAnnouncement", "address", "phone", "mobile", "whatsapp", "email", "workingHours", "b2bDefaultDiscount", "updatedAt"]
@@ -131,6 +246,18 @@
     "/catalogProducts/{productId}": {
       "schema": { "$ref": "#/entities/CatalogProduct" },
       "description": "Publicly readable catalog products managed (CRUD) exclusively by admins."
+    },
+    "/storeCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/StoreCategory" },
+      "description": "Publicly readable e-commerce categories managed exclusively by admins."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/StoreCoupon" },
+      "description": "Exact-ID get lookup for shoppers validating a coupon code; list/CRUD strictly admin-only."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/StoreReview" },
+      "description": "Approved reviews are publicly readable; verified users submit pending reviews; admins moderate/delete."
     },
     "/machines/{machineId}": {
       "schema": { "$ref": "#/entities/MachineAsset" },

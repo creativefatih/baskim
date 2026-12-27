@@ -7,12 +7,14 @@ import {
   ShieldAlert,
   ShieldCheck,
   User as UserIcon,
+  UserCheck,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PortalRole } from '../data/siteData';
 import { AdminPortal } from '../components/portal/AdminPortal';
 import { B2BPortal } from '../components/portal/B2BPortal';
 import { CustomerPortal } from '../components/portal/CustomerPortal';
+import { StaffPortal } from '../components/portal/StaffPortal';
 
 const ROLE_CARDS: {
   id: PortalRole;
@@ -49,15 +51,28 @@ const ROLE_CARDS: {
     icon: Building2,
   },
   {
+    id: 'staff',
+    title: 'Personel Modülü',
+    tag: 'ÜRETİM & MAKİNE KUYRUĞU',
+    description:
+      'Üretim ekibi için sipariş ekleme, sorumlu personel atama ve makinelerin aktif/sıradaki iş kuyruğunu canlı yönetme paneli.',
+    features: [
+      'Gelişmiş 4 adımlı yeni sipariş oluşturma ve makineye gönderme',
+      'Makine bazlı Basılan İş & Sıradaki İş canlı kontrolü',
+      'Üzerinize atanan görevleri aşama aşama tamamlama',
+    ],
+    icon: UserCheck,
+  },
+  {
     id: 'admin',
     title: 'Yönetici Modülü',
-    tag: 'TAM SİTE & ÜRETİM KONTROLÜ',
+    tag: '13 MODÜLLÜ YÖNETİM MERKEZİ',
     description:
-      'Ürün ekle/çıkar, makine parkuru yönetimi, sipariş aşama kontrolü, B2B bayi onayları ve genel site ayarları.',
+      'Girişte tüm modülleri kart görünümünde açın; analitik raporlar, stok merkezi, Kanban sipariş takibi, personel & ekip yetkilendirme ve site ayarları.',
     features: [
-      'Ürün kataloğu, stok & B2B fiyat CRUD yönetimi',
-      'Makine parkuru ekleme, düzenleme ve hat durumu',
-      'Tüm siparişler, teklifler, kullanıcılar ve CMS ayarları',
+      'Kart tabanlı giriş ekranı, Ctrl+K hızlı arama ve bildirimler',
+      'Yeni sipariş oluşturma, makine kuyrukları ve personel atama',
+      'Analitik, stok/depo yönetimi, yedekleme & işlem günlüğü',
     ],
     icon: ShieldCheck,
   },
@@ -75,6 +90,7 @@ export const PortalPage: React.FC = () => {
     signInWithGoogle,
     signOutUser,
     isAdmin,
+    isStaff,
   } = useApp();
 
   return (
@@ -84,24 +100,27 @@ export const PortalPage: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-light-outline-variant dark:border-dark-outline-variant">
           <div>
             <span className="font-mono text-label-sm text-primary">
-              YÖRESEL DİJİTAL BASKI • 3 MODLU PORTAL
+              YÖRESEL DİJİTAL BASKI • 4 MODLU PORTAL
             </span>
             <h1 className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">
               {portalMode === 'admin'
                 ? 'Yönetici Kontrol Paneli'
-                : portalMode === 'b2b'
-                  ? 'B2B Bayi & Ajans Modülü'
-                  : 'Müşteri Sipariş & Takip Modülü'}
+                : portalMode === 'staff'
+                  ? 'Personel & Üretim Operasyon Paneli'
+                  : portalMode === 'b2b'
+                    ? 'B2B Bayi & Ajans Modülü'
+                    : 'Müşteri Sipariş & Takip Modülü'}
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* 3-Mode Switcher */}
-            <div className="inline-flex items-center p-1 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            {/* 4-Mode Switcher */}
+            <div className="inline-flex flex-wrap items-center p-1 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
               {(
                 [
                   { id: 'customer', label: 'Müşteri Modülü' },
                   { id: 'b2b', label: 'B2B Modülü' },
+                  { id: 'staff', label: 'Personel Modülü' },
                   { id: 'admin', label: 'Yönetici Modülü' },
                 ] as const
               ).map((tab) => (
@@ -146,7 +165,7 @@ export const PortalPage: React.FC = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
               {ROLE_CARDS.map((card) => {
                 const Icon = card.icon;
                 const selected = portalMode === card.id;
@@ -222,7 +241,13 @@ export const PortalPage: React.FC = () => {
               </div>
               <span className="font-mono text-[11px] uppercase px-2.5 py-1 rounded-md bg-primary/15 text-primary">
                 Hesap Yetkisi:{' '}
-                {isAdmin ? 'Yönetici' : userProfile?.role === 'b2b' ? 'B2B Bayi' : 'Müşteri'}
+                {isAdmin
+                  ? 'Yönetici'
+                  : isStaff
+                    ? userProfile?.staffTitle || 'Personel'
+                    : userProfile?.role === 'b2b'
+                      ? 'B2B Bayi'
+                      : 'Müşteri'}
               </span>
             </div>
 
@@ -265,6 +290,38 @@ export const PortalPage: React.FC = () => {
                       className="px-4 py-2.5 rounded-xl border border-primary/40 text-primary text-label-sm cursor-pointer"
                     >
                       Farklı Hesapla Giriş Yap
+                    </button>
+                  </div>
+                </div>
+              )
+            ) : portalMode === 'staff' ? (
+              isStaff ? (
+                <StaffPortal />
+              ) : (
+                <div className="rounded-2xl p-8 md:p-12 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant max-w-2xl mx-auto text-center flex flex-col items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-500 flex items-center justify-center">
+                    <UserCheck className="w-7 h-7" />
+                  </div>
+                  <h2 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                    Personel Yetkisi Gereklidir
+                  </h2>
+                  <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <strong>{firebaseUser.email}</strong> hesabı henüz üretim personeli olarak atanmamıştır. Yöneticiniz <strong>Kullanıcılar &amp; Ekip</strong> bölümünden hesabınızı <strong>Personel</strong> rolüne yükseltebilir.
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setPortalMode('customer')}
+                      className="px-4 py-2.5 rounded-xl bg-primary text-on-primary text-label-sm font-semibold cursor-pointer"
+                    >
+                      Müşteri Modülüne Geç
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPortalMode('b2b')}
+                      className="px-4 py-2.5 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant text-label-sm cursor-pointer"
+                    >
+                      B2B Modülüne Geç
                     </button>
                   </div>
                 </div>

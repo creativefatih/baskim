@@ -1,10 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Copy,
   Package,
+  Printer,
   Search,
   ShieldCheck,
   Truck,
@@ -14,15 +17,31 @@ import { useApp } from '../context/AppContext';
 import { IMAGES, ORDER_STAGES } from '../data/siteData';
 import { SafeImage } from '../components/SafeImage';
 
+type StageFilter = 'all' | 'prep' | 'prod' | 'done';
+
 export const TrackingPage: React.FC = () => {
-  const { orders, navigate } = useApp();
+  const { orders, navigate, siteSettings } = useApp();
   const orderList = useMemo(() => Object.values(orders), [orders]);
 
-  const [inputCode, setInputCode] = useState('#YDB-1048');
-  const [selectedCode, setSelectedCode] = useState('#YDB-1048');
+  const [inputCode, setInputCode] = useState(orderList[0]?.code || '#YDB-1048');
+  const [selectedCode, setSelectedCode] = useState(orderList[0]?.code || '#YDB-1048');
+  const [stageFilter, setStageFilter] = useState<StageFilter>('all');
   const [notFound, setNotFound] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   const activeOrder = orders[selectedCode] || orderList[0];
+
+  const cleanTel = siteSettings.phone.replace(/\D/g, '').replace(/^0/, '+90');
+  const cleanWhatsapp = siteSettings.whatsapp.replace(/\D/g, '').replace(/^0/, '90');
+
+  const filteredOrders = useMemo(() => {
+    return orderList.filter((o) => {
+      if (stageFilter === 'prep') return o.stage <= 2;
+      if (stageFilter === 'prod') return o.stage >= 3 && o.stage <= 5;
+      if (stageFilter === 'done') return o.stage >= 6;
+      return true;
+    });
+  }, [orderList, stageFilter]);
 
   const handleLookup = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,46 +55,46 @@ export const TrackingPage: React.FC = () => {
     }
   };
 
-  const stepImages = [
-    IMAGES.catDigital,
-    IMAGES.heroRealFlatbed,
-    IMAGES.heroRealUvPress,
-    IMAGES.heroRealLaser,
-    IMAGES.catPromo,
-    IMAGES.catSignage,
-    IMAGES.parkurBackdrop,
-  ];
+  const handleCopyCode = (code: string) => {
+    navigator.clipboard?.writeText(code).catch(() => undefined);
+    setCopiedCode(true);
+    window.setTimeout(() => setCopiedCode(false), 1600);
+  };
+
+  const progressPct = activeOrder ? Math.round((activeOrder.stage / 7) * 100) : 0;
 
   return (
-    <main className="flex-1">
+    <main className="flex-1 bg-light-surface-container-low dark:bg-dark-surface">
       {/* HERO */}
-      <section className="relative overflow-hidden bg-dark-surface border-b border-dark-outline-variant py-14 md:py-20">
+      <section className="relative overflow-hidden bg-[#00122A] border-b border-light-outline-variant dark:border-dark-outline-variant py-14 md:py-20">
         <SafeImage
           src={IMAGES.parkurBackdrop}
           alt="Canlı sipariş takip ve üretim merkezi"
-          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-50"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-52"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/85 to-dark-surface/60" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#00122A]/95 via-[#001C3E]/82 to-[#00122A]/45" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#00122A]/85 via-transparent to-[#00122A]/25" />
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl flex flex-col gap-3">
-            <span className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/35 font-mono text-label-sm text-primary">
-              <Truck className="w-4 h-4 card-icon-motion" />
-              7 AŞAMALI CANLI ÜRETİM TAKİBİ
-            </span>
-            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+            <div className="flex flex-wrap items-center gap-3 text-xs md:text-[13px] font-semibold text-white/90">
+              <span className="font-mono font-bold text-[#38BDF8]">7 Aşamalı Süreç</span>
+              <span aria-hidden="true" className="w-6 h-0.5 bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
+              <span>Canlı Üretim &amp; Kargo Takibi</span>
+            </div>
+            <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-white text-balance">
               Sipariş Takip Merkezi
             </h1>
-            <p className="text-body-md text-zinc-200/90">
+            <p className="text-body-md text-slate-200">
               Sipariş kodunuzu girerek tasarım onayından kargo teslimatına kadar tüm üretim
               adımlarını anlık olarak takip edin.
             </p>
           </div>
 
-          <form onSubmit={handleLookup} className="w-full lg:w-[440px] flex flex-col gap-2">
+          <form onSubmit={handleLookup} className="w-full lg:w-[460px] flex flex-col gap-2">
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-primary absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-sky-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={inputCode}
@@ -84,18 +103,18 @@ export const TrackingPage: React.FC = () => {
                     setNotFound(false);
                   }}
                   placeholder="#YDB-1048"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-dark-surface-container border border-dark-outline-variant font-mono text-body-md text-dark-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/95 text-brand-navy placeholder:text-slate-500 font-mono text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-[#0098E5]"
                 />
               </div>
               <button
                 type="submit"
-                className="px-6 py-3 rounded-xl bg-primary text-on-primary text-label-lg hover:bg-industrial-orange-hover cursor-pointer shrink-0"
+                className="btn-fluid px-6 py-3 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-industrial-orange-hover shadow-lg shadow-primary/30 cursor-pointer shrink-0"
               >
-                Sorgula
+                <span className="relative z-10">Sorgula</span>
               </button>
             </div>
             {notFound && (
-              <p className="text-body-sm text-warning">
+              <p className="text-xs text-amber-300 font-medium">
                 Kod bulunamadı. Aktif örnek kodlar: {orderList.slice(0, 3).map((o) => o.code).join(', ')}
               </p>
             )}
@@ -103,44 +122,62 @@ export const TrackingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ACTIVE ORDER STAGE */}
+      {/* ACTIVE ORDER */}
       <section className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16 flex flex-col gap-10">
         {activeOrder && (
-          <div className="relative overflow-hidden rounded-2xl bg-dark-surface-container border border-dark-outline-variant shadow-[0_14px_34px_rgba(0,0,0,0.34)] p-6 md:p-8 flex flex-col gap-6">
-            <SafeImage
-              src={IMAGES.heroCreativeCmyk}
-              alt=""
-              className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-15"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-dark-surface/92 via-dark-surface-container/88 to-dark-surface/95" />
-
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-dark-outline-variant pb-5">
+          <div className="rounded-3xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-6 md:p-8 flex flex-col gap-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-light-outline-variant dark:border-dark-outline-variant pb-5">
               <div>
                 <div className="flex items-center gap-3 flex-wrap">
-                  <span className="px-3 py-1 rounded-full bg-primary/20 border border-primary/40 text-primary font-mono text-mono-md font-bold">
-                    {activeOrder.code}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/15 border border-success/40 text-success text-label-sm font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-                    Aşama {activeOrder.stage} / 7
+                  <button
+                    type="button"
+                    onClick={() => handleCopyCode(activeOrder.code)}
+                    className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-[#0098E5] hover:underline cursor-pointer"
+                  >
+                    <span>{activeOrder.code}</span>
+                    {copiedCode ? <Check className="w-3.5 h-3.5 text-success" /> : <Copy className="w-3.5 h-3.5" />}
+                  </button>
+                  <span aria-hidden="true" className="text-slate-300">·</span>
+                  <span className="text-xs font-semibold text-success tabular-nums">
+                    Aşama {activeOrder.stage} / 7 ({progressPct}%)
                   </span>
                 </div>
-                <h2 className="mt-2 font-headline text-headline-md text-dark-on-surface">
+                <h2 className="mt-1.5 font-headline text-headline-md font-bold text-brand-navy dark:text-white">
                   {activeOrder.title}
                 </h2>
-                <p className="text-body-sm text-zinc-200/85 mt-0.5">{activeOrder.estimate}</p>
+                <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
+                  {activeOrder.estimate}
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => navigate('contact')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-dark-surface border border-primary/40 text-dark-on-surface hover:bg-primary hover:text-on-primary text-label-lg transition-colors cursor-pointer shrink-0"
-              >
-                <span>Sipariş Desteği Al</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="flex flex-wrap gap-2 print:hidden">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="btn-fluid inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant text-xs font-semibold text-brand-navy dark:text-white hover:border-primary cursor-pointer"
+                >
+                  <Printer className="w-4 h-4 relative z-10" />
+                  <span className="relative z-10">Özeti Yazdır</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('contact')}
+                  className="btn-fluid inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy dark:bg-primary text-white text-xs font-semibold cursor-pointer"
+                >
+                  <span className="relative z-10">Destek Al</span>
+                  <ArrowRight className="w-4 h-4 relative z-10" />
+                </button>
+              </div>
             </div>
 
-            <ol className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+            {/* Progress bar */}
+            <div className="h-2 rounded-full bg-slate-100 dark:bg-dark-surface overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400] transition-all duration-500"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
+            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
               {ORDER_STAGES.map((stageLabel, idx) => {
                 const stepNum = idx + 1;
                 const isCompleted = stepNum < activeOrder.stage;
@@ -148,42 +185,30 @@ export const TrackingPage: React.FC = () => {
                 return (
                   <li
                     key={stageLabel}
-                    className={`showcase-card group relative overflow-hidden flex lg:flex-col items-center lg:items-start gap-3 p-4 rounded-xl border ${
+                    className={`rounded-xl border p-4 flex lg:flex-col items-center lg:items-start gap-3 transition-colors ${
                       isCurrent
-                        ? 'bg-dark-surface border-primary ring-1 ring-primary/50'
+                        ? 'bg-sky-50 dark:bg-sky-500/15 border-[#0098E5] ring-1 ring-[#0098E5]/40'
                         : isCompleted
-                        ? 'bg-dark-surface border-primary/50'
-                        : 'bg-dark-surface border-dark-outline-variant'
+                          ? 'bg-white dark:bg-dark-surface border-sky-200 dark:border-sky-500/35'
+                          : 'bg-slate-50 dark:bg-dark-surface/60 border-light-outline-variant dark:border-dark-outline-variant opacity-75'
                     }`}
                   >
-                    <SafeImage
-                      src={stepImages[idx % stepImages.length]}
-                      alt=""
-                      className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-22 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500"
-                    />
-                    <div
-                      className={`pointer-events-none absolute inset-0 ${
-                        isCurrent
-                          ? 'bg-gradient-to-br from-primary/35 via-black/70 to-black/80'
-                          : 'bg-gradient-to-br from-black/82 via-black/75 to-black/85'
-                      }`}
-                    />
                     <span
-                      className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-label-sm font-bold shrink-0 card-icon-motion ${
+                      className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 tabular-nums ${
                         isCompleted || isCurrent
-                          ? 'bg-primary text-on-primary'
-                          : 'bg-dark-surface-container border border-dark-outline-variant text-zinc-200'
+                          ? 'bg-[#0098E5] text-white'
+                          : 'bg-white dark:bg-dark-surface-container border border-slate-200 dark:border-dark-outline-variant text-slate-500'
                       }`}
                     >
                       {isCompleted ? <CheckCircle2 className="w-4 h-4" /> : stepNum}
                     </span>
                     <span
-                      className={`relative z-10 text-label-sm ${
+                      className={`text-xs font-semibold ${
                         isCurrent
-                          ? 'text-primary font-bold'
+                          ? 'text-[#0098E5]'
                           : isCompleted
-                          ? 'text-dark-on-surface'
-                          : 'text-zinc-200/80'
+                            ? 'text-brand-navy dark:text-white'
+                            : 'text-slate-500 dark:text-slate-400'
                       }`}
                     >
                       {stageLabel}
@@ -195,14 +220,41 @@ export const TrackingPage: React.FC = () => {
           </div>
         )}
 
-        {/* ALL ORDERS LIST */}
+        {/* FILTERABLE ORDERS LIST */}
         <div className="flex flex-col gap-4">
-          <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
-            Kayıtlı Siparişleriniz ({orderList.length})
-          </h3>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 className="font-headline text-title-lg font-bold text-brand-navy dark:text-white">
+              Kayıtlı Siparişler ({filteredOrders.length})
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'all', label: 'Tümü' },
+                  { id: 'prep', label: 'Hazırlık' },
+                  { id: 'prod', label: 'Üretimde' },
+                  { id: 'done', label: 'Kargo / Teslim' },
+                ] as const
+              ).map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setStageFilter(t.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    stageFilter === t.id
+                      ? 'bg-brand-navy dark:bg-primary text-white'
+                      : 'bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-slate-600 dark:text-slate-300 hover:border-primary'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {orderList.map((order) => {
+            {filteredOrders.map((order) => {
               const active = order.code === activeOrder?.code;
+              const pct = Math.round((order.stage / 7) * 100);
               return (
                 <button
                   key={order.code}
@@ -212,36 +264,29 @@ export const TrackingPage: React.FC = () => {
                     setInputCode(order.code);
                     setNotFound(false);
                   }}
-                  className={`showcase-card group relative overflow-hidden text-left p-5 rounded-2xl border flex flex-col gap-2 cursor-pointer ${
+                  className={`store-card text-left p-5 rounded-2xl border flex flex-col gap-2.5 cursor-pointer ${
                     active
-                      ? 'bg-dark-surface-container border-primary ring-1 ring-primary/50'
-                      : 'bg-dark-surface-container border-dark-outline-variant hover:border-primary'
+                      ? 'bg-sky-50/70 dark:bg-dark-surface-container border-[#0098E5] ring-1 ring-[#0098E5]/35'
+                      : 'bg-white dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant hover:border-primary'
                   }`}
                 >
-                  <SafeImage
-                    src={IMAGES.catPromo}
-                    alt=""
-                    className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-38 group-hover:scale-110 transition-all duration-500"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/88 via-black/78 to-black/70" />
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-mono text-mono-md text-primary font-bold">
-                      {order.code}
-                    </span>
-                    <Package className="w-4 h-4 text-primary card-icon-motion" />
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-sm font-bold text-[#0098E5]">{order.code}</span>
+                    <Package className="w-4 h-4 text-[#0098E5]" />
                   </div>
-                  <p className="relative z-10 font-headline text-title-md text-dark-on-surface">
+                  <p className="font-headline text-title-md font-bold text-brand-navy dark:text-white">
                     {order.title}
                   </p>
-                  <p className="relative z-10 text-body-sm text-zinc-200/80">{order.estimate}</p>
-                  <div className="relative z-10 pt-2 flex items-center gap-2">
-                    <div className="flex-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
-                      <div
-                        className="h-full bg-primary rounded-full"
-                        style={{ width: `${Math.round((order.stage / 7) * 100)}%` }}
-                      />
+                  <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    {order.estimate}
+                  </p>
+                  <div className="pt-2 flex items-center gap-2">
+                    <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-white/15 overflow-hidden">
+                      <div className="h-full bg-[#0098E5] rounded-full" style={{ width: `${pct}%` }} />
                     </div>
-                    <span className="font-mono text-[11px] text-primary">{order.stage}/7</span>
+                    <span className="font-mono text-[11px] font-semibold text-[#0098E5] tabular-nums">
+                      {order.stage}/7
+                    </span>
                   </div>
                 </button>
               );
@@ -252,46 +297,43 @@ export const TrackingPage: React.FC = () => {
         {/* SUPPORT CARDS */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
-            { title: 'Baskı Öncesi Onay', desc: 'Üretime alınmadan önce tarafınıza 3D görsel ve ölçü onayı iletilir.', icon: <ClipboardCheck className="w-5 h-5 text-primary card-icon-motion" />, img: IMAGES.heroRealFlatbed },
-            { title: 'Aynı Gün Ekspres Çıkış', desc: 'Acil kurumsal işlerde saat 14:00’e kadar onaylanan siparişler aynı gün kargoda.', icon: <Zap className="w-5 h-5 text-primary card-icon-motion" />, img: IMAGES.heroRealUvPress },
-            { title: 'Sigortalı Ambalaj', desc: 'Pleksi, cam ve seramik ürünler özel köpüklü darbe emici kutularla gönderilir.', icon: <ShieldCheck className="w-5 h-5 text-primary card-icon-motion" />, img: IMAGES.catDigital },
-          ].map((c) => (
-            <div
-              key={c.title}
-              className="showcase-card group relative overflow-hidden rounded-2xl bg-dark-surface-container border border-dark-outline-variant hover:border-primary p-5 flex items-start gap-3.5"
-            >
-              <SafeImage
-                src={c.img}
-                alt={c.title}
-                className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-22 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/88 via-black/76 to-black/68" />
-              <span className="relative z-10 w-10 h-10 rounded-xl bg-dark-surface/85 border border-primary/35 flex items-center justify-center shrink-0">
-                {c.icon}
-              </span>
-              <div className="relative z-10">
-                <h4 className="font-headline text-title-md text-dark-on-surface">{c.title}</h4>
-                <p className="text-body-sm text-zinc-200/85 mt-1">{c.desc}</p>
+            { title: 'Baskı Öncesi Onay', desc: 'Üretime alınmadan önce tarafınıza 3D görsel ve ölçü onayı iletilir.', icon: ClipboardCheck },
+            { title: 'Planlı & Ekspres Çıkış', desc: 'Acil kurumsal işlerde saat 14:00’e kadar onaylanan siparişler hızla hazırlanır.', icon: Zap },
+            { title: 'Sigortalı Ambalaj', desc: 'Pleksi, cam ve seramik ürünler darbe emici koruyucu kutularla gönderilir.', icon: ShieldCheck },
+          ].map((c) => {
+            const Icon = c.icon;
+            return (
+              <div
+                key={c.title}
+                className="store-card rounded-2xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex items-start gap-3.5"
+              >
+                <span className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-500/30 text-[#0098E5] flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <div>
+                  <h4 className="font-headline text-sm font-bold text-brand-navy dark:text-white">{c.title}</h4>
+                  <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">{c.desc}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          <Clock className="w-4 h-4 text-primary" />
+        <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <Clock className="w-4 h-4 text-[#0098E5]" />
           <span>
-            Canlı destek ve kargo numarası sorgulama:{' '}
-            <a href="tel:+904623223554" className="font-mono hover:text-primary transition-colors">
-              0462 322 35 54
+            Canlı destek:{' '}
+            <a href={`tel:${cleanTel}`} className="font-mono font-semibold text-brand-navy dark:text-white hover:text-primary">
+              {siteSettings.phone}
             </a>{' '}
-            •{' '}
+            ·{' '}
             <a
-              href="https://wa.me/905342210567"
+              href={`https://wa.me/${cleanWhatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-success hover:underline"
+              className="font-mono font-semibold text-success hover:underline"
             >
-              WhatsApp: 0534 221 05 67
+              WhatsApp: {siteSettings.whatsapp}
             </a>
           </span>
         </div>

@@ -1,7 +1,15 @@
+import {
+  DEFAULT_SOCIAL_LINKS,
+  HeroSlideRecord,
+  ProductVariant,
+  SocialLinksRecord,
+} from './storeData';
+
 export type PageId =
   | 'home'
   | 'corporate'
   | 'products'
+  | 'store'
   | 'machines'
   | 'service-uv-baski'
   | 'service-rulo-uv-baski'
@@ -34,7 +42,7 @@ export type PageId =
   | 'contact'
   | 'portal';
 
-export type PortalRole = 'customer' | 'b2b' | 'admin';
+export type PortalRole = 'customer' | 'b2b' | 'staff' | 'admin';
 
 export interface UserProfileRecord {
   uid: string;
@@ -45,9 +53,19 @@ export interface UserProfileRecord {
   role: PortalRole;
   b2bStatus: 'none' | 'pending' | 'approved' | 'rejected';
   discountRate: number;
+  staffTitle?: string;
+  staffActive?: boolean;
 }
 
 export interface SiteSettingsRecord {
+  brandName?: string;
+  tagline?: string;
+  headerLogoUrl?: string;
+  footerLogoUrl?: string;
+  logoHeightPx?: number;
+  footerBio?: string;
+  copyrightText?: string;
+  metaDescription?: string;
   announcement: string;
   showAnnouncement: boolean;
   address: string;
@@ -57,11 +75,33 @@ export interface SiteSettingsRecord {
   email: string;
   workingHours: string;
   b2bDefaultDiscount: number;
+  // Storefront & Checkout settings
+  storeOpen?: boolean;
+  storeBannerTitle?: string;
+  storeBannerSubtitle?: string;
+  freeShippingThreshold?: number;
+  standardShippingFee?: number;
+  expressShippingFee?: number;
+  codFee?: number;
+  taxRate?: number;
+  bankAccountName?: string;
+  bankIban?: string;
+  socialLinks?: SocialLinksRecord;
+  heroSlides?: HeroSlideRecord[];
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettingsRecord = {
-  announcement: 'Kurumsal B2B bayiliklerde %22’ye varan kademeli üretim iskontosu aktif.',
-  showAnnouncement: false,
+  brandName: 'Trabzon Baskı Merkezi',
+  tagline: 'Endüstriyel Dijital Baskı, Reklam & E-Ticaret Üssü',
+  headerLogoUrl: '/assets/aistudio/Yatay_Trabzon_Bask__Merkezi_Logosu_71285a00.png',
+  footerLogoUrl: '/assets/aistudio/_effaf_Arka_Planl__Trabzon_Bask__Logosu_3073b40a.png',
+  logoHeightPx: 68,
+  footerBio: '',
+  copyrightText: 'Yöresel Dijital Baskı 360° — Tüm hakları saklıdır.',
+  metaDescription:
+    'Trabzon Baskı Merkezi — Endüstriyel UV, DTF, lazer kesim, kurumsal promosyon ve online baskı mağazası.',
+  announcement: '1.500 ₺ ve üzeri online mağaza siparişlerinde ücretsiz sigortalı kargo! Kod: TRABZON10',
+  showAnnouncement: true,
   address: 'Çarşı Mahallesi Alacahan Sokak No:15/A Ortahisar/Trabzon',
   phone: '0462 322 35 54',
   mobile: '0531 010 65 61',
@@ -69,6 +109,18 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsRecord = {
   email: 'info@trabzonbaski.com',
   workingHours: 'Pzt – Cmt: 08:30 – 19:00',
   b2bDefaultDiscount: 18,
+  storeOpen: true,
+  storeBannerTitle: 'Online Baskı & Promosyon Mağazası',
+  storeBannerSubtitle:
+    'Doğrudan üretim tesisimizden aynı gün baskı hazırlığı, kademeli toplu alım fiyatları ve 81 ile sigortalı sevkiyat.',
+  freeShippingThreshold: 1500,
+  standardShippingFee: 89,
+  expressShippingFee: 179,
+  codFee: 45,
+  taxRate: 20,
+  bankAccountName: 'Trabzon Baskı Merkezi San. ve Tic. Ltd. Şti.',
+  bankIban: 'TR00 0000 0000 0000 0000 0000 00',
+  socialLinks: DEFAULT_SOCIAL_LINKS,
 };
 
 export interface CatalogProductRecord {
@@ -87,14 +139,45 @@ export interface CatalogProductRecord {
   badge?: string;
   stockStatus: 'in_stock' | 'low_stock' | 'out_of_stock';
   active: boolean;
+  // E-commerce extensions
+  sku?: string;
+  compareAtPrice?: number;
+  stockQty?: number;
+  rating?: number;
+  reviewCount?: number;
+  featured?: boolean;
+  bestSeller?: boolean;
+  tags?: string[];
+  description?: string;
+  variants?: ProductVariant[];
+  gallery?: string[];
+  sortOrder?: number;
 }
 
 export interface CartItem {
   id: string;
+  productId?: string;
   title: string;
   subtitle: string;
+  variantLabel?: string;
+  image?: string;
   price: number;
   qty: number;
+}
+
+export interface OrderItemSnapshot {
+  title: string;
+  subtitle?: string;
+  variantLabel?: string;
+  qty: number;
+  unitPrice: number;
+}
+
+export interface OrderAttachmentMeta {
+  name: string;
+  sizeKb: number;
+  type?: string;
+  url?: string;
 }
 
 export interface OrderRecord {
@@ -102,13 +185,43 @@ export interface OrderRecord {
   code: string;
   ownerUid?: string;
   customerName?: string;
+  customerLabelMasked?: string;
   channel?: 'customer' | 'b2b';
   title: string;
   estimate: string;
   stage: number; // 1..7
   total?: number;
+  subtotal?: number;
+  discountAmount?: number;
+  couponCode?: string;
+  shippingFee?: number;
+  taxAmount?: number;
+  shippingMethod?: 'pickup' | 'standard' | 'express';
+  paymentMethod?: 'card' | 'transfer' | 'cod';
+  customerPhone?: string;
+  customerEmail?: string;
+  shippingAddress?: string;
+  shippingCity?: string;
+  invoiceType?: 'individual' | 'corporate';
+  taxOffice?: string;
+  taxNumber?: string;
+  trackingNumber?: string;
+  itemsSummary?: string;
+  items?: OrderItemSnapshot[];
   status?: 'open' | 'in_production' | 'completed' | 'cancelled';
   notes?: string;
+  createdAtLabel?: string;
+  // Production workflow & machine queue fields
+  productType?: string;
+  quantity?: number;
+  priority?: 'normal' | 'high' | 'urgent';
+  dueDate?: string;
+  attachmentsMeta?: OrderAttachmentMeta[];
+  assignedStaffUid?: string;
+  assignedStaffName?: string;
+  assignedMachineId?: string;
+  assignedMachineName?: string;
+  queueOrder?: number;
 }
 
 export interface QuoteRecord {
@@ -152,34 +265,34 @@ export const HERO_SLIDES = [
   {
     src: IMAGES.heroCreativeCmyk,
     alt: 'CMYK ve turuncu mürekkep akışlarıyla endüstriyel geniş format dijital baskı görseli',
-    badge: 'ENDÜSTRİYEL ÜRETİM ÜSSÜ • TRABZON',
-    headline: 'Hayal Edin, Biz Üretelim.',
+    badge: 'DİJİTAL BASKI MERKEZİ & REKLAM AJANSI • TRABZON',
+    headline: 'Markanızı Tasarlar, Endüstriyel Ölçekte Üretiriz.',
     subtitle:
-      'CMYK + UV mürekkep teknolojisiyle yüksek çözünürlüklü dijital baskı, reklam, promosyon ve kişiye özel seri üretim.',
+      'Kreatif reklam ajansı yaklaşımını kendi CMYK + UV baskı parkurumuzla birleştiriyor; konseptten tabelaya, kampanyadan seri üretime tek çatı altında hizmet veriyoruz.',
   },
   {
     src: IMAGES.heroCreativeFlatbed,
     alt: 'Pleksi, ahşap, metal ve UV baskı katmanlarının 3D havada açılım görseli',
-    badge: '250×130 CM FLATBED UV KATMAN SANATI',
+    badge: '250×130 CM FLATBED UV & MİMARİ UYGULAMA',
     headline: 'Her Yüzeye Kalıcı Derinlik.',
     subtitle:
-      'Cam, ahşap, pleksi ve fırçalanmış alüminyum yüzeylere beyaz + lak destekli, dokulu ve çizilmez flatbed UV baskı.',
+      'Cam, ahşap, pleksi ve fırçalanmış alüminyum yüzeylere beyaz + lak destekli, dokulu ve dış mekana dayanıklı kurumsal UV baskı çözümleri.',
   },
   {
     src: IMAGES.heroCreativeLaser,
     alt: 'Koyu akrilik ve çelik üzerinde hassas turuncu lazer kesim ve geometrik desen görseli',
-    badge: '0.05 MM OPTİK CNC & FİBER LAZER',
-    headline: 'Işıkla İşlenen Hassasiyet.',
+    badge: 'AÇIK HAVA REKLAM, CNC & FİBER LAZER',
+    headline: 'Işıkla İşlenen Marka Hassasiyeti.',
     subtitle:
-      'Pleksi kutu harf, mimari motifli paneller ve metal promosyon markalamasında sıfır hata, pürüzsüz kenar işçiliği.',
+      'Işıklı kutu harf, mimari yönlendirme panelleri, mağaza tabelaları ve metal promosyon markalamasında sıfır hata, pürüzsüz işçilik.',
   },
   {
     src: IMAGES.heroCreativeCustom360,
-    alt: 'Sihirli kupa, çelik termos, bez çanta ve ceviz plaket içeren 360° özel tasarım koleksiyonu',
-    badge: 'KENDİN TASARLA 360° • CANLI 3D STÜDYO',
-    headline: 'Markanıza Özel 360° Koleksiyon.',
+    alt: 'Sihirli kupa, çelik termos, bez çanta ve ceviz plaket içeren 360° kurumsal promosyon koleksiyonu',
+    badge: 'KURUMSAL KİMLİK, PROMOSYON & ONLINE MAĞAZA',
+    headline: 'Fikirden Sahaya Uçtan Uca Görünürlük.',
     subtitle:
-      'Sihirli kupadan termos ve bez çantaya kadar her ürünü canlı 3D sahnede tasarlayın, anında baskıya hazır sipariş verin.',
+      'Ajans düzeyinde görsel tasarım, kişiye özel hediyelikler ve kurumsal lansman setleriyle markanızın her temas noktasında güçlü durun.',
   },
 ];
 
@@ -365,6 +478,18 @@ export const PRODUCTION_LINES: ProductionLine[] = [
   },
 ];
 
+export interface MachineJobSummary {
+  orderCode: string;
+  title: string;
+  maskedClient: string;
+  productType: string;
+  quantity: number;
+  priority: 'normal' | 'high' | 'urgent';
+  dueDate?: string;
+  assignedStaffName?: string;
+  startedAt?: string;
+}
+
 export interface MachineItem {
   id: string;
   title: string;
@@ -380,6 +505,10 @@ export interface MachineItem {
   icon: 'layers' | 'printer' | 'cog' | 'sparkles' | 'shirt' | 'flame';
   image?: string;
   status?: 'active' | 'maintenance' | 'offline';
+  operationalStatus?: 'idle' | 'running' | 'maintenance' | 'offline';
+  activeJob?: MachineJobSummary | null;
+  nextJob?: MachineJobSummary | null;
+  queuedCount?: number;
 }
 
 export const MACHINES: MachineItem[] = [
