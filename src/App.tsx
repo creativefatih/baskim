@@ -14,6 +14,7 @@ import { SearchModal } from './components/SearchModal';
 import { MobileDrawer } from './components/MobileDrawer';
 import { WhatsAppFab } from './components/WhatsAppFab';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { LiveNotificationCenter } from './components/portal/LiveNotificationCenter';
 import { ShowroomPage } from './pages/ShowroomPage';
 import { SERVICE_PAGE_MAP } from './data/servicePages';
 import { CATEGORY_PAGE_MAP } from './data/categoryPages';
@@ -72,7 +73,7 @@ function RouteFallback() {
 }
 
 function AppShell() {
-  const { page, siteSettings } = useApp();
+  const { page, siteSettings, isAdmin, isStaff } = useApp();
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
 
   useEffect(() => {
@@ -139,6 +140,7 @@ function AppShell() {
       <Footer />
       {page !== 'studio' && <WhatsAppFab />}
       <OfflineIndicator />
+      {(isAdmin || isStaff) && <LiveNotificationCenter />}
       <CartDrawer />
       <CheckoutModal />
       <SearchModal />

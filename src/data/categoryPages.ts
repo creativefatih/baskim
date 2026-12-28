@@ -9,6 +9,7 @@ export interface CategoryProductSample {
   leadTime: string;
   studioEligible?: boolean;
   minQty: number;
+  image?: string;
 }
 
 export interface CategoryPageConfig {
@@ -41,8 +42,8 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
     title: 'Kişiye Özel Hediyelikler',
     subtitle:
       'Seramik kupa, ısıya duyarlı sihirli kupa, paslanmaz çelik termos, ceviz ağacı setler ve kristal plaketlerde 3D canlı tasarım ve aynı gün üretim.',
-    heroImage: IMAGES.catGifts,
-    secondaryImage: IMAGES.heroCreativeCustom360,
+    heroImage: IMAGES.prodMagicMug,
+    secondaryImage: IMAGES.prodSteelThermos,
     primaryCtaLabel: '3D Stüdyoda Tasarla',
     primaryCtaPage: 'studio',
     calcId: 'promo',
@@ -69,12 +70,12 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
       },
     ],
     products: [
-      { id: 'hed-1', name: 'AAA Seramik Kupa (330 ml)', spec: 'Bulaşık makinesine uyumlu · Tam sarma', price: 145, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1 },
-      { id: 'hed-2', name: 'Isıya Duyarlı Sihirli Kupa', spec: 'Mat siyah kaplama · 200°C transfer', price: 215, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1 },
-      { id: 'hed-3', name: 'Çelik Termos (500 ml) Lazer Kazıma', spec: 'Çift cidarlı · 12 sa sıcak/soğuk', price: 380, unit: 'adet', leadTime: '1 İş Günü', studioEligible: true, minQty: 1 },
-      { id: 'hed-4', name: 'Kristal & Ahşap Başarı Plaketi', spec: 'Özel kadife kutu · UV / Lazer', price: 450, unit: 'adet', leadTime: '1 İş Günü', studioEligible: true, minQty: 1 },
-      { id: 'hed-5', name: 'Özel Fotoğraf Puzzle (120 Parça)', spec: 'Parlak HDF yüzey · Kutu baskılı', price: 195, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1 },
-      { id: 'hed-6', name: 'Ceviz Bardak Altlığı 4’lü Set', spec: 'Doğal yağlı ahşap · UV kabartma', price: 240, unit: 'set', leadTime: '1–2 İş Günü', minQty: 1 },
+      { id: 'hed-1', name: 'AAA Seramik Kupa (330 ml)', spec: 'Bulaşık makinesine uyumlu · Tam sarma', price: 145, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1, image: IMAGES.prodMagicMug },
+      { id: 'hed-2', name: 'Isıya Duyarlı Sihirli Kupa', spec: 'Mat siyah kaplama · 200°C transfer', price: 215, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1, image: IMAGES.prodMagicMug },
+      { id: 'hed-3', name: 'Çelik Termos (500 ml) Lazer Kazıma', spec: 'Çift cidarlı · 12 sa sıcak/soğuk', price: 380, unit: 'adet', leadTime: '1 İş Günü', studioEligible: true, minQty: 1, image: IMAGES.prodSteelThermos },
+      { id: 'hed-4', name: 'Kristal & Ahşap Başarı Plaketi', spec: 'Özel kadife kutu · UV / Lazer', price: 450, unit: 'adet', leadTime: '1 İş Günü', studioEligible: true, minQty: 1, image: IMAGES.catTrabzon },
+      { id: 'hed-5', name: 'Özel Fotoğraf Puzzle (120 Parça)', spec: 'Parlak HDF yüzey · Kutu baskılı', price: 195, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1, image: IMAGES.prodUvWallArt },
+      { id: 'hed-6', name: 'Ceviz Bardak Altlığı 4’lü Set', spec: 'Doğal yağlı ahşap · UV kabartma', price: 240, unit: 'set', leadTime: '1–2 İş Günü', minQty: 1, image: IMAGES.catTrabzon },
     ],
     applications: [
       { title: 'Doğum Günü ve Yıldönümü', desc: 'Fotoğraf, tarih ve özel not içeren tekil hediye setleri.' },
@@ -94,8 +95,8 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
     title: 'Tekstil ve Giyim Baskı Çözümleri',
     subtitle:
       'Basic ve oversize tişört, 3 iplik hoodie, polo yaka personel kıyafeti, ham bez tote çanta ve iş elbiselerinde esnek, nefes alabilir yüksek çözünürlüklü baskı.',
-    heroImage: IMAGES.catTextile,
-    secondaryImage: IMAGES.catSchool,
+    heroImage: IMAGES.prodOversizeHoodie,
+    secondaryImage: IMAGES.prodCottonTshirt,
     primaryCtaLabel: '3D Tişört Tasarla',
     primaryCtaPage: 'studio',
     calcId: 'dtf',
@@ -122,12 +123,12 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
       },
     ],
     products: [
-      { id: 'tek-1', name: '180 gr %100 Pamuk DTF Tişört', spec: 'Ön veya arka A3 baskı · XS–3XL', price: 290, unit: 'adet', leadTime: '1 İş Günü', studioEligible: true, minQty: 1 },
-      { id: 'tek-2', name: 'Oversize Ağır Gramaj Tişört', spec: '240 gr penye · Ön + sırt baskı', price: 365, unit: 'adet', leadTime: '1–2 İş Günü', studioEligible: true, minQty: 1 },
-      { id: 'tek-3', name: '3 İplik Şardonlu Hoodie', spec: '320 gr pamuk · Kışlık kalıp', price: 620, unit: 'adet', leadTime: '2–3 İş Günü', minQty: 5 },
-      { id: 'tek-4', name: 'Ham Bez Tote Çanta (35×40 cm)', spec: '240 gr kanvas · Çift yüz baskı', price: 175, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1 },
-      { id: 'tek-5', name: 'Polo Yaka Personel Tişörtü', spec: 'Pike kumaş · Sol göğüs + sırt', price: 340, unit: 'adet', leadTime: '2 İş Günü', minQty: 10 },
-      { id: 'tek-6', name: 'Rulo Hazır DTF Metraj Film', spec: '58×100 cm · Atölyelere fason', price: 240, unit: 'metre', leadTime: 'Aynı Gün', minQty: 1 },
+      { id: 'tek-1', name: '180 gr %100 Pamuk DTF Tişört', spec: 'Ön veya arka A3 baskı · XS–3XL', price: 290, unit: 'adet', leadTime: '1 İş Günü', studioEligible: true, minQty: 1, image: IMAGES.prodCottonTshirt },
+      { id: 'tek-2', name: 'Oversize Ağır Gramaj Tişört', spec: '240 gr penye · Ön + sırt baskı', price: 365, unit: 'adet', leadTime: '1–2 İş Günü', studioEligible: true, minQty: 1, image: IMAGES.prodCottonTshirt },
+      { id: 'tek-3', name: '3 İplik Şardonlu Hoodie', spec: '320 gr pamuk · Kışlık kalıp', price: 620, unit: 'adet', leadTime: '2–3 İş Günü', minQty: 5, image: IMAGES.prodOversizeHoodie },
+      { id: 'tek-4', name: 'Ham Bez Tote Çanta (35×40 cm)', spec: '240 gr kanvas · Çift yüz baskı', price: 175, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1, image: IMAGES.prodCorpWelcomeKit },
+      { id: 'tek-5', name: 'Polo Yaka Personel Tişörtü', spec: 'Pike kumaş · Sol göğüs + sırt', price: 340, unit: 'adet', leadTime: '2 İş Günü', minQty: 10, image: IMAGES.prodCottonTshirt },
+      { id: 'tek-6', name: 'Rulo Hazır DTF Metraj Film', spec: '58×100 cm · Atölyelere fason', price: 240, unit: 'metre', leadTime: 'Aynı Gün', minQty: 1, image: IMAGES.prodLaminationFoil },
     ],
     applications: [
       { title: 'Kurumsal Personel Kıyafeti', desc: 'Kafe, otel, lojistik ve teknik servis ekipleri için dayanıklı üniformalar.' },
@@ -147,8 +148,8 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
     title: 'Tabela, Cephe ve Açık Hava Reklam',
     subtitle:
       'Işıklı paslanmaz kutu harf, alüminyum kompozit oyma cephe tabelası, totem, araç giydirme ve 320 cm tek parça cephe brandaları.',
-    heroImage: IMAGES.catSignage,
-    secondaryImage: IMAGES.heroCreativeFlatbed,
+    heroImage: IMAGES.prodLedSignage,
+    secondaryImage: IMAGES.prodVinylBanner,
     primaryCtaLabel: 'Ölçü & Fiyat Hesapla',
     primaryCtaPage: 'calculator',
     calcId: 'banner',
@@ -175,12 +176,12 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
       },
     ],
     products: [
-      { id: 'tab-1', name: 'Alüminyum Kompozit Oyma Tabela', spec: '4 mm levha · İçten LED aydınlatma', price: 3200, unit: 'm²', leadTime: '5–7 İş Günü', minQty: 1 },
-      { id: 'tab-2', name: 'Pleksi Işıklı Kutu Harf', spec: 'Önden & yandan ışık · IP67 LED', price: 480, unit: 'harf', leadTime: '5 İş Günü', minQty: 4 },
-      { id: 'tab-3', name: '440 gr Vinil Cephe Brandası', spec: '320 cm eksiz · Kuşgözü & kolon', price: 240, unit: 'm²', leadTime: 'Aynı Gün', minQty: 1 },
-      { id: 'tab-4', name: 'Rüzgar Geçirgen Mesh Branda', spec: '380 gr delikli · Yüksek kat uyumlu', price: 270, unit: 'm²', leadTime: '1 İş Günü', minQty: 1 },
-      { id: 'tab-5', name: 'Cast Folyo Araç Kaplama', spec: 'Tam / kısmi giydirme + laminasyon', price: 680, unit: 'm²', leadTime: '2–3 İş Günü', minQty: 1 },
-      { id: 'tab-6', name: 'Alüminyum Roll-Up Banner (85×200)', spec: 'Taşıma çantalı · Mat yırtılmaz film', price: 1150, unit: 'adet', leadTime: 'Aynı Gün', minQty: 1 },
+      { id: 'tab-1', name: 'Alüminyum Kompozit Oyma Tabela', spec: '4 mm levha · İçten LED aydınlatma', price: 3200, unit: 'm²', leadTime: '5–7 İş Günü', minQty: 1, image: IMAGES.prodLedSignage },
+      { id: 'tab-2', name: 'Pleksi Işıklı Kutu Harf', spec: 'Önden & yandan ışık · IP67 LED', price: 480, unit: 'harf', leadTime: '5 İş Günü', minQty: 4, image: IMAGES.prodLedSignage },
+      { id: 'tab-3', name: '440 gr Vinil Cephe Brandası', spec: '320 cm eksiz · Kuşgözü & kolon', price: 240, unit: 'm²', leadTime: 'Aynı Gün', minQty: 1, image: IMAGES.prodVinylBanner },
+      { id: 'tab-4', name: 'Rüzgar Geçirgen Mesh Branda', spec: '380 gr delikli · Yüksek kat uyumlu', price: 270, unit: 'm²', leadTime: '1 İş Günü', minQty: 1, image: IMAGES.prodVinylBanner },
+      { id: 'tab-5', name: 'Cast Folyo Araç Kaplama', spec: 'Tam / kısmi giydirme + laminasyon', price: 680, unit: 'm²', leadTime: '2–3 İş Günü', minQty: 1, image: IMAGES.prodLaminationFoil },
+      { id: 'tab-6', name: 'Alüminyum Roll-Up Banner (85×200)', spec: 'Taşıma çantalı · Mat yırtılmaz film', price: 1150, unit: 'adet', leadTime: 'Aynı Gün', minQty: 1, image: IMAGES.prodVinylBanner },
     ],
     applications: [
       { title: 'Mağaza & Plaza Cepheleri', desc: 'Kurumsal kimlik kılavuzuna birebir uyumlu ışıklı cephe sistemleri.' },
@@ -200,8 +201,8 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
     title: 'Kurumsal Promosyon Ürünleri',
     subtitle:
       'Gofre logo ajanda, fiber lazer işlemeli metal kalem, powerbank, anahtarlık ve VIP yönetici hediye kutularında 50’den 50.000 adede seri markalama.',
-    heroImage: IMAGES.catPromo,
-    secondaryImage: IMAGES.heroRealLaser,
+    heroImage: IMAGES.prodSteelThermos,
+    secondaryImage: IMAGES.prodCorpWelcomeKit,
     primaryCtaLabel: 'Toplu Teklif Al',
     primaryCtaPage: 'b2b-toplu-siparis',
     calcId: 'promo',
@@ -228,12 +229,12 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
       },
     ],
     products: [
-      { id: 'pro-1', name: 'Metal Roller Kalem (Lazer Kazımalı)', spec: 'Mat siyah / lacivert gövde', price: 68, unit: 'adet', leadTime: '2 İş Günü', minQty: 50 },
-      { id: 'pro-2', name: 'Tarihli Thermo Deri Ajanda', spec: '17×24 cm · Gofre veya UV logo', price: 245, unit: 'adet', leadTime: '3–4 İş Günü', minQty: 25 },
-      { id: 'pro-3', name: '10.000 mAh Metal Powerbank', spec: 'Çift USB · Lazer logo dahil', price: 540, unit: 'adet', leadTime: '2–3 İş Günü', minQty: 20 },
-      { id: 'pro-4', name: 'VIP 3’lü Yönetici Hediye Seti', spec: 'Termos + Kalem + Ajanda kutulu', price: 790, unit: 'set', leadTime: '3 İş Günü', minQty: 10 },
-      { id: 'pro-5', name: 'Metal / Deri Anahtarlık', spec: 'Çift yön lazer markalama', price: 85, unit: 'adet', leadTime: '1–2 İş Günü', studioEligible: true, minQty: 25 },
-      { id: 'pro-6', name: 'Masaüstü Spiralli Kurumsal Takvim', spec: '350 gr kuşe · 12 yaprak UV', price: 110, unit: 'adet', leadTime: '4 İş Günü', minQty: 50 },
+      { id: 'pro-1', name: 'Metal Roller Kalem (Lazer Kazımalı)', spec: 'Mat siyah / lacivert gövde', price: 68, unit: 'adet', leadTime: '2 İş Günü', minQty: 50, image: IMAGES.prodCorpWelcomeKit },
+      { id: 'pro-2', name: 'Tarihli Thermo Deri Ajanda', spec: '17×24 cm · Gofre veya UV logo', price: 245, unit: 'adet', leadTime: '3–4 İş Günü', minQty: 25, image: IMAGES.prodCorpWelcomeKit },
+      { id: 'pro-3', name: '10.000 mAh Metal Powerbank', spec: 'Çift USB · Lazer logo dahil', price: 540, unit: 'adet', leadTime: '2–3 İş Günü', minQty: 20, image: IMAGES.prodSteelThermos },
+      { id: 'pro-4', name: 'VIP 3’lü Yönetici Hediye Seti', spec: 'Termos + Kalem + Ajanda kutulu', price: 790, unit: 'set', leadTime: '3 İş Günü', minQty: 10, image: IMAGES.prodCorpWelcomeKit },
+      { id: 'pro-5', name: 'Metal / Deri Anahtarlık', spec: 'Çift yön lazer markalama', price: 85, unit: 'adet', leadTime: '1–2 İş Günü', studioEligible: true, minQty: 25, image: IMAGES.catTrabzon },
+      { id: 'pro-6', name: 'Masaüstü Spiralli Kurumsal Takvim', spec: '350 gr kuşe · 12 yaprak UV', price: 110, unit: 'adet', leadTime: '4 İş Günü', minQty: 50, image: IMAGES.prodCorpWelcomeKit },
     ],
     applications: [
       { title: 'Müşteri ve Bayi Sadakati', desc: 'Yılbaşı ve özel günler için kalıcı marka görünürlüğü sağlayan VIP setler.' },
@@ -253,7 +254,7 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
     title: 'Lazer Kesim ve Kazıma Hizmetleri',
     subtitle:
       'Pleksi (akrilik), MDF, masif ahşap, deri, keçe ve paslanmaz metallerde cam parlaklığında kenar işçiliği ve değişken veri mikro kazıma.',
-    heroImage: IMAGES.catLaser,
+    heroImage: IMAGES.prodAcrylicQrStand,
     secondaryImage: IMAGES.heroCreativeLaser,
     primaryCtaLabel: 'Lazer Maliyet Hesapla',
     primaryCtaPage: 'calculator',
@@ -281,12 +282,12 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
       },
     ],
     products: [
-      { id: 'laz-1', name: 'Şeffaf Pleksi Kutu Harf Kesim (5 mm)', spec: 'Polisajlı parlak kenar · Jelatinli', price: 390, unit: 'm²', leadTime: '1 İş Günü', minQty: 1 },
-      { id: 'laz-2', name: 'Otel & Ofis Kapı Numarası', spec: 'Altın/gümüş lamine · Çift bantlı', price: 140, unit: 'adet', leadTime: '1–2 İş Günü', minQty: 5 },
-      { id: 'laz-3', name: 'Pleksi Broşür & Menü Standı', spec: 'A4 / A5 büküm işçiliği dahil', price: 220, unit: 'adet', leadTime: '2 İş Günü', minQty: 5 },
-      { id: 'laz-4', name: 'Endüstriyel Metal Etiket (QR)', spec: 'Eloksal alüminyum · Seri numaralı', price: 95, unit: 'adet', leadTime: '1 İş Günü', minQty: 10 },
-      { id: 'laz-5', name: 'MDF & Ahşap Dekoratif Panel', spec: '3–12 mm kesim · Motifli tasarım', price: 340, unit: 'm²', leadTime: '2 İş Günü', minQty: 1 },
-      { id: 'laz-6', name: 'Kişiye Özel Lazer Anahtarlık', spec: 'Pleksi / ahşap / deri seçenekli', price: 85, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1 },
+      { id: 'laz-1', name: 'Şeffaf Pleksi Kutu Harf Kesim (5 mm)', spec: 'Polisajlı parlak kenar · Jelatinli', price: 390, unit: 'm²', leadTime: '1 İş Günü', minQty: 1, image: IMAGES.prodAcrylicQrStand },
+      { id: 'laz-2', name: 'Otel & Ofis Kapı Numarası', spec: 'Altın/gümüş lamine · Çift bantlı', price: 140, unit: 'adet', leadTime: '1–2 İş Günü', minQty: 5, image: IMAGES.prodLedSignage },
+      { id: 'laz-3', name: 'Pleksi Broşür & Menü Standı', spec: 'A4 / A5 büküm işçiliği dahil', price: 220, unit: 'adet', leadTime: '2 İş Günü', minQty: 5, image: IMAGES.prodAcrylicQrStand },
+      { id: 'laz-4', name: 'Endüstriyel Metal Etiket (QR)', spec: 'Eloksal alüminyum · Seri numaralı', price: 95, unit: 'adet', leadTime: '1 İş Günü', minQty: 10, image: IMAGES.prodAcrylicQrStand },
+      { id: 'laz-5', name: 'MDF & Ahşap Dekoratif Panel', spec: '3–12 mm kesim · Motifli tasarım', price: 340, unit: 'm²', leadTime: '2 İş Günü', minQty: 1, image: IMAGES.catTrabzon },
+      { id: 'laz-6', name: 'Kişiye Özel Lazer Anahtarlık', spec: 'Pleksi / ahşap / deri seçenekli', price: 85, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1, image: IMAGES.catTrabzon },
     ],
     applications: [
       { title: 'İç Mekan Yönlendirme & Tabela', desc: 'Hastane, plaza ve oteller için estetik kat planı ve kapı tabelaları.' },
@@ -306,8 +307,8 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
     title: 'Dijital Baskı ve Kurumsal Matbaa',
     subtitle:
       'Folyo etiket, One Way Vision cam grafiği, kanvas tablo, kartvizit, katalog, broşür, el ilanı ve laminasyon kaplama çözümlerinde keskin renk doğruluğu.',
-    heroImage: IMAGES.catDigital,
-    secondaryImage: IMAGES.heroRealUvPress,
+    heroImage: IMAGES.prodLaminationFoil,
+    secondaryImage: IMAGES.prodVinylBanner,
     primaryCtaLabel: 'm² Fiyat Hesapla',
     primaryCtaPage: 'calculator',
     calcId: 'roll-uv',
@@ -334,12 +335,12 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
       },
     ],
     products: [
-      { id: 'mat-1', name: 'Folyo Sticker & Kesimli Etiket', spec: 'Mat / parlak · Suya dayanıklı', price: 280, unit: 'm²', leadTime: 'Aynı Gün', minQty: 1 },
-      { id: 'mat-2', name: 'One Way Vision Cam Grafiği', spec: '160 mikron delikli dış mekan', price: 310, unit: 'm²', leadTime: '1 İş Günü', minQty: 1 },
-      { id: 'mat-3', name: 'Sanatsal Şaseli Kanvas Tablo', spec: '380 gr pamuklu · Ahşap kasa', price: 420, unit: 'm²', leadTime: '1–2 İş Günü', minQty: 1 },
-      { id: 'mat-4', name: 'Özel Sıvama Kartvizit (1.000 Adet)', spec: '350 gr + mat selefon + kabartma', price: 690, unit: 'kutu', leadTime: '2 İş Günü', minQty: 1 },
-      { id: 'mat-5', name: 'Kurumsal Katalog & Broşür', spec: '170 gr kuşe · A4/A5 kırımlı', price: 1450, unit: '500 adet', leadTime: '3 İş Günü', minQty: 1 },
-      { id: 'mat-6', name: 'Floor Graphic Kaydırmaz Zemin', spec: 'R10 sertifikalı 200 mikron film', price: 490, unit: 'm²', leadTime: '1 İş Günü', minQty: 1 },
+      { id: 'mat-1', name: 'Folyo Sticker & Kesimli Etiket', spec: 'Mat / parlak · Suya dayanıklı', price: 280, unit: 'm²', leadTime: 'Aynı Gün', minQty: 1, image: IMAGES.prodLaminationFoil },
+      { id: 'mat-2', name: 'One Way Vision Cam Grafiği', spec: '160 mikron delikli dış mekan', price: 310, unit: 'm²', leadTime: '1 İş Günü', minQty: 1, image: IMAGES.prodVinylBanner },
+      { id: 'mat-3', name: 'Sanatsal Şaseli Kanvas Tablo', spec: '380 gr pamuklu · Ahşap kasa', price: 420, unit: 'm²', leadTime: '1–2 İş Günü', minQty: 1, image: IMAGES.prodUvWallArt },
+      { id: 'mat-4', name: 'Özel Sıvama Kartvizit (1.000 Adet)', spec: '350 gr + mat selefon + kabartma', price: 690, unit: 'kutu', leadTime: '2 İş Günü', minQty: 1, image: IMAGES.prodLaminationFoil },
+      { id: 'mat-5', name: 'Kurumsal Katalog & Broşür', spec: '170 gr kuşe · A4/A5 kırımlı', price: 1450, unit: '500 adet', leadTime: '3 İş Günü', minQty: 1, image: IMAGES.prodCorpWelcomeKit },
+      { id: 'mat-6', name: 'Floor Graphic Kaydırmaz Zemin', spec: 'R10 sertifikalı 200 mikron film', price: 490, unit: 'm²', leadTime: '1 İş Günü', minQty: 1, image: IMAGES.prodLaminationFoil },
     ],
     applications: [
       { title: 'Ürün Ambalaj Etiketleri', desc: 'Yöresel gıda, bal, çay ve kozmetik şişeleri için neme dayanıklı etiketler.' },
@@ -387,12 +388,12 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
       },
     ],
     products: [
-      { id: 'okl-1', name: 'Özel Tasarım Kolej Montu', spec: 'DTF + nakış · İsim & numara dahil', price: 890, unit: 'adet', leadTime: '7–10 İş Günü', minQty: 15 },
-      { id: 'okl-2', name: 'Sınıf Mezuniyet Hoodie', spec: '3 iplik pamuk · Ön/sırt/kol baskı', price: 580, unit: 'adet', leadTime: '4–5 İş Günü', minQty: 15 },
-      { id: 'okl-3', name: 'Mezuniyet Cübbesi + Kep + Şal', spec: 'Saten / alpaka kumaş · Okul renkli', price: 420, unit: 'set', leadTime: '5 İş Günü', minQty: 20 },
-      { id: 'okl-4', name: 'Okul Logolu Kanvas Çanta', spec: '35×40 cm ham bez · Çift yüz', price: 165, unit: 'adet', leadTime: '2 İş Günü', studioEligible: true, minQty: 20 },
-      { id: 'okl-5', name: 'Sert Kapak Yaldızlı Diploma Kabı', spec: 'Thermo deri · Altın/gümüş varak', price: 135, unit: 'adet', leadTime: '3 İş Günü', minQty: 25 },
-      { id: 'okl-6', name: 'Eğitim Duvarı & Pano Giydirme', spec: 'Kokusuz UV folyo · Laminasyonlu', price: 320, unit: 'm²', leadTime: '2–3 İş Günü', minQty: 1 },
+      { id: 'okl-1', name: 'Özel Tasarım Kolej Montu', spec: 'DTF + nakış · İsim & numara dahil', price: 890, unit: 'adet', leadTime: '7–10 İş Günü', minQty: 15, image: IMAGES.catSchool },
+      { id: 'okl-2', name: 'Sınıf Mezuniyet Hoodie', spec: '3 iplik pamuk · Ön/sırt/kol baskı', price: 580, unit: 'adet', leadTime: '4–5 İş Günü', minQty: 15, image: IMAGES.prodOversizeHoodie },
+      { id: 'okl-3', name: 'Mezuniyet Cübbesi + Kep + Şal', spec: 'Saten / alpaka kumaş · Okul renkli', price: 420, unit: 'set', leadTime: '5 İş Günü', minQty: 20, image: IMAGES.catSchool },
+      { id: 'okl-4', name: 'Okul Logolu Kanvas Çanta', spec: '35×40 cm ham bez · Çift yüz', price: 165, unit: 'adet', leadTime: '2 İş Günü', studioEligible: true, minQty: 20, image: IMAGES.prodCorpWelcomeKit },
+      { id: 'okl-5', name: 'Sert Kapak Yaldızlı Diploma Kabı', spec: 'Thermo deri · Altın/gümüş varak', price: 135, unit: 'adet', leadTime: '3 İş Günü', minQty: 25, image: IMAGES.catSchool },
+      { id: 'okl-6', name: 'Eğitim Duvarı & Pano Giydirme', spec: 'Kokusuz UV folyo · Laminasyonlu', price: 320, unit: 'm²', leadTime: '2–3 İş Günü', minQty: 1, image: IMAGES.prodUvWallArt },
     ],
     applications: [
       { title: 'Lise & Üniversite Dönem Hatıraları', desc: 'Okul meclisi ve mezuniyet komitelerine özel toplu tasarım desteği.' },
@@ -440,12 +441,12 @@ export const CATEGORY_PAGES_LIST: CategoryPageConfig[] = [
       },
     ],
     products: [
-      { id: 'trz-1', name: 'Uzungöl & Sümela Seramik Kupa', spec: '330 ml · Çift yüz illüstrasyon', price: 155, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1 },
-      { id: 'trz-2', name: 'Karadeniz Motifli Ceviz Altlık', spec: '4’lü set · UV kabartma baskılı', price: 245, unit: 'set', leadTime: '1 İş Günü', minQty: 1 },
-      { id: 'trz-3', name: 'Trabzon 61 Lazer Anahtarlık', spec: 'Pirinç / ceviz ahşap · Özel kesim', price: 85, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1 },
-      { id: 'trz-4', name: 'Bordo-Mavi Termos (500 ml)', spec: 'Çelik · İsim & şehir silueti', price: 390, unit: 'adet', leadTime: '1 İş Günü', studioEligible: true, minQty: 1 },
-      { id: 'trz-5', name: 'Yöresel Ahşap Magnet Serisi', spec: '20’li mağaza paketi · 5 motif', price: 520, unit: 'paket', leadTime: '1–2 İş Günü', minQty: 1 },
-      { id: 'trz-6', name: 'Trabzon Kanvas Tote Çanta', spec: '240 gr ham bez · Özgün illüstrasyon', price: 185, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1 },
+      { id: 'trz-1', name: 'Uzungöl & Sümela Seramik Kupa', spec: '330 ml · Çift yüz illüstrasyon', price: 155, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1, image: IMAGES.prodMagicMug },
+      { id: 'trz-2', name: 'Karadeniz Motifli Ceviz Altlık', spec: '4’lü set · UV kabartma baskılı', price: 245, unit: 'set', leadTime: '1 İş Günü', minQty: 1, image: IMAGES.catTrabzon },
+      { id: 'trz-3', name: 'Trabzon 61 Lazer Anahtarlık', spec: 'Pirinç / ceviz ahşap · Özel kesim', price: 85, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1, image: IMAGES.catTrabzon },
+      { id: 'trz-4', name: 'Bordo-Mavi Termos (500 ml)', spec: 'Çelik · İsim & şehir silueti', price: 390, unit: 'adet', leadTime: '1 İş Günü', studioEligible: true, minQty: 1, image: IMAGES.prodSteelThermos },
+      { id: 'trz-5', name: 'Yöresel Ahşap Magnet Serisi', spec: '20’li mağaza paketi · 5 motif', price: 520, unit: 'paket', leadTime: '1–2 İş Günü', minQty: 1, image: IMAGES.catTrabzon },
+      { id: 'trz-6', name: 'Trabzon Kanvas Tote Çanta', spec: '240 gr ham bez · Özgün illüstrasyon', price: 185, unit: 'adet', leadTime: 'Aynı Gün', studioEligible: true, minQty: 1, image: IMAGES.prodCorpWelcomeKit },
     ],
     applications: [
       { title: 'Hediyelik Eşya Mağazaları', desc: 'Yüksek marjlı, yerel özgün tasarımlı magnet, kupa ve ahşap seri tedariki.' },

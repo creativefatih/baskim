@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Calendar,
@@ -35,6 +35,8 @@ interface NewOrderModalProps {
   open: boolean;
   onClose: () => void;
   onCreated?: (order: OrderRecord) => void;
+  defaultStaffUid?: string;
+  defaultMachineId?: string;
 }
 
 const PRODUCT_ICON_MAP: Record<OrderProductTypeId, React.FC<{ className?: string }>> = {
@@ -63,7 +65,13 @@ interface CustomerOption {
   subtitle: string;
 }
 
-export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, onCreated }) => {
+export const NewOrderModal: React.FC<NewOrderModalProps> = ({
+  open,
+  onClose,
+  onCreated,
+  defaultStaffUid,
+  defaultMachineId,
+}) => {
   const {
     allUsers,
     machines,
@@ -101,6 +109,13 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, onC
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    if (defaultStaffUid) setAssignedStaffUid(defaultStaffUid);
+    if (defaultMachineId) setAssignedMachineId(defaultMachineId);
+    setErrorMsg(null);
+  }, [open, defaultStaffUid, defaultMachineId]);
 
   const orderList = useMemo(() => Object.values(orders), [orders]);
 
@@ -868,7 +883,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ open, onClose, onC
                       {machineOptions.map(({ machine, recommended, liveStatus, queuedCount }) => {
                         const statusLabel =
                           liveStatus === 'running'
-                            ? `Çalışıyor · ${queuedCount} iş sırada`
+                            ? `Baskıda · ${queuedCount} iş sırada`
                             : liveStatus === 'maintenance'
                               ? 'Bakımda'
                               : liveStatus === 'offline'

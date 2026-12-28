@@ -238,7 +238,7 @@ export const MachinesPage: React.FC = () => {
     const statusBadge =
       live.opStatus === 'running'
         ? {
-            label: 'Çalışıyor',
+            label: 'Baskıda',
             textCls: 'text-emerald-600 dark:text-emerald-400',
             pillCls: 'bg-emerald-500/12 border-emerald-500/35',
             dot: 'bg-emerald-500 animate-pulse',
@@ -418,7 +418,7 @@ export const MachinesPage: React.FC = () => {
             <div className="max-w-2xl flex flex-col gap-3">
               <div className="flex flex-wrap items-center gap-3 text-xs md:text-[13px] font-semibold text-white/90">
                 <span className="font-mono font-bold text-[#38BDF8] tabular-nums">{activeCount} Aktif Hat</span>
-                <span className="font-mono text-emerald-300 tabular-nums">{runningCount} Çalışıyor</span>
+                <span className="font-mono text-emerald-300 tabular-nums">{runningCount} Baskıda</span>
                 <span className="font-mono text-sky-200 tabular-nums">{idleCount} Boşta</span>
                 {maintenanceCount > 0 && (
                   <span className="font-mono text-amber-300 tabular-nums">{maintenanceCount} Bakımda</span>
@@ -494,7 +494,7 @@ export const MachinesPage: React.FC = () => {
               className="px-3 py-2 rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-xs font-semibold text-brand-navy dark:text-white cursor-pointer"
             >
               <option value="all">Tüm Durumlar ({machines.length})</option>
-              <option value="running">Çalışıyor ({runningCount})</option>
+              <option value="running">Baskıda ({runningCount})</option>
               <option value="idle">Sadece Boşta ({idleCount})</option>
               <option value="maintenance">Bakımda ({maintenanceCount})</option>
             </select>

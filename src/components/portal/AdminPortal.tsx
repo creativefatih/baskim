@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Cog,
   Copy,
+  Cpu,
   Database,
   Download,
   Edit3,
@@ -32,6 +33,7 @@ import {
   Tag,
   Trash2,
   Truck,
+  UserCheck,
   Users,
   Wrench,
   X,
@@ -57,7 +59,11 @@ import {
 } from '../../utils/productionWorkflow';
 import { SafeImage } from '../SafeImage';
 import { MachineUtilizationChart } from './MachineUtilizationChart';
+import { LiveOperationsPanel } from './LiveOperationsPanel';
+import { NotificationBellControls } from './LiveNotificationCenter';
+import { ProductionAnalyticsCharts } from './ProductionAnalyticsCharts';
 import { NewOrderModal } from './NewOrderModal';
+import { StaffPortal } from './StaffPortal';
 import {
   AdminAnalyticsPanel,
   AdminCategoriesTab,
@@ -84,6 +90,7 @@ type AdminTab =
   | 'orders'
   | 'coupons'
   | 'reviews'
+  | 'staff'
   | 'machines'
   | 'quotes'
   | 'users'
@@ -268,7 +275,10 @@ export const AdminPortal: React.FC = () => {
   const [orderView, setOrderView] = useState<'list' | 'kanban'>('list');
   const [orderSearch, setOrderSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('all');
+  const [orderMachineFilter, setOrderMachineFilter] = useState('all');
+  const [orderStaffFilter, setOrderStaffFilter] = useState('all');
   const [showNewOrderModal, setShowNewOrderModal] = useState(false);
+  const [newOrderDefaultMachineId, setNewOrderDefaultMachineId] = useState<string | undefined>(undefined);
   const [newOrderForm, setNewOrderForm] = useState({
     code: '',
     customerName: '',
@@ -425,6 +435,20 @@ export const AdminPortal: React.FC = () => {
             : `${reviews.length} toplam yorum`,
       },
       {
+        id: 'staff',
+        label: 'Personel Giriş & Üretim',
+        description: 'Personel giriş modülü, iş yükü kadrosu, sipariş ekleme ve makine/sorumlu atama ekranı.',
+        group: 'Üretim & CRM',
+        filterGroup: 'operations',
+        icon: UserCheck,
+        accentBg: 'bg-emerald-50 dark:bg-emerald-500/15',
+        accentText: 'text-emerald-600 dark:text-emerald-400',
+        badge:
+          allUsers.filter((u) => (u.role === 'staff' && u.staffActive !== false) || u.role === 'admin')
+            .length || undefined,
+        liveSummary: `${allUsers.filter((u) => u.role === 'staff' && u.staffActive !== false).length} personel · ${openOrdersCount} aktif iş`,
+      },
+      {
         id: 'machines',
         label: 'Makine Parkuru',
         description: '8+ endüstriyel hat kapasitesi, bakım takvimi ve teknik özellikler.',
@@ -547,19 +571,29 @@ export const AdminPortal: React.FC = () => {
     });
   }, [catalogProducts, prodSearch, prodCatFilter, prodStockFilter, prodSort]);
 
+  const assignableStaff = useMemo(() => {
+    return allUsers.filter(
+      (u) => (u.role === 'staff' && u.staffActive !== false) || u.role === 'admin'
+    );
+  }, [allUsers]);
+
   const filteredOrders = useMemo(() => {
     const q = orderSearch.trim().toLowerCase();
     return orderList.filter((o) => {
       const st = o.status || (o.stage === 7 ? 'completed' : 'in_production');
       const statusOk = orderStatusFilter === 'all' || st === orderStatusFilter;
+      const machineOk = orderMachineFilter === 'all' || o.assignedMachineId === orderMachineFilter;
+      const staffOk = orderStaffFilter === 'all' || o.assignedStaffUid === orderStaffFilter;
       const qOk =
         !q ||
         o.code.toLowerCase().includes(q) ||
         o.title.toLowerCase().includes(q) ||
-        (o.customerName || '').toLowerCase().includes(q);
-      return statusOk && qOk;
+        (o.customerName || '').toLowerCase().includes(q) ||
+        (o.assignedMachineName || '').toLowerCase().includes(q) ||
+        (o.assignedStaffName || '').toLowerCase().includes(q);
+      return statusOk && machineOk && staffOk && qOk;
     });
-  }, [orderList, orderSearch, orderStatusFilter]);
+  }, [orderList, orderSearch, orderStatusFilter, orderMachineFilter, orderStaffFilter]);
 
   const filteredQuotes = useMemo(() => {
     const q = quoteSearch.trim().toLowerCase();
@@ -822,6 +856,8 @@ export const AdminPortal: React.FC = () => {
               Ctrl+K
             </kbd>
           </button>
+
+          <NotificationBellControls />
 
           {/* Actionable Notifications Popover */}
           <div className="relative">
@@ -1244,16 +1280,23 @@ export const AdminPortal: React.FC = () => {
 
           {/* TAB: ADVANCED ANALYTICS */}
           {activeTab === 'analytics' && (
-            <AdminAnalyticsView
-              orders={orderList}
-              products={catalogProducts}
-              categories={storeCategories}
-              users={allUsers}
-              quotes={quotes}
-              reviews={reviews}
-              coupons={coupons}
-              notify={notify}
-            />
+            <div className="flex flex-col gap-6">
+              <ProductionAnalyticsCharts
+                machines={machines}
+                orders={orderList}
+                users={allUsers}
+              />
+              <AdminAnalyticsView
+                orders={orderList}
+                products={catalogProducts}
+                categories={storeCategories}
+                users={allUsers}
+                quotes={quotes}
+                reviews={reviews}
+                coupons={coupons}
+                notify={notify}
+              />
+            </div>
           )}
 
           {/* TAB: PRODUCTS CRUD & BULK ACTIONS */}
@@ -1659,26 +1702,50 @@ export const AdminPortal: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-                <div className="md:col-span-8 relative">
+                <div className="md:col-span-5 relative">
                   <Search className="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="search"
                     value={orderSearch}
                     onChange={(e) => setOrderSearch(e.target.value)}
-                    placeholder="Sipariş kodu (#YDB-...), müşteri veya ürün ara..."
+                    placeholder="Sipariş kodu (#YDB-...), müşteri, makine veya personel..."
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-sm"
                   />
                 </div>
                 <select
                   value={orderStatusFilter}
                   onChange={(e) => setOrderStatusFilter(e.target.value)}
-                  className="md:col-span-4 px-3.5 py-2.5 rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-xs font-medium"
+                  className="md:col-span-2 px-3 py-2.5 rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-xs font-medium"
                 >
                   <option value="all">Tüm Durumlar</option>
-                  <option value="open">Açık</option>
-                  <option value="in_production">Üretimde</option>
+                  <option value="open">Açık / Sırada</option>
+                  <option value="in_production">Baskıda</option>
                   <option value="completed">Tamamlandı</option>
                   <option value="cancelled">İptal Edildi</option>
+                </select>
+                <select
+                  value={orderMachineFilter}
+                  onChange={(e) => setOrderMachineFilter(e.target.value)}
+                  className="md:col-span-3 px-3 py-2.5 rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-xs font-medium"
+                >
+                  <option value="all">Tüm Makineler</option>
+                  {machines.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.title}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={orderStaffFilter}
+                  onChange={(e) => setOrderStaffFilter(e.target.value)}
+                  className="md:col-span-2 px-3 py-2.5 rounded-xl bg-white dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-xs font-medium"
+                >
+                  <option value="all">Tüm Personel</option>
+                  {assignableStaff.map((s) => (
+                    <option key={s.uid} value={s.uid}>
+                      {s.displayName || s.email}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -1822,6 +1889,76 @@ export const AdminPortal: React.FC = () => {
                             {ord.notes && (
                               <p className="text-xs text-primary mt-1">Not: {ord.notes}</p>
                             )}
+                            {/* Inline Machine / Staff / Priority Assignment */}
+                            <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                              <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-dark-surface border border-light-outline-variant/80 dark:border-white/10">
+                                <Cpu className="w-3.5 h-3.5 text-primary shrink-0" />
+                                <select
+                                  aria-label="Üretim Makinesi"
+                                  disabled={!isCloudBacked}
+                                  value={ord.assignedMachineId || ''}
+                                  onChange={async (e) => {
+                                    const mid = e.target.value;
+                                    const found = machines.find((m) => m.id === mid);
+                                    await updateOrderAdmin(ord, {
+                                      assignedMachineId: mid || '',
+                                      assignedMachineName: found?.title || '',
+                                    });
+                                    logAudit('Siparişler', 'Makine Atandı', `${ord.code} → ${found?.title || 'Yok'}`);
+                                    notify(`${ord.code} makine ataması güncellendi.`);
+                                  }}
+                                  className="flex-1 bg-transparent text-xs font-medium focus:outline-none cursor-pointer disabled:opacity-50"
+                                >
+                                  <option value="">Makine Seç...</option>
+                                  {machines.map((m) => (
+                                    <option key={m.id} value={m.id}>
+                                      {m.title}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                              <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-dark-surface border border-light-outline-variant/80 dark:border-white/10">
+                                <UserCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                                <select
+                                  aria-label="Sorumlu Personel"
+                                  disabled={!isCloudBacked}
+                                  value={ord.assignedStaffUid || ''}
+                                  onChange={async (e) => {
+                                    const uid = e.target.value;
+                                    const found = assignableStaff.find((s) => s.uid === uid);
+                                    await updateOrderAdmin(ord, {
+                                      assignedStaffUid: uid || '',
+                                      assignedStaffName: found?.displayName || found?.email || '',
+                                    });
+                                    logAudit('Siparişler', 'Personel Atandı', `${ord.code} → ${found?.displayName || 'Yok'}`);
+                                    notify(`${ord.code} sorumlu personel güncellendi.`);
+                                  }}
+                                  className="flex-1 bg-transparent text-xs font-medium focus:outline-none cursor-pointer disabled:opacity-50"
+                                >
+                                  <option value="">Personel Seç...</option>
+                                  {assignableStaff.map((s) => (
+                                    <option key={s.uid} value={s.uid}>
+                                      {s.displayName || s.email}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                              <select
+                                aria-label="Öncelik"
+                                disabled={!isCloudBacked}
+                                value={ord.priority || 'normal'}
+                                onChange={async (e) => {
+                                  const nextPrio = e.target.value as 'normal' | 'high' | 'urgent';
+                                  await updateOrderAdmin(ord, { priority: nextPrio });
+                                  notify(`${ord.code} önceliği güncellendi.`);
+                                }}
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-dark-surface border border-light-outline-variant/80 dark:border-white/10 text-xs font-medium cursor-pointer disabled:opacity-50"
+                              >
+                                <option value="normal">{ORDER_PRIORITY_META.normal.label}</option>
+                                <option value="high">{ORDER_PRIORITY_META.high.label}</option>
+                                <option value="urgent">{ORDER_PRIORITY_META.urgent.label}</option>
+                              </select>
+                            </div>
                           </div>
 
                           <div className="flex flex-wrap items-center gap-2">
@@ -1957,6 +2094,24 @@ export const AdminPortal: React.FC = () => {
             />
           )}
 
+          {/* TAB: EMBEDDED STAFF & PRODUCTION MODULE */}
+          {activeTab === 'staff' && (
+            <StaffPortal
+              embeddedInAdmin
+              onOpenUsersModule={() => {
+                setUserRoleFilter('staff');
+                setActiveTab('users');
+              }}
+              onOrderCreated={(created) => {
+                logAudit(
+                  'Personel & Üretim',
+                  'Yeni Sipariş Atandı',
+                  `${created.code} · ${created.assignedMachineName || 'Atanmadı'} · ${created.assignedStaffName || ''}`
+                );
+              }}
+            />
+          )}
+
           {/* TAB: MACHINES */}
           {activeTab === 'machines' && (
             <div className="flex flex-col gap-5">
@@ -1982,6 +2137,28 @@ export const AdminPortal: React.FC = () => {
                 </button>
               </div>
 
+              <LiveOperationsPanel
+                machines={machines}
+                orders={orderList}
+                onAdvanceJob={async (machineId, action) => {
+                  await advanceMachineJob(machineId, action);
+                  const target = machines.find((x) => x.id === machineId);
+                  const label =
+                    action === 'start'
+                      ? 'İş başlatıldı'
+                      : action === 'pause'
+                        ? 'İş bekletildi'
+                        : 'İş tamamlandı ve sıradakine geçildi';
+                  logAudit('Makineler', label, target?.title || machineId);
+                  notify(`${target?.title || 'Makine'}: ${label}.`);
+                }}
+                onAssignJob={(machineId) => {
+                  setNewOrderDefaultMachineId(machineId);
+                  setShowNewOrderModal(true);
+                }}
+                onOpenStaffTab={() => setActiveTab('staff')}
+              />
+
               <MachineUtilizationChart
                 machines={machines}
                 orders={orderList}
@@ -1992,12 +2169,19 @@ export const AdminPortal: React.FC = () => {
                 }}
               />
 
+              <ProductionAnalyticsCharts
+                machines={machines}
+                orders={orderList}
+                users={allUsers}
+                compact
+              />
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {machines.map((m) => {
                   const qState = computeMachineQueueState(m, orderList);
                   const liveStatusMeta =
                     qState.operationalStatus === 'running'
-                      ? { label: 'Çalışıyor', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/35' }
+                      ? { label: 'Baskıda', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/35' }
                       : qState.operationalStatus === 'maintenance'
                         ? { label: 'Bakımda', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/35' }
                         : qState.operationalStatus === 'offline'
@@ -3023,7 +3207,11 @@ export const AdminPortal: React.FC = () => {
       {/* NEW ORDER MODAL (4-Section Industrial Panel) */}
       <NewOrderModal
         open={showNewOrderModal}
-        onClose={() => setShowNewOrderModal(false)}
+        defaultMachineId={newOrderDefaultMachineId}
+        onClose={() => {
+          setShowNewOrderModal(false);
+          setNewOrderDefaultMachineId(undefined);
+        }}
         onCreated={(created) => {
           logAudit(
             'Siparişler',

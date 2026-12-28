@@ -66,7 +66,7 @@ const ROLE_CARDS: {
   {
     id: 'admin',
     title: 'Yönetici Modülü',
-    tag: '13 MODÜLLÜ YÖNETİM MERKEZİ',
+    tag: '14 MODÜLLÜ YÖNETİM MERKEZİ',
     description:
       'Girişte tüm modülleri kart görünümünde açın; analitik raporlar, stok merkezi, Kanban sipariş takibi, personel & ekip yetkilendirme ve site ayarları.',
     features: [

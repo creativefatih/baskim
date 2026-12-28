@@ -110,11 +110,59 @@ function formatTimestamp(ts: unknown): string {
   return new Date().toLocaleDateString('tr-TR');
 }
 
+const LEGACY_PRODUCT_IMAGE_FRAGMENTS: string[] = [
+  'sublimation_mug_press',
+  'dtf_textile_print',
+  'banner_vinyl_print',
+  'fiber_laser_marking',
+  'laser_cutting_acrylic',
+  'lamination_roll_unit',
+  'hero_uv_press',
+  'hero_flatbed_laser',
+  'hero_laser_workshop',
+  'hero_creative_cmyk',
+  'hero_creative_flatbed',
+  'hero_creative_laser',
+  'hero_creative_custom360',
+];
+
+const REAL_PRODUCT_IMAGE_BY_ID: Record<string, string> = {
+  'p-magic-mug': IMAGES.prodMagicMug,
+  'p-steel-thermos': IMAGES.prodSteelThermos,
+  'p-dtf-hoodie': IMAGES.prodOversizeHoodie,
+  'p-dtf-tee': IMAGES.prodCottonTshirt,
+  'p-plexiglass-sign': IMAGES.prodLedSignage,
+  'p-vinyl-banner': IMAGES.prodVinylBanner,
+  'p-walnut-plaque': IMAGES.catTrabzon,
+  'p-acrylic-display': IMAGES.prodAcrylicQrStand,
+  'p-graduation-set': IMAGES.catSchool,
+  'p-lamination-foil': IMAGES.prodLaminationFoil,
+  'p-corp-kit': IMAGES.prodCorpWelcomeKit,
+  'p-canvas-wall': IMAGES.prodUvWallArt,
+};
+
+function isLegacyProductImage(url: string | undefined): boolean {
+  if (!url || !url.trim()) return true;
+  const lower = url.toLowerCase();
+  return LEGACY_PRODUCT_IMAGE_FRAGMENTS.some((frag) => lower.includes(frag));
+}
+
 function enrichProduct(prod: CatalogProductRecord): CatalogProductRecord {
+  const realImg = REAL_PRODUCT_IMAGE_BY_ID[prod.id];
+  const resolvedImage = realImg && isLegacyProductImage(prod.image) ? realImg : prod.image;
+  const resolvedGallery = Array.isArray(prod.gallery)
+    ? prod.gallery.map((g) => (realImg && isLegacyProductImage(g) ? realImg : g)).filter(Boolean)
+    : prod.gallery;
   const e = PRODUCT_ENRICHMENT[prod.id];
-  if (!e) return prod;
+  if (!e) {
+    return resolvedImage !== prod.image || resolvedGallery !== prod.gallery
+      ? { ...prod, image: resolvedImage, gallery: resolvedGallery }
+      : prod;
+  }
   return {
     ...prod,
+    image: resolvedImage,
+    gallery: resolvedGallery,
     sku: prod.sku || e.sku,
     compareAtPrice: prod.compareAtPrice ?? e.compareAtPrice,
     stockQty: prod.stockQty ?? e.stockQty,
@@ -501,7 +549,7 @@ function buildSiteSettingsPayload(settings: SiteSettingsRecord): Record<string, 
   };
   if (Array.isArray(settings.heroSlides) && settings.heroSlides.length > 0) {
     payload.heroSlides = settings.heroSlides.slice(0, 8).map((s) => ({
-      src: String(s.src || IMAGES.heroCreativeCmyk).trim().slice(0, 512),
+      src: String(s.src || IMAGES.heroRealCmykStudio).trim().slice(0, 512),
       alt: String(s.alt || '').trim().slice(0, 240),
       badge: String(s.badge || '').trim().slice(0, 100),
       headline: String(s.headline || '').trim().slice(0, 120),

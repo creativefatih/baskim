@@ -227,24 +227,36 @@ export const CategoryDetailPage: React.FC<{ config: CategoryPageConfig }> = ({ c
               const total = qty * product.price;
               const isAdded = addedId === product.id;
 
+              const cardImg = product.image || config.heroImage;
+
               return (
                 <article
                   key={product.id}
-                  className="store-card rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col justify-between gap-5"
+                  className="store-card group rounded-2xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col justify-between"
                 >
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      <span>{product.leadTime}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Min. {product.minQty} {product.unit}</span>
-                    </div>
-                    <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-                      {product.name}
-                    </h3>
-                    <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {product.spec}
-                    </p>
+                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-dark-surface">
+                    <SafeImage
+                      src={cardImg}
+                      alt={product.name}
+                      className="store-card-media w-full h-full object-cover object-center"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                   </div>
+
+                  <div className="p-6 flex flex-col justify-between gap-5 flex-1">
+                    <div className="flex flex-col gap-2">
+                      <div className="flex items-center gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        <span>{product.leadTime}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Min. {product.minQty} {product.unit}</span>
+                      </div>
+                      <h3 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                        {product.name}
+                      </h3>
+                      <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {product.spec}
+                      </p>
+                    </div>
 
                   <div className="pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
                     <div className="flex items-center justify-between gap-3">
@@ -297,6 +309,7 @@ export const CategoryDetailPage: React.FC<{ config: CategoryPageConfig }> = ({ c
                         </button>
                       )}
                     </div>
+                  </div>
                   </div>
                 </article>
               );

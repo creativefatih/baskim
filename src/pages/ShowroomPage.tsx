@@ -7,8 +7,6 @@ import {
   CarFront,
   Check,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   ClipboardCheck,
   Clock,
   Coffee,
@@ -28,9 +26,7 @@ import {
   Mountain,
   Package,
   Palette,
-  Pause,
   Phone,
-  Play,
   Printer,
   QrCode,
   Send,
@@ -53,6 +49,7 @@ import {
   QUICK_CALC_OPTIONS,
 } from '../data/siteData';
 import { SafeImage } from '../components/SafeImage';
+import { HeroShowcaseSlider } from '../components/HeroShowcaseSlider';
 
 const CategoryIcon: React.FC<{ icon: string; className?: string }> = ({ icon, className = 'w-5 h-5' }) => {
   switch (icon) {
@@ -101,70 +98,21 @@ const LineIcon: React.FC<{ icon: string; className?: string }> = ({ icon, classN
 };
 
 export const ShowroomPage: React.FC = () => {
-  const { navigate, addToCart, favorites, toggleFavorite, saveQuote, siteSettings } = useApp();
+  const { navigate, addToCart, favorites, toggleFavorite, saveQuote, siteSettings, catalogProducts } = useApp();
 
-  // Hero slider state (driven by siteSettings.heroSlides when configured)
-  const activeSlides =
+  // Hero slides driven by siteSettings.heroSlides when configured, upgrading legacy CGI slides to real photography
+  const activeSlides = (
     siteSettings.heroSlides && siteSettings.heroSlides.length > 0
       ? siteSettings.heroSlides
-      : HERO_SLIDES;
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [prevSlide, setPrevSlide] = useState<number | null>(null);
-  const [hoverPaused, setHoverPaused] = useState(false);
-  const [manualPaused, setManualPaused] = useState(false);
-  const [deckOffset, setDeckOffset] = useState({ x: 0, y: 0 });
-  const swipeStartX = React.useRef<number | null>(null);
-
-  const safeSlideIdx = currentSlide % activeSlides.length;
-  const isPaused = hoverPaused || manualPaused;
-
-  const goToSlide = (nextIndex: number) => {
-    const normalized = ((nextIndex % activeSlides.length) + activeSlides.length) % activeSlides.length;
-    if (normalized === safeSlideIdx) return;
-    setPrevSlide(safeSlideIdx);
-    setCurrentSlide(normalized);
-  };
-
-  useEffect(() => {
-    if (isPaused || activeSlides.length <= 1) return;
-    const timer = window.setTimeout(() => {
-      setPrevSlide(safeSlideIdx);
-      setCurrentSlide((safeSlideIdx + 1) % activeSlides.length);
-    }, 5500);
-    return () => window.clearTimeout(timer);
-  }, [isPaused, safeSlideIdx, activeSlides.length]);
-
-  const handleHeroKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      goToSlide(safeSlideIdx + 1);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      goToSlide(safeSlideIdx - 1);
-    }
-  };
-
-  const handleHeroPointerDown = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType === 'touch') {
-      swipeStartX.current = e.clientX;
-    }
-  };
-
-  const handleHeroPointerUp = (e: React.PointerEvent<HTMLElement>) => {
-    if (swipeStartX.current === null) return;
-    const delta = e.clientX - swipeStartX.current;
-    swipeStartX.current = null;
-    if (Math.abs(delta) > 48) {
-      goToSlide(delta < 0 ? safeSlideIdx + 1 : safeSlideIdx - 1);
-    }
-  };
-
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-    const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-    setDeckOffset({ x: nx * -14, y: ny * -10 });
-  };
+      : HERO_SLIDES
+  ).map((slide) => {
+    const lower = (slide.src || '').toLowerCase();
+    if (lower.includes('hero_creative_cmyk')) return { ...slide, src: IMAGES.heroRealCmykStudio };
+    if (lower.includes('hero_creative_flatbed')) return { ...slide, src: IMAGES.heroRealFlatbedStudio };
+    if (lower.includes('hero_creative_laser')) return { ...slide, src: IMAGES.heroRealLaserStudio };
+    if (lower.includes('hero_creative_custom360')) return { ...slide, src: IMAGES.heroRealPromoCollection };
+    return slide;
+  });
 
   // Quick calculator state
   const [calcOptionIdx, setCalcOptionIdx] = useState(0);
@@ -214,336 +162,65 @@ export const ShowroomPage: React.FC = () => {
 
   return (
     <main className="flex-1">
-      {/* B. HERO SECTION — CREATIVE PRINT-PRESS REGISTRATION STAGE SLIDER */}
-      <section
-        id="hero"
-        tabIndex={0}
-        onKeyDown={handleHeroKeyDown}
-        onPointerDown={handleHeroPointerDown}
-        onPointerUp={handleHeroPointerUp}
-        onMouseEnter={() => setHoverPaused(true)}
-        onMouseLeave={() => {
-          setHoverPaused(false);
-          setDeckOffset({ x: 0, y: 0 });
-        }}
-        onMouseMove={handleHeroMouseMove}
-        aria-roledescription="carousel"
-        aria-label="Trabzon Baskı Merkezi Öne Çıkanlar"
-        className="relative overflow-hidden bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant min-h-[560px] md:min-h-[650px] flex items-center outline-none"
-      >
-        {/* Full-bleed diagonal wipe background slides (85-92% visible) */}
-        <div className="absolute inset-0 overflow-hidden">
-          {activeSlides.map((slide, idx) => (
-            <SafeImage
-              key={`${slide.badge}-${idx}`}
-              src={slide.src}
-              alt={slide.alt}
-              className={`hero-slide absolute inset-0 w-full h-full object-cover object-center ${
-                idx === safeSlideIdx ? 'is-active' : idx === prevSlide ? 'is-prev' : ''
-              }`}
-            />
-          ))}
-        </div>
+      {/* B. HERO SECTION — VISUAL-FIRST EXHIBITION ACCORDION SLIDER */}
+      <HeroShowcaseSlider
+        slides={activeSlides}
+        products={catalogProducts}
+        onNavigate={navigate}
+        onAddToCart={addToCart}
+      />
 
-        {/* Directional deep-navy scrim keeps dark photography vivid (~85-90%) while giving headline razor-sharp contrast */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#00122A]/88 via-[#001836]/56 to-[#00122A]/16" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#00122A]/72 via-transparent to-[#00122A]/24" />
-
-        {/* Subtle print-registration crosshair guides (top-right & bottom-left) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute top-6 left-6 z-10 w-6 h-6 border-t-2 border-l-2 border-[#0098E5]/80"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute top-6 right-6 z-10 w-6 h-6 border-t-2 border-r-2 border-[#F4006B]/80"
-        />
-
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 pt-12 pb-10 md:pt-16 md:pb-12 flex flex-col gap-10">
-          {/* Split Asymmetric Stage */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left: Editorial Kinetic Headline Stage */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left gap-5">
-              {/* Unboxed Editorial Slide Counter + Tagline */}
-              <div
-                key={`kicker-${safeSlideIdx}`}
-                className="hero-text-enter flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-[13px] font-semibold tracking-wide text-white/95 [text-shadow:0_2px_10px_rgba(0,0,0,0.6)]"
-              >
-                <span className="font-mono font-bold tabular-nums text-[#38BDF8]">
-                  {String(safeSlideIdx + 1).padStart(2, '0')} /{' '}
-                  {String(activeSlides.length).padStart(2, '0')}
-                </span>
-                <span aria-hidden="true" className="w-6 h-0.5 bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]" />
-                <span>{activeSlides[safeSlideIdx].badge}</span>
-              </div>
-
-              <h1
-                key={`headline-${safeSlideIdx}`}
-                className="hero-text-enter font-headline text-display-lg-mobile md:text-display-lg text-white max-w-3xl text-balance leading-[1.06] [text-shadow:0_6px_28px_rgba(0,12,28,0.75)]"
-              >
-                {activeSlides[safeSlideIdx].headline}
-              </h1>
-
-              <p
-                key={`subtitle-${safeSlideIdx}`}
-                className="hero-text-enter-delay-1 font-body text-body-md md:text-body-lg text-slate-100 max-w-xl text-pretty font-medium [text-shadow:0_2px_16px_rgba(0,12,28,0.85)]"
-              >
-                {activeSlides[safeSlideIdx].subtitle}
-              </p>
-
-              <div className="hero-text-enter-delay-2 flex flex-wrap items-center gap-3.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => navigate('store')}
-                  className="btn-fluid group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary text-on-primary font-body text-label-lg hover:bg-industrial-orange-hover shadow-xl shadow-primary/35 hover:shadow-2xl hover:shadow-primary/45 cursor-pointer"
-                >
-                  <ShoppingBag className="w-5 h-5 relative z-10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
-                  <span className="relative z-10">Online Mağazayı Keşfet</span>
-                  <ArrowRight className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigate('machines')}
-                  className="btn-fluid group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/95 backdrop-blur-xl border border-white/60 text-brand-navy font-body text-label-lg hover:border-primary hover:text-primary shadow-lg cursor-pointer"
-                >
-                  <Cog className="w-5 h-5 relative z-10 text-primary transition-transform duration-500 group-hover:rotate-90" />
-                  <span className="relative z-10">Üretim Parkurumuzu Keşfet</span>
-                </button>
-              </div>
-
-              {/* Compact Editorial Navigation Rail */}
-              <div className="hero-text-enter-delay-2 flex items-center gap-2.5 pt-2">
-                <button
-                  type="button"
-                  aria-label="Önceki Slayt"
-                  onClick={() => goToSlide(safeSlideIdx - 1)}
-                  className="btn-fluid w-10 h-10 rounded-xl bg-white/92 backdrop-blur-md border border-white/60 text-brand-navy hover:bg-primary hover:border-primary hover:text-white flex items-center justify-center shadow-md cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5 relative z-10" />
-                </button>
-                <button
-                  type="button"
-                  aria-label={manualPaused ? 'Slaytı Oynat' : 'Slaytı Duraklat'}
-                  onClick={() => setManualPaused((p) => !p)}
-                  className="btn-fluid w-10 h-10 rounded-xl bg-white/92 backdrop-blur-md border border-white/60 text-brand-navy hover:border-primary hover:text-primary flex items-center justify-center shadow-md cursor-pointer"
-                >
-                  {manualPaused ? (
-                    <Play className="w-4 h-4 relative z-10" />
-                  ) : (
-                    <Pause className="w-4 h-4 relative z-10" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  aria-label="Sonraki Slayt"
-                  onClick={() => goToSlide(safeSlideIdx + 1)}
-                  className="btn-fluid w-10 h-10 rounded-xl bg-white/92 backdrop-blur-md border border-white/60 text-brand-navy hover:bg-primary hover:border-primary hover:text-white flex items-center justify-center shadow-md cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5 relative z-10" />
-                </button>
-
-                {/* Live CMYK Segmented Progress Indicators */}
-                <div
-                  className="flex items-center gap-1.5 ml-2"
-                  role="tablist"
-                  aria-label="Slider Kontrolleri"
-                >
-                  {activeSlides.map((s, idx) => {
-                    const active = idx === safeSlideIdx;
-                    return (
-                      <button
-                        key={`${s.badge}-seg-${idx}`}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        aria-label={`Slayt ${idx + 1}: ${s.headline}`}
-                        onClick={() => goToSlide(idx)}
-                        className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
-                          active
-                            ? 'w-12 bg-white/30'
-                            : 'w-4 bg-white/45 hover:bg-white/80'
-                        }`}
-                      >
-                        {active && (
-                          <span
-                            key={`bar-${safeSlideIdx}-${activeSlides.length}`}
-                            data-paused={isPaused ? 'true' : 'false'}
-                            className="hero-progress-bar absolute inset-0 rounded-full bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Interactive Floating Preview Deck (Desktop) */}
-            <div
-              className="hidden lg:flex lg:col-span-5 flex-col gap-2.5 items-stretch"
-              style={{
-                transform: `translate3d(${deckOffset.x}px, ${deckOffset.y}px, 0)`,
-                transition: 'transform 420ms cubic-bezier(0.16, 1, 0.3, 1)',
-              }}
+      {/* Clean Separated 4-Column Trust Strip */}
+      <section className="bg-white dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-5 md:py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-left">
+          {[
+            {
+              label: '8+ Endüstriyel Makine Parkuru',
+              icon: <Cpu className="w-5 h-5 text-primary shrink-0 card-icon-gear" />,
+              image: IMAGES.heroRealFlatbed,
+              targetPage: 'machines' as const,
+            },
+            {
+              label: 'Kreatif Reklam & Marka Ajansı',
+              icon: <Palette className="w-5 h-5 text-[#F4006B] shrink-0 card-icon-motion" />,
+              image: IMAGES.heroRealUvPress,
+              targetPage: 'home' as const,
+              targetAnchor: 'ajans-hizmetleri',
+            },
+            {
+              label: 'Bireysel & Kurumsal B2B',
+              icon: <Building2 className="w-5 h-5 text-primary shrink-0 card-icon-motion" />,
+              image: IMAGES.heroRealLaser,
+              targetPage: 'b2b-bayilik' as const,
+            },
+            {
+              label: 'Aynı Gün Hızlı Teklif',
+              icon: <Zap className="w-5 h-5 text-primary shrink-0 card-icon-motion" />,
+              image: IMAGES.parkurBackdrop,
+              targetPage: 'calculator' as const,
+            },
+          ].map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => navigate(item.targetPage, item.targetAnchor)}
+              className="showcase-card group relative overflow-hidden rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary/80 p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
             >
-              {activeSlides.map((slide, idx) => {
-                const active = idx === safeSlideIdx;
-                return (
-                  <button
-                    key={`deck-${idx}-${slide.headline}`}
-                    type="button"
-                    onClick={() => goToSlide(idx)}
-                    aria-label={`Slayt ${idx + 1}: ${slide.headline}`}
-                    className={`hero-deck-card group relative overflow-hidden rounded-2xl p-2.5 flex items-center gap-3.5 text-left border backdrop-blur-xl cursor-pointer ${
-                      active
-                        ? 'is-active bg-white/95 dark:bg-brand-navy/92 border-[#0098E5]/70 shadow-2xl shadow-brand-navy/20'
-                        : 'bg-white/78 dark:bg-dark-surface-container/70 border-white/60 dark:border-white/10 hover:bg-white/92 dark:hover:bg-dark-surface-container/90 shadow-lg shadow-brand-navy/10'
-                    }`}
-                  >
-                    <div className="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-dark-surface">
-                      <SafeImage
-                        src={slide.src}
-                        alt={slide.alt}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                      <span
-                        className={`absolute top-1 left-1 px-1.5 py-0.5 rounded-md font-mono text-[10px] font-bold tabular-nums ${
-                          active
-                            ? 'bg-[#0098E5] text-white'
-                            : 'bg-brand-navy/75 text-white'
-                        }`}
-                      >
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                    </div>
-
-                    <div className="min-w-0 flex-1 pr-1">
-                      <p className="text-[11px] font-medium text-brand-navy/70 dark:text-sky-200/80 truncate">
-                        {slide.badge}
-                      </p>
-                      <p
-                        className={`font-headline text-sm font-bold leading-snug line-clamp-2 mt-0.5 transition-colors ${
-                          active
-                            ? 'text-brand-navy dark:text-white'
-                            : 'text-brand-navy/85 dark:text-slate-200 group-hover:text-primary'
-                        }`}
-                      >
-                        {slide.headline}
-                      </p>
-                    </div>
-
-                    <ArrowRight
-                      className={`w-4 h-4 shrink-0 transition-all duration-300 ${
-                        active
-                          ? 'text-[#0098E5] translate-x-0 opacity-100'
-                          : 'text-slate-400 -translate-x-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-primary'
-                      }`}
-                    />
-
-                    {/* Active card bottom CMYK progress line */}
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[3px] bg-slate-200/70 dark:bg-white/10"
-                      >
-                        <span
-                          key={`deck-bar-${safeSlideIdx}-${activeSlides.length}`}
-                          data-paused={isPaused ? 'true' : 'false'}
-                          className="hero-progress-bar block h-full bg-gradient-to-r from-[#0098E5] via-[#F4006B] to-[#FCD400]"
-                        />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Mobile / Tablet Compact Preview Filmstrip */}
-          <div className="flex lg:hidden items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
-            {activeSlides.map((slide, idx) => {
-              const active = idx === safeSlideIdx;
-              return (
-                <button
-                  key={`strip-${idx}-${slide.headline}`}
-                  type="button"
-                  onClick={() => goToSlide(idx)}
-                  className={`relative shrink-0 w-44 rounded-xl overflow-hidden border text-left transition-all cursor-pointer ${
-                    active
-                      ? 'border-[#0098E5] bg-white/95 dark:bg-brand-navy/95 shadow-lg'
-                      : 'border-white/55 bg-white/78 dark:bg-dark-surface-container/75 opacity-85'
-                  }`}
-                >
-                  <div className="relative h-14 w-full overflow-hidden">
-                    <SafeImage
-                      src={slide.src}
-                      alt={slide.alt}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-brand-navy/80 text-white font-mono text-[10px] font-bold tabular-nums">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <p className="p-2 text-[11px] font-bold text-brand-navy dark:text-white truncate">
-                    {slide.headline}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* 4-Column Trust Strip */}
-          <div className="w-full mt-4 pt-8 border-t border-light-outline-variant/80 dark:border-dark-outline-variant grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-            {[
-              {
-                label: '8+ Endüstriyel Makine Parkuru',
-                icon: <Cpu className="w-5 h-5 text-primary shrink-0 card-icon-gear" />,
-                image: IMAGES.heroRealFlatbed,
-                targetPage: 'machines' as const,
-              },
-              {
-                label: 'Kreatif Reklam & Marka Ajansı',
-                icon: <Palette className="w-5 h-5 text-[#F4006B] shrink-0 card-icon-motion" />,
-                image: IMAGES.heroRealUvPress,
-                targetPage: 'home' as const,
-                targetAnchor: 'ajans-hizmetleri',
-              },
-              {
-                label: 'Bireysel & Kurumsal B2B',
-                icon: <Building2 className="w-5 h-5 text-primary shrink-0 card-icon-motion" />,
-                image: IMAGES.heroRealLaser,
-                targetPage: 'b2b-bayilik' as const,
-              },
-              {
-                label: 'Aynı Gün Hızlı Teklif',
-                icon: <Zap className="w-5 h-5 text-primary shrink-0 card-icon-motion" />,
-                image: IMAGES.parkurBackdrop,
-                targetPage: 'calculator' as const,
-              },
-            ].map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => navigate(item.targetPage, item.targetAnchor)}
-                className="showcase-card group relative overflow-hidden rounded-xl bg-white/95 dark:bg-dark-surface-container/90 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary/80 p-4 flex items-center justify-between gap-3 text-left cursor-pointer"
-              >
-                <SafeImage
-                  src={item.image}
-                  alt={item.label}
-                  className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-[0.07] dark:opacity-25 group-hover:opacity-15 dark:group-hover:opacity-45 group-hover:scale-110 transition-all duration-500"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/90 via-white/80 to-white/65 dark:from-black/80 dark:via-black/65 dark:to-black/50 transition-colors duration-300" />
-                <span className="relative z-10 flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-lg bg-primary/10 dark:bg-dark-surface/80 border border-primary/25 dark:border-primary/35 flex items-center justify-center shrink-0">
-                    {item.icon}
-                  </span>
-                  <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">{item.label}</span>
+              <SafeImage
+                src={item.image}
+                alt={item.label}
+                className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-[0.05] dark:opacity-20 group-hover:opacity-[0.12] dark:group-hover:opacity-35 group-hover:scale-110 transition-all duration-500"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/75 dark:from-black/75 dark:via-black/60 dark:to-black/45 transition-colors duration-300" />
+              <span className="relative z-10 flex items-center gap-3 min-w-0">
+                <span className="w-9 h-9 rounded-lg bg-primary/10 dark:bg-dark-surface/80 border border-primary/20 dark:border-primary/35 flex items-center justify-center shrink-0">
+                  {item.icon}
                 </span>
-                <ArrowRight className="relative z-10 w-4 h-4 text-primary shrink-0 opacity-75 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-              </button>
-            ))}
-          </div>
+                <span className="text-label-lg text-light-on-surface dark:text-dark-on-surface">{item.label}</span>
+              </span>
+              <ArrowRight className="relative z-10 w-4 h-4 text-primary shrink-0 opacity-75 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+            </button>
+          ))}
         </div>
       </section>
 
